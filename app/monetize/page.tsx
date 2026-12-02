@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { ArrowLeft, BarChart3, CheckCircle2, CircleAlert, Handshake, ShieldCheck } from 'lucide-react'
+import { getGamePixGames } from '@/lib/gamepix-catalog'
 
 export const metadata: Metadata = {
   title: 'Game Monetize — transparência e parceiros | Neo Play',
@@ -25,7 +26,9 @@ const principles = [
   },
 ]
 
-export default function MonetizePage() {
+export default async function MonetizePage() {
+  const gamePixGames = await getGamePixGames()
+
   return (
     <main className="zg-shell">
       <div className="zg-wrap zg-content-page">
@@ -42,6 +45,32 @@ export default function MonetizePage() {
           <p className="zg-eyebrow">GAME MONETIZE · NEO PLAY</p>
           <h1>O catálogo cresce.<br /><span>A confiança também.</span></h1>
           <p>Uma estrutura para transformar descoberta de jogos em sessões melhores e negócios sustentáveis, com clareza sobre o que já existe, o que depende de configuração e o que ainda precisa de relatório real.</p>
+        </section>
+
+        <section className="zg-monetize-games" aria-labelledby="monetize-games-title">
+          <div className="zg-monetize-section-head">
+            <div>
+              <p className="zg-kicker">JOGOS DO GAME MONETIZE</p>
+              <h2 id="monetize-games-title">Escolhas do catálogo parceiro.</h2>
+            </div>
+            <span>{gamePixGames.length} jogos disponíveis</span>
+          </div>
+          {gamePixGames.length ? (
+            <div className="zg-monetize-game-grid">
+              {gamePixGames.slice(0, 12).map((game) => (
+                <a className="zg-monetize-game-card" href={`/jogos/${game.slug}`} key={game.id}>
+                  <img src={game.imageUrl} alt={`Capa de ${game.title}`} loading="lazy" />
+                  <div>
+                    <strong>{game.title}</strong>
+                    <small>{game.category}</small>
+                    <span>Ver ficha e jogar ↗</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          ) : (
+            <div className="zg-monetize-games-empty">O catálogo parceiro não está disponível neste momento. A área aparece automaticamente quando o feed GamePix está configurado no ambiente de publicação.</div>
+          )}
         </section>
 
         <section className="zg-monetize-principles" aria-label="Princípios do Game Monetize">
