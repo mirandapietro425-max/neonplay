@@ -103,7 +103,7 @@ function gamePixCategory(game: Record<string, unknown>) {
     if (category) return category
   }
 
-  return 'gamepix'
+  return 'outros'
 }
 function gamePixQuality(game: Record<string, unknown>) {
   const score = typeof game.rkScore === 'number' ? game.rkScore : typeof game.rks === 'number' ? game.rks : 0

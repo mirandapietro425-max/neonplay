@@ -23,6 +23,7 @@ const categoryIntros: Record<string, string> = {
   plataforma: 'Salte, desvie de obstáculos e explore aventuras de plataforma do acervo histórico.',
   puzzle: 'Quebra-cabeças, lógica e desafios para resolver jogada por jogada.',
   quiz: 'Teste sua memória e conhecimento com jogos de perguntas e desafios de quiz.',
+  outros: 'Jogos cujo feed não informa uma categoria reconhecida. Explore títulos variados do catálogo de parceiros.',
 }
 
 type CategoryGuideLink = { href: string; title: string; description: string }
@@ -128,7 +129,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ? `${categoryIntros[category]} Explore ${games.length} ${games.length === 1 ? 'jogo' : 'jogos'} de ${label.toLocaleLowerCase('pt-BR')} no Neo Play.`
     : 'Esta categoria ainda não tem jogos publicados no Neo Play. Explore as opções disponíveis no catálogo de jogos de navegador.'
   const canonical = `/jogos/categoria/${category}`
-  const image = `/brand/category-${category}.webp`
+  const imageCategory = category === 'outros' ? 'arcade' : category
+  const image = `/brand/category-${imageCategory}.webp`
   return {
     title,
     description: description.length > 158 ? `${description.slice(0, 155).trimEnd()}…` : description,

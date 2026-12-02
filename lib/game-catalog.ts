@@ -36,6 +36,7 @@ export const categoryLabels: Record<string, string> = {
   plataforma: 'Plataforma',
   puzzle: 'Quebra-cabeça',
   quiz: 'Quiz',
+  outros: 'Outros',
 }
 
 const browserArtwork: Record<string, string> = {

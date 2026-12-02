@@ -29,7 +29,8 @@ const fetcher = (url: string) => fetch(url, { cache: 'no-store' }).then((r) => r
 const names: Record<string, string> = { todos: 'Todos', gamepix: 'GamePix', gamemonetize: 'GameMonetize.com', ...categoryLabels }
 
 function categoryArt(category: string) {
-  return `/brand/category-${category === 'gamepix' ? 'arcade' : category}.webp`
+  const artworkCategory = category === 'gamepix' || category === 'outros' ? 'arcade' : category
+  return `/brand/category-${artworkCategory}.webp`
 }
 
 function imageFor(game: Game) {

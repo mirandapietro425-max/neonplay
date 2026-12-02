@@ -102,7 +102,7 @@ function category(game) {
     const result = categoryFromValue(value)
     if (result) return result
   }
-  return 'gamepix'
+  return 'outros'
 }
 
 function quality(game) {
