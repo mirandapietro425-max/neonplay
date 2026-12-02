@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { catalogGames } from '@/lib/game-catalog'
 import { getGamePixGames } from '@/lib/gamepix-catalog'
+import { getGameMonetizeGames } from '@/lib/gamemonetize-catalog'
 
 export const dynamic = 'force-dynamic'
 
@@ -16,9 +17,12 @@ export async function GET(request: Request) {
     status: game.source === 'browser-games' ? 'online' : 'catalogado',
   }))
   const gamePixGames = await getGamePixGames()
-  const allGames = [...archiveAndBrowserGames, ...gamePixGames]
+  const gameMonetizeGames = await getGameMonetizeGames()
+  const allGames = [...archiveAndBrowserGames, ...gamePixGames, ...gameMonetizeGames]
   const sourceGames = requestedSource === 'gamepix'
     ? gamePixGames
+    : requestedSource === 'gamemonetize'
+      ? gameMonetizeGames
     : requestedSource === 'todos'
       ? allGames
       : allGames.filter((game) => game.source === requestedSource)
@@ -36,7 +40,7 @@ export async function GET(request: Request) {
   }))
 
   return NextResponse.json(
-    { games: compactGames, total: compactGames.length, sources: ['GamePix'] },
+    { games: compactGames, total: compactGames.length, sources: ['GamePix', 'GameMonetize.com'] },
     { headers: { 'Cache-Control': 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400' } },
   )
 }

@@ -9,13 +9,14 @@ import {
   type CatalogGame,
 } from '@/lib/game-catalog'
 import { getGamePixGames, getGamePixGameBySlug, type GamePixCatalogGame } from '@/lib/gamepix-catalog'
+import { getGameMonetizeGames, getGameMonetizeGameBySlug, type GameMonetizeCatalogGame } from '@/lib/gamemonetize-catalog'
 import { hasDistinctiveGameSummary } from '@/lib/game-seo'
 import { TrackedPlayLink } from '@/components/tracked-play-link'
 import { GameDiscoveryProgress } from '@/components/game-discovery-progress'
 
 const siteOrigin = 'https://www.zapgame.com.br'
 type Props = { params: Promise<{ slug: string }> }
-type DetailGame = CatalogGame | GamePixCatalogGame
+type DetailGame = CatalogGame | GamePixCatalogGame | GameMonetizeCatalogGame
 
 export const dynamicParams = true
 export const revalidate = 3600
@@ -67,14 +68,20 @@ function editorialDeviceLabel(device: 'desktop' | 'mobile' | 'tablet') {
 }
 
 async function getGame(slug: string): Promise<DetailGame | null> {
-  return catalogGameBySlug.get(slug) ?? getGamePixGameBySlug(slug)
+  const localGame = catalogGameBySlug.get(slug)
+  if (localGame) return localGame
+  const gamePixGame = await getGamePixGameBySlug(slug)
+  if (gamePixGame) return gamePixGame
+  return getGameMonetizeGameBySlug(slug)
 }
 
 export async function generateStaticParams() {
   const gamePixGames = await getGamePixGames()
+  const gameMonetizeGames = await getGameMonetizeGames()
   return [
     ...catalogGames.map((game) => ({ slug: game.slug })),
     ...gamePixGames.map((game) => ({ slug: game.slug })),
+    ...gameMonetizeGames.map((game) => ({ slug: game.slug })),
   ]
 }
 
@@ -128,8 +135,9 @@ export default async function GamePage({ params }: Props) {
   const description = gameSummary(game)
   const canonical = `${siteOrigin}/jogos/${game.slug}`
   const gamePixGames = game.source === 'gamepix' ? await getGamePixGames() : []
-  const sourceName = game.source === 'internet-archive' ? 'Internet Archive' : game.source === 'gamepix' ? 'GamePix' : 'GitHub Pages'
-  const playHint = game.source === 'internet-archive' ? 'A versão arquivada abre em uma nova aba.' : game.source === 'gamepix' ? 'A versão disponível pelo GamePix abre em uma nova aba.' : 'A versão do navegador abre em uma nova aba.'
+  const gameMonetizeGames = game.source === 'gamemonetize' ? await getGameMonetizeGames() : []
+  const sourceName = game.source === 'internet-archive' ? 'Internet Archive' : game.source === 'gamepix' ? 'GamePix' : game.source === 'gamemonetize' ? 'GameMonetize.com' : 'GitHub Pages'
+  const playHint = game.source === 'internet-archive' ? 'A versão arquivada abre em uma nova aba.' : game.source === 'gamepix' ? 'A versão disponível pelo GamePix abre em uma nova aba.' : game.source === 'gamemonetize' ? 'A versão disponível pelo GameMonetize.com abre em uma nova aba.' : 'A versão do navegador abre em uma nova aba.'
   const hasDistinctSource = game.sourceUrl !== game.launchUrl
   const summaryAttribution = 'editorial' in game && game.editorial
     ? 'Texto editorial do Neo Play, baseado na proposta informada pelo parceiro'
@@ -139,8 +147,8 @@ export default async function GamePage({ params }: Props) {
       : game.summaryOrigin === 'archive-placeholder'
         ? 'Descrição específica ainda não disponível no registro consultado'
         : 'Descrição do registro do Internet Archive'
-    : game.source === 'gamepix' ? 'Descrição fornecida pelo GamePix' : 'Descrição editorial do Neo Play'
-  const relatedGames = [...catalogGames.filter((item) => item.category === game.category && item.slug !== game.slug), ...gamePixGames.filter((item) => item.category === game.category && item.slug !== game.slug)]
+    : game.source === 'gamepix' ? 'Descrição fornecida pelo GamePix' : game.source === 'gamemonetize' ? 'Descrição fornecida pelo GameMonetize.com' : 'Descrição editorial do Neo Play'
+  const relatedGames = [...catalogGames.filter((item) => item.category === game.category && item.slug !== game.slug), ...gamePixGames.filter((item) => item.category === game.category && item.slug !== game.slug), ...gameMonetizeGames.filter((item) => item.category === game.category && item.slug !== game.slug)]
     .sort((a, b) => {
       const aEditorial = 'editorial' in a && a.editorial ? 1 : 0
       const bEditorial = 'editorial' in b && b.editorial ? 1 : 0

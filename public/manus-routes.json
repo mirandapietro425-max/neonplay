@@ -14,6 +14,7 @@
     { "path": "/guias/tema/jogos-leves-para-pc-fraco", "title": "Jogos de navegador para PC fraco" },
     { "path": "/guias/tema/jogos-multiplayer-para-amigos", "title": "Jogos multiplayer de navegador para amigos" },
     { "path": "/guias/tema/jogos-de-esporte-no-navegador", "title": "Jogos de esporte para jogar no navegador" },
+    { "path": "/monetize", "title": "GameMonetize.com — transparência e parceiros" },
     { "path": "/termos", "title": "Termos de uso" },
     { "path": "/direitos-autorais", "title": "Direitos autorais e remoção de conteúdo" },
     { "path": "/jogos/:slug", "title": "Ficha individual de jogo" },

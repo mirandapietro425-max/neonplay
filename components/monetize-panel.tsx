@@ -7,10 +7,10 @@ export function MonetizePanel() {
   return (
     <section className="zg-monetize-panel" aria-labelledby="monetize-title">
       <div className="zg-monetize-copy">
-        <p className="zg-kicker">GAME MONETIZE · TRANSPARÊNCIA PRIMEIRO</p>
+        <p className="zg-kicker">GAMEMONETIZE.COM · TRANSPARÊNCIA PRIMEIRO</p>
         <h2 id="monetize-title">Mais jogos, melhor descoberta, receita sustentável.</h2>
-        <p>
-          O Neo Play cresce com sessões qualificadas, parceiros identificados e publicidade responsável.
+          <p>
+            O Neo Play cresce com sessões qualificadas, GameMonetize.com identificado e publicidade responsável.
           Nenhuma receita é estimada como garantida: os resultados reais dependem dos relatórios dos parceiros,
           do tráfego e da aprovação das plataformas.
         </p>
@@ -23,10 +23,10 @@ export function MonetizePanel() {
         </a>
       </div>
       <div className="zg-monetize-grid">
-        <article>
-          <Handshake size={20} aria-hidden="true" />
-          <strong>Parceiros identificados</strong>
-          <span>GamePix aparece como fonte do catálogo quando aplicável.</span>
+          <article>
+            <Handshake size={20} aria-hidden="true" />
+            <strong>Parceiros identificados</strong>
+            <span>GameMonetize.com aparece apenas quando o feed oficial retorna jogos.</span>
         </article>
         <article>
           <BarChart3 size={20} aria-hidden="true" />
