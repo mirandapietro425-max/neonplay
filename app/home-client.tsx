@@ -11,6 +11,7 @@ import {
   type CatalogGame,
 } from '@/lib/game-catalog'
 import { gamePixEditorial } from '@/lib/gamepix-editorial'
+import { MonetizePanel } from '@/components/monetize-panel'
 
 type GamePixGame = {
   id: string
@@ -87,7 +88,7 @@ export default function Page({ initialGames }: HomeClientProps) {
   return <main className="zg-shell"><div className="zg-wrap">
     <header className="zg-topbar">
       <a href="#top" aria-label="Neo Play início"><img className="zg-logo" src="/brand/neo-play-logo.svg" alt="Neo Play" /></a>
-        <nav className="zg-nav" aria-label="Navegação principal"><a href="#catalogo">Jogos</a><a href="#categorias">Categorias</a><a href="/guias">Guias</a><a href="#sobre">Sobre</a></nav>
+        <nav className="zg-nav" aria-label="Navegação principal"><a href="#catalogo">Jogos</a><a href="#categorias">Categorias</a><a href="/guias">Guias</a><a href="/monetize">Game Monetize</a><a href="#sobre">Sobre</a></nav>
       <button className="zg-top-cta" onClick={() => searchRef.current?.focus()}><Search size={15} /> Buscar jogo</button>
     </header>
 
@@ -153,6 +154,8 @@ export default function Page({ initialGames }: HomeClientProps) {
         {visibleGames.length < filtered.length && <div className="zg-load-more"><button className="zg-load-more-btn" onClick={() => setVisibleCount((current) => Math.min(current + 24, filtered.length))}>Carregar mais jogos <span>({filtered.length - visibleGames.length} restantes)</span></button></div>}
       </> : <div className="zg-empty"><img src="/brand/brand-empty-library.svg" alt="" /><h3>Nenhum jogo por aqui.</h3><p>Tente outro título ou limpe os filtros.</p><button className="zg-reset" onClick={() => { setSearch(''); setCategory('todos'); setSource('todos') }}>Limpar filtros</button></div>}
     </section>
+
+    <MonetizePanel />
 
     <section className="zg-promo" id="sobre"><div><p className="zg-kicker">MEMÓRIA INTERATIVA · DESDE O PRIMEIRO CLIQUE</p><h2>Tem jogo que<br />fica pra sempre.</h2><p>Um espaço para celebrar os jogos que fizeram parte da infância — e deixar a próxima geração descobrir por que eles nunca saem de moda.</p><button className="zg-primary-btn" onClick={() => { setCategory('arcade'); document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' }) }}>Revisitar os arcades <ArrowUpRight size={16} /></button></div><div className="zg-promo-visual" /></section>
 

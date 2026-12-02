@@ -35,6 +35,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteOrigin}/sobre`, changeFrequency: 'yearly', priority: 0.5 },
     { url: `${siteOrigin}/privacidade`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${siteOrigin}/contato`, changeFrequency: 'yearly', priority: 0.4 },
+    { url: `${siteOrigin}/monetize`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${siteOrigin}/guias`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${siteOrigin}/guias/comparativo-jogos-de-navegador`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteOrigin}/guias/qual-jogo-escolher`, changeFrequency: 'monthly', priority: 0.8 },
