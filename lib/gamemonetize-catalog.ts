@@ -56,19 +56,28 @@ function gameSlug(title: string, providerId: string) {
   return `gamemonetize-${slugify(title)}-${slugify(providerId)}`
 }
 
-function normalizeCategory(value: string) {
+function normalizeCategory(value: string): string | null {
   const category = value.toLocaleLowerCase('pt-BR').replace(/[_-]+/g, ' ').trim()
   if (/puzz|logic|mahjong|match|sudoku|word/.test(category)) return 'puzzle'
   if (/adventure|aventura|rpg/.test(category)) return 'aventura'
   if (/racing|race|corrida|driv/.test(category)) return 'corrida'
   if (/sport|esporte|football|soccer|basketball|tennis/.test(category)) return 'esporte'
   if (/strategy|estrategia|tower defense/.test(category)) return 'estrategia'
-  if (/action|acao|shooter|fighting/.test(category)) return 'acao'
-  if (/platform|plataforma/.test(category)) return 'plataforma'
-  if (/arcade|io|clicker/.test(category)) return 'arcade'
-  if (/casual/.test(category)) return 'casual'
-  if (/quiz|trivia/.test(category)) return 'quiz'
-  return category || 'gamemonetize'
+  if (/action|acao|shoot|fight|brawl|stickman/.test(category)) return 'acao'
+  if (/platform|plataforma|obby/.test(category)) return 'plataforma'
+  if (/\b(?:arcade|io|clicker)\b/.test(category)) return 'arcade'
+  if (/casual|hypercasual|hyper casual/.test(category)) return 'casual'
+  if (/quiz|trivia|wordle/.test(category)) return 'quiz'
+  return null
+}
+
+function categoryParts(value: unknown) {
+  const values = Array.isArray(value) ? value : [value]
+  return values
+    .filter((item): item is string => typeof item === 'string')
+    .flatMap((item) => text(item).split(/[,;|]/))
+    .map((item) => item.trim())
+    .filter(Boolean)
 }
 
 function decodeXml(value: string) {
@@ -109,12 +118,15 @@ function normalizeRecord(record: RawRecord, index: number): GameMonetizeCatalogG
   const launchUrl = validHttpUrl(firstText(record, ['url', 'game_url', 'gameurl', 'play_url', 'playurl', 'link']))
   const imageUrl = validHttpUrl(firstText(record, ['image', 'image_url', 'thumbnail', 'thumbnail_url', 'thumb', 'icon', 'banner']))
   if (!title || !launchUrl || !imageUrl) return null
+  const categoryValues = ['category', 'genre', 'type', 'tags']
+    .flatMap((key) => categoryParts(record[key]))
+  const category = categoryValues.map(normalizeCategory).find((value): value is string => Boolean(value)) ?? 'casual'
   const slug = gameSlug(title, providerId)
   return {
     id: `gamemonetize-${providerId}`,
     providerId,
     title,
-    category: normalizeCategory(firstText(record, ['category', 'genre', 'type', 'tags'])),
+    category,
     kind: 'game',
     launchUrl,
     sourceUrl: launchUrl,

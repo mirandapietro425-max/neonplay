@@ -1,7 +1,7 @@
 import { cache } from 'react'
 import { gamePixEditorial, type GamePixEditorial } from '@/lib/gamepix-editorial'
 
-const GAMEPIX_CATALOG_LIMIT = 300
+const GAMEPIX_CATALOG_LIMIT = 1000
 
 export type GamePixCatalogGame = {
   id: string

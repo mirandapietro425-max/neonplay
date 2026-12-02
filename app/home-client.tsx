@@ -83,7 +83,10 @@ export default function Page({ initialGames }: HomeClientProps) {
   }, [allGames, category, search, sort, source])
 
   const visibleGames = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount])
-  const featuredGames = useMemo(() => filtered.filter(isGamePix).slice(0, 6), [filtered])
+  const featuredGames = useMemo(() => [
+    ...filtered.filter(isGamePix).slice(0, 3),
+    ...filtered.filter(isGameMonetize).slice(0, 3),
+  ], [filtered])
 
   const trackGameOpen = (game: Game, placement: string) => {
     trackGameEvent('game_open', {
@@ -142,7 +145,7 @@ export default function Page({ initialGames }: HomeClientProps) {
       {gameMonetizeError && <div className="zg-source-error">Não foi possível atualizar o GameMonetize.com. <button onClick={() => void mutateGameMonetize()}>Tentar novamente</button></div>}
 
       {!search && category === 'todos' && source === 'todos' && featuredGames.length > 0 && <div className="zg-discovery">
-        <div className="zg-discovery-head"><div><p className="zg-kicker">Destaques do catálogo</p><h3>Escolhas para começar</h3></div><span>Seleção GamePix</span></div>
+        <div className="zg-discovery-head"><div><p className="zg-kicker">Parceiros oficiais</p><h3>Escolhas para começar</h3></div><span>GamePix + GameMonetize.com</span></div>
         <div className="zg-mini-grid">{featuredGames.map((game) => <a className="zg-mini-card" key={`featured-${game.id}`} href={`/jogos/${game.slug}`} onClick={() => trackGameOpen(game, 'featured')}><img src={imageFor(game)} alt={`Capa de ${game.title}`} loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = categoryArt(game.category) }} /><span>{game.title}</span></a>)}</div>
       </div>}
 

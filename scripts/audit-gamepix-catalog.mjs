@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 
-const CATALOG_LIMIT = 300
+const CATALOG_LIMIT = 1000
 const CATEGORY_IDS = {
   'a46f6ba4-0fe9-419e-945c-12d4ab0cf582': 'puzzle',
   '5690a2a7-24a5-4ad5-80d0-289a7e53fd37': 'estrategia',
