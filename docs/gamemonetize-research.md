@@ -12,16 +12,16 @@
 
 ## Premissas confirmadas
 
-O FAQ informa que os dados podem ser fornecidos em XML e JSON e que o publisher deve registrar o site no portal e usar o sistema/API oficial. A URL do feed, publisher ID, token, endpoint, embed ou credencial não deve ser inventada nem inferida do catálogo público.
+O FAQ informa que os dados podem ser fornecidos em XML e JSON e que o publisher deve registrar o site no portal e usar o sistema/API oficial. Nenhuma URL, publisher ID, token, endpoint, embed ou credencial deve ser inventada nem inferida do catálogo público; a URL ativa foi gerada pelo Game Feed dentro da conta publisher Neo Play.
 
-O Neo Play usa `GAMEMONETIZE_FEED_URL` somente no servidor. Sem a URL oficial entregue pela conta publisher, o adaptador retorna uma lista vazia e a interface informa que o cadastro/configuração está pendente. GamePix permanece uma integração separada.
+O Neo Play lê `GAMEMONETIZE_FEED_URL` somente no servidor. A URL do feed oficial está configurada como variável de ambiente do projeto Vercel, sem ser embutida no código. Se a variável estiver ausente ou o feed falhar, o adaptador retorna uma lista vazia. GamePix permanece uma integração separada.
 
 ## Limites de implementação
 
-O adaptador normaliza apenas registros retornados pelo feed oficial, valida URLs HTTP/HTTPS, limita a 300 jogos, remove duplicados e marca a origem como `gamemonetize`. Jogos GameMonetize só entram no catálogo principal depois de o feed oficial retornar jogos válidos e essa integração ser confirmada.
+O adaptador normaliza apenas registros retornados pelo feed oficial, valida URLs HTTP/HTTPS, limita a 300 jogos, remove duplicados e marca a origem como `gamemonetize`. A integração foi validada com jogos reais do feed oficial e aparece no catálogo público; o catálogo GamePix permanece separado.
 
 ## Publisher Game Feed (conta Neo Play)
 
-Em 02/12/2026, a conta publisher `mirandapietro425@gmail.com` abriu a página oficial `https://gamemonetize.com/account/gamefeed.php`. A página oferece geração oficial de feed em JSON ou XML, com filtros de quantidade, categoria, empresa, plataforma, copyright e nome do jogo, além do botão `Generate Game Feed` / `Gerar Feed de Jogos`. Após a geração, a página mostra jogos com links oficiais individuais XML/JSON. Ainda não configurar o projeto com uma URL até identificar e validar a URL de feed completa e confirmá-la como feed oficial da conta.
+Em 02/12/2026, foi usado o gerador oficial da conta publisher em `https://gamemonetize.com/account/gamefeed.php`, no formato JSON e com os filtros padrão (50 jogos). O endpoint gerado pelo painel respondeu HTTP 200 com 50 registros reais e campos `id`, `title`, `description`, `url`, `category` e `thumb`, reconhecidos pelo adaptador. A URL fica exclusivamente na variável de ambiente `GAMEMONETIZE_FEED_URL` do Vercel, não duplicada no código ou neste documento.
 
-A página de websites mostrou o snippet oficial GameMonetize e o domínio `zapgame.com.br` como `Waiting to approval`; o `ads.txt` público já retorna HTTP 200 com as linhas oficiais, mas o painel ainda exibe `MISSING ADS.TXT SNIPPET`, possivelmente por cache/processamento pendente.
+Em produção, `https://www.zapgame.com.br/api/games?source=gamemonetize` retornou HTTP 200 com 50 jogos exclusivamente marcados `gamemonetize`; `?source=gamepix` retornou 300 itens exclusivamente `gamepix`. No painel publisher, `zapgame.com.br` está `VERIFIED` para `ads.txt`, mas o status do website continua `Waiting to approval` (o painel informa prazo de 1–2 dias úteis). A aprovação do domínio segue pendente, embora o feed já esteja ativo.
