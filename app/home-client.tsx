@@ -86,7 +86,7 @@ export default function Page({ initialGames }: HomeClientProps) {
 
   return <main className="zg-shell"><div className="zg-wrap">
     <header className="zg-topbar">
-      <a href="#top" aria-label="Zap Game início"><img className="zg-logo" src="/brand/zapgame-logo.svg" alt="Zap Game" /></a>
+      <a href="#top" aria-label="Neo Play início"><img className="zg-logo" src="/brand/neo-play-logo.svg" alt="Neo Play" /></a>
         <nav className="zg-nav" aria-label="Navegação principal"><a href="#catalogo">Jogos</a><a href="#categorias">Categorias</a><a href="/guias">Guias</a><a href="#sobre">Sobre</a></nav>
       <button className="zg-top-cta" onClick={() => searchRef.current?.focus()}><Search size={15} /> Buscar jogo</button>
     </header>
@@ -102,11 +102,11 @@ export default function Page({ initialGames }: HomeClientProps) {
       <div className="zg-hero-aside"><i /> Clássicos guardados. Diversão viva.</div>
     </section>
 
-    <section className="zg-proof-strip" aria-label="Resumo do acervo Zap Game">
+    <section className="zg-proof-strip" aria-label="Resumo do acervo Neo Play">
       <div><strong>{allGames.length || '300+'}</strong><span>jogos disponíveis</span></div>
       <div><strong>{categories.length || 6}</strong><span>categorias para explorar</span></div>
       <div><strong>{editorialCount}</strong><span>fichas com curadoria</span></div>
-      <div className="zg-proof-note"><i /> Catálogo atualizado por parceiro GamePix</div>
+      <div className="zg-proof-note"><i /> Catálogo atualizado por parceiros</div>
     </section>
 
     <section className="zg-section" id="catalogo">
@@ -146,7 +146,7 @@ export default function Page({ initialGames }: HomeClientProps) {
       {filtered.length ? <>
         <div className="zg-game-grid">{visibleGames.map((game) => <a className="zg-game-card" key={game.id} href={`/jogos/${game.slug}`} aria-label={`Ver ficha de ${game.title} e jogar agora`} onClick={() => trackGameOpen(game, 'catalog')}>
           {game.source === 'browser-games' && <b className="zg-browser-tag">Jogue agora</b>}
-          {game.source === 'gamepix' && <b className="zg-gamepix-tag">GamePix</b>}
+          {game.source === 'gamepix' && <b className="zg-gamepix-tag">Parceiro GamePix</b>}
           <div className="zg-game-thumb"><img src={imageFor(game)} alt={`Capa de ${game.title}`} loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = categoryArt(game.category) }} /><span className="zg-play-mark"><ArrowUpRight size={14} /></span></div>
           <div className="zg-game-info"><strong>{game.title}</strong><small>{names[game.category] ?? game.category}</small><span className="zg-card-cta">Ver ficha e jogar <span aria-hidden="true">↗</span></span></div>
         </a>)}</div>
@@ -156,6 +156,6 @@ export default function Page({ initialGames }: HomeClientProps) {
 
     <section className="zg-promo" id="sobre"><div><p className="zg-kicker">MEMÓRIA INTERATIVA · DESDE O PRIMEIRO CLIQUE</p><h2>Tem jogo que<br />fica pra sempre.</h2><p>Um espaço para celebrar os jogos que fizeram parte da infância — e deixar a próxima geração descobrir por que eles nunca saem de moda.</p><button className="zg-primary-btn" onClick={() => { setCategory('arcade'); document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' }) }}>Revisitar os arcades <ArrowUpRight size={16} /></button></div><div className="zg-promo-visual" /></section>
 
-    <footer className="zg-footer"><img src="/brand/zapgame-logo.svg" alt="Zap Game" /><span>Um memorial vivo dos jogos que marcaram época. © Zap Game · <a href="/sobre">Sobre</a> · <a href="/privacidade">Privacidade</a> · <a href="/termos">Termos</a> · <a href="/direitos-autorais">Direitos autorais</a> · <a href="/contato">Contato</a></span></footer>
+    <footer className="zg-footer"><img src="/brand/neo-play-logo.svg" alt="Neo Play" /><span>Um memorial vivo dos jogos que marcaram época. © Neo Play · <a href="/sobre">Sobre</a> · <a href="/privacidade">Privacidade</a> · <a href="/termos">Termos</a> · <a href="/direitos-autorais">Direitos autorais</a> · <a href="/contato">Contato</a></span></footer>
   </div></main>
 }

@@ -97,7 +97,7 @@ const browserCandidates = [
 ] as const
 
 // Não publicar jogos hospedados por terceiros enquanto a autorização de
-// distribuição e monetização para o Zap Game não estiver documentada.
+// distribuição e monetização para o Neo Play não estiver documentada.
 const browserRecords: typeof browserCandidates[number][] = []
 
 function slugify(value: string) {

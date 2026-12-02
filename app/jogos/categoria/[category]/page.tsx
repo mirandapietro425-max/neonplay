@@ -17,7 +17,7 @@ const categoryIntros: Record<string, string> = {
   aventura: 'Explore histórias, escolhas e mundos de aventura que marcaram a memória dos jogos online.',
   casual: 'Jogos casuais para uma pausa rápida, com experiências simples e partidas fáceis de começar no navegador.',
   corrida: 'Acelere por pistas e desafios de corrida preservados no acervo de jogos de navegador.',
-  esporte: 'Reviva jogos de esporte e partidas clássicas disponíveis no acervo do Zap Game.',
+  esporte: 'Reviva jogos de esporte e partidas clássicas disponíveis no acervo do Neo Play.',
   estrategia: 'Planeje cada movimento em jogos de estratégia, defesa e gestão de recursos.',
   plataforma: 'Salte, desvie de obstáculos e explore aventuras de plataforma do acervo histórico.',
   puzzle: 'Quebra-cabeças, lógica e desafios para resolver jogada por jogada.',
@@ -116,12 +116,12 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category } = await params
   const label = categoryLabels[category]
-  if (!label) return { title: 'Categoria não encontrada | Zap Game', robots: { index: false, follow: true } }
+  if (!label) return { title: 'Categoria não encontrada | Neo Play', robots: { index: false, follow: true } }
   const games = await gamesForCategory(category)
-  const title = `Jogos de ${label} online | Zap Game`
+  const title = `Jogos de ${label} online | Neo Play`
   const description = games.length > 0
-    ? `${categoryIntros[category]} Explore ${games.length} ${games.length === 1 ? 'jogo' : 'jogos'} de ${label.toLocaleLowerCase('pt-BR')} no Zap Game.`
-    : 'Esta categoria ainda não tem jogos publicados no Zap Game. Explore as opções disponíveis no catálogo de jogos de navegador.'
+    ? `${categoryIntros[category]} Explore ${games.length} ${games.length === 1 ? 'jogo' : 'jogos'} de ${label.toLocaleLowerCase('pt-BR')} no Neo Play.`
+    : 'Esta categoria ainda não tem jogos publicados no Neo Play. Explore as opções disponíveis no catálogo de jogos de navegador.'
   const canonical = `/jogos/categoria/${category}`
   const image = `/brand/category-${category}.webp`
   return {
@@ -129,7 +129,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: description.length > 158 ? `${description.slice(0, 155).trimEnd()}…` : description,
     alternates: { canonical },
     robots: { index: games.length > 0, follow: true },
-    openGraph: { type: 'website', locale: 'pt_BR', siteName: 'Zap Game', url: canonical, title, description, images: [{ url: image, alt: `Jogos de ${label} no Zap Game` }] },
+    openGraph: { type: 'website', locale: 'pt_BR', siteName: 'Neo Play', url: canonical, title, description, images: [{ url: image, alt: `Jogos de ${label} no Neo Play` }] },
     twitter: { card: 'summary_large_image', title, description, images: [image] },
   }
 }
@@ -158,7 +158,7 @@ export default async function CategoryPage({ params }: Props) {
     {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: `Jogos de ${label} online | Zap Game`,
+      name: `Jogos de ${label} online | Neo Play`,
       description,
       url: canonical,
       inLanguage: 'pt-BR',
@@ -187,7 +187,7 @@ export default async function CategoryPage({ params }: Props) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd }} />
     <div className="zg-wrap">
       <header className="zg-topbar">
-        <Link href="/" aria-label="Zap Game início"><img className="zg-logo" src="/brand/zapgame-logo.svg" alt="Zap Game" /></Link>
+        <Link href="/" aria-label="Neo Play início"><img className="zg-logo" src="/brand/neo-play-logo.svg" alt="Neo Play" /></Link>
         <nav className="zg-nav" aria-label="Navegação principal"><Link href="/#catalogo">Jogos</Link><Link href="/#categorias">Categorias</Link><Link href="/#sobre">Sobre</Link></nav>
         <Link className="zg-top-cta zg-top-link" href="/">Voltar ao acervo</Link>
       </header>
@@ -201,7 +201,7 @@ export default async function CategoryPage({ params }: Props) {
       </section>
 
       {editorialGames.length > 0 && <section className="zg-category-editorial" aria-labelledby="category-editorial-title">
-        <div className="zg-category-editorial-head"><div><p className="zg-kicker">Seleção do Zap Game</p><h2 id="category-editorial-title">Comece por estas fichas</h2></div><span>Curadoria original</span></div>
+        <div className="zg-category-editorial-head"><div><p className="zg-kicker">Seleção do Neo Play</p><h2 id="category-editorial-title">Comece por estas fichas</h2></div><span>Curadoria original</span></div>
         <div className="zg-category-editorial-grid">{editorialGames.map((game) => (
           <TrackedGameLink key={`editorial-${game.id}`} href={`/jogos/${game.slug}`} className="zg-category-editorial-card" gameSlug={game.slug} gameTitle={game.title} gameSource={game.source} gameCategory={game.category} sourceCategory={category} placement="category_featured">
             <div><b>{game.title}</b><p>{game.editorial.description}</p></div><span aria-hidden="true">↗</span>
@@ -233,7 +233,7 @@ export default async function CategoryPage({ params }: Props) {
       </section>}
 
       <div className="zg-detail-back"><Link href="/">← Voltar para todos os jogos</Link><Link href="/#categorias">Explorar outras categorias →</Link></div>
-      <footer className="zg-footer"><img src="/brand/zapgame-logo.svg" alt="Zap Game" /><span>Um memorial vivo dos jogos que marcaram época. © Zap Game · <Link href="/sobre">Sobre</Link> · <Link href="/privacidade">Privacidade</Link> · <Link href="/termos">Termos</Link> · <Link href="/direitos-autorais">Direitos autorais</Link> · <Link href="/contato">Contato</Link></span></footer>
+      <footer className="zg-footer"><img src="/brand/neo-play-logo.svg" alt="Neo Play" /><span>Um memorial vivo dos jogos que marcaram época. © Neo Play · <Link href="/sobre">Sobre</Link> · <Link href="/privacidade">Privacidade</Link> · <Link href="/termos">Termos</Link> · <Link href="/direitos-autorais">Direitos autorais</Link> · <Link href="/contato">Contato</Link></span></footer>
     </div>
   </main>
 }

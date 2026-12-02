@@ -24,13 +24,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const guide = intentGuideBySlug.get(slug)
-  if (!guide) return { title: 'Guia não encontrado | Zap Game', robots: { index: false, follow: true } }
+  if (!guide) return { title: 'Guia não encontrado | Neo Play', robots: { index: false, follow: true } }
   return createPageMetadata({
-    title: `${guide.title} | Zap Game`,
+    title: `${guide.title} | Neo Play`,
     description: guide.description,
     path: `/guias/tema/${guide.slug}`,
     image: guideArt[guide.slug]?.image,
-    imageAlt: `Imagem do guia ${guide.title} — Zap Game`,
+    imageAlt: `Imagem do guia ${guide.title} — Neo Play`,
     type: 'article',
   })
 }
@@ -67,14 +67,14 @@ export default async function IntentGuidePage({ params }: Props) {
       <p style={{ fontSize: '1.12rem', maxWidth: 760 }}>{guide.intro}</p>
       <GuideRecommendationGrid guide={guide.slug} items={recommendations} />
       {guide.sections.map((section) => <section key={section.heading}><h2>{section.heading}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>)}
-      <h2>Jogos relacionados no Zap Game</h2>
+      <h2>Jogos relacionados no Neo Play</h2>
       <div className="zg-related-grid">{guide.games.map((game) => <Link className="zg-related-card" key={game.href} href={game.href}><span>{game.title}</span><small>{game.reason}</small></Link>)}</div>
       {relatedCategories.length > 0 && <section className="zg-guide-category-links">
         <h2>Explore o acervo por categoria</h2>
         <div className="zg-guide-category-link-list">{relatedCategories.map((related) => <Link key={related.slug} href={`/jogos/categoria/${related.slug}`}>Jogos de {related.label}</Link>)}</div>
       </section>}
       <section><h2>Perguntas frequentes</h2>{guide.faqs.map((faq) => <div key={faq.question}><h3>{faq.question}</h3><p>{faq.answer}</p></div>)}</section>
-      <p style={{ marginTop: '2rem' }}><Link href="/contato">Encontrou uma informação desatualizada? Fale com o Zap Game.</Link></p>
+      <p style={{ marginTop: '2rem' }}><Link href="/contato">Encontrou uma informação desatualizada? Fale com o Neo Play.</Link></p>
     </article>
   </div></main>
 }

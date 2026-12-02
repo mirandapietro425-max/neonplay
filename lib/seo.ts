@@ -18,7 +18,7 @@ export function createPageMetadata({
   description,
   path,
   image = DEFAULT_SOCIAL_IMAGE,
-  imageAlt = `${title} — Zap Game`,
+  imageAlt = `${title} — Neo Play`,
   type = 'website',
 }: PageSeoOptions): Metadata {
   const canonical = path === '/' ? SEO_SITE_ORIGIN : new URL(path, SEO_SITE_URL).href
@@ -31,7 +31,7 @@ export function createPageMetadata({
     openGraph: {
       type,
       locale: 'pt_BR',
-      siteName: 'Zap Game',
+      siteName: 'Neo Play',
       url: canonical,
       title,
       description,

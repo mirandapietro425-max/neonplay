@@ -3,10 +3,10 @@ import Link from 'next/link'
 import { createPageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Guias de jogos de navegador | Zap Game',
-  description: 'Guias e critérios editoriais do Zap Game para escolher jogos de navegador com mais facilidade.',
+  title: 'Guias de jogos de navegador | Neo Play',
+  description: 'Guias e critérios editoriais do Neo Play para escolher jogos de navegador com mais facilidade.',
   path: '/guias',
-  imageAlt: 'Guias de jogos de navegador do Zap Game',
+  imageAlt: 'Guias de jogos de navegador do Neo Play',
 })
 
 const guides = [
@@ -23,7 +23,7 @@ const guides = [
 
 export default function GuidesPage() {
   return <main className="zg-shell zg-guides-page"><div className="zg-wrap" style={{ maxWidth: 1180, paddingBlock: '2rem 4rem' }}>
-    <Link className="zg-guides-back" href="/">← Voltar ao Zap Game</Link>
+    <Link className="zg-guides-back" href="/">← Voltar ao Neo Play</Link>
     <section className="zg-guides-hero"><div className="zg-guides-hero-copy"><p className="zg-eyebrow">CURADORIA ZAP GAME</p><h1>Encontre seu próximo <span>jogo.</span></h1><p>Guias para escolher uma experiência de navegador sem depender apenas do título ou da imagem.</p><div className="zg-guides-hero-meta"><span><b>09</b> guias</span><span><b>12</b> jogos comparados</span><span><b>01</b> quiz interativo</span></div></div></section>
     <section className="zg-guides-intro"><div><p className="zg-kicker">MAPA DE DESCOBERTA</p><h2>Escolha um caminho.</h2></div><p>Organizamos os jogos por intenção de uso e explicamos os critérios da curadoria, sem inventar avaliações ou recursos que não estejam confirmados.</p></section>
     <div className="zg-guides-grid">{guides.map((guide, index) => <Link className={`zg-guide-card${guide.featured ? ' zg-guide-card-featured' : ''}`} style={{ backgroundImage: `linear-gradient(145deg, rgba(12,17,38,.78), rgba(17,21,37,.98) 78%), url('${guide.image}')` }} key={guide.href} href={guide.href}><div className="zg-guide-card-top"><span className="zg-guide-index">0{index + 1}</span><span className="zg-guide-type">{guide.type}</span><span className="zg-guide-arrow">↗</span></div><h3>{guide.title}</h3><p>{guide.text}</p><span className="zg-guide-read">Abrir guia</span></Link>)}</div>

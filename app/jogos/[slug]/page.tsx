@@ -31,7 +31,7 @@ function gameCategory(game: DetailGame) {
 function gameSummary(game: DetailGame) {
   if ('editorial' in game && game.editorial?.description) return game.editorial.description
   const summary = game.summary?.trim()
-  return summary || `${game.title} é um jogo de ${gameCategory(game).toLocaleLowerCase('pt-BR')}. Consulte a ficha, explore jogos relacionados e abra a versão disponível no acervo do Zap Game.`
+  return summary || `${game.title} é um jogo de ${gameCategory(game).toLocaleLowerCase('pt-BR')}. Consulte a ficha, explore jogos relacionados e abra a versão disponível no acervo do Neo Play.`
 }
 
 function metaDescription(game: DetailGame) {
@@ -59,7 +59,7 @@ function displayEditorialDate(value: string) {
 }
 
 function editorialSourceLabel(source: 'zapgame-tested' | 'partner-stated') {
-  return source === 'zapgame-tested' ? 'testado pelo Zap Game' : 'informado pelo parceiro'
+  return source === 'zapgame-tested' ? 'testado pelo Neo Play' : 'informado pelo parceiro'
 }
 
 function editorialDeviceLabel(device: 'desktop' | 'mobile' | 'tablet') {
@@ -82,16 +82,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const game = await getGame(slug)
   if (!game) return {
-    title: 'Jogo não encontrado | Zap Game',
-    description: 'Esta ficha não existe ou não está publicada no Zap Game. Volte ao catálogo para explorar outros jogos.',
+    title: 'Jogo não encontrado | Neo Play',
+    description: 'Esta ficha não existe ou não está publicada no Neo Play. Volte ao catálogo para explorar outros jogos.',
     robots: { index: false, follow: true },
     alternates: null,
     openGraph: null,
     twitter: null,
   }
 
-  const baseTitle = `${game.title} | Zap Game`
-  const descriptiveTitle = `${game.title}: jogo de ${gameCategory(game)} | Zap Game`
+  const baseTitle = `${game.title} | Neo Play`
+  const descriptiveTitle = `${game.title}: jogo de ${gameCategory(game)} | Neo Play`
   const title = baseTitle.length < 30 && descriptiveTitle.length <= 60 ? descriptiveTitle : baseTitle
   const description = metaDescription(game)
   const canonical = `/jogos/${game.slug}`
@@ -101,13 +101,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title,
     description,
-    applicationName: 'Zap Game',
+    applicationName: 'Neo Play',
     alternates: { canonical },
     robots: { index: indexable, follow: true, googleBot: { index: indexable, follow: true, 'max-image-preview': 'large' } },
     openGraph: {
       type: 'article',
       locale: 'pt_BR',
-      siteName: 'Zap Game',
+      siteName: 'Neo Play',
       url: canonical,
       title,
       description,
@@ -132,14 +132,14 @@ export default async function GamePage({ params }: Props) {
   const playHint = game.source === 'internet-archive' ? 'A versão arquivada abre em uma nova aba.' : game.source === 'gamepix' ? 'A versão disponível pelo GamePix abre em uma nova aba.' : 'A versão do navegador abre em uma nova aba.'
   const hasDistinctSource = game.sourceUrl !== game.launchUrl
   const summaryAttribution = 'editorial' in game && game.editorial
-    ? 'Texto editorial do Zap Game, baseado na proposta informada pelo parceiro'
+    ? 'Texto editorial do Neo Play, baseado na proposta informada pelo parceiro'
     : game.source === 'internet-archive'
     ? game.summaryOrigin === 'internet-archive-translation'
       ? 'Descrição traduzida do registro do Internet Archive'
       : game.summaryOrigin === 'archive-placeholder'
         ? 'Descrição específica ainda não disponível no registro consultado'
         : 'Descrição do registro do Internet Archive'
-    : game.source === 'gamepix' ? 'Descrição fornecida pelo GamePix' : 'Descrição editorial do Zap Game'
+    : game.source === 'gamepix' ? 'Descrição fornecida pelo GamePix' : 'Descrição editorial do Neo Play'
   const relatedGames = [...catalogGames.filter((item) => item.category === game.category && item.slug !== game.slug), ...gamePixGames.filter((item) => item.category === game.category && item.slug !== game.slug)]
     .sort((a, b) => {
       const aEditorial = 'editorial' in a && a.editorial ? 1 : 0
@@ -171,7 +171,7 @@ export default async function GamePage({ params }: Props) {
     controls ? `Controles: ${controls}` : null,
     session ? `Sessão: ${session}` : null,
     difficulty ? `Dificuldade: ${difficulty}` : null,
-    verifiedAt ? `Verificado pelo Zap Game em ${displayEditorialDate(verifiedAt)}` : null,
+    verifiedAt ? `Verificado pelo Neo Play em ${displayEditorialDate(verifiedAt)}` : null,
     `Indicado para: ${editorial.audience}`,
     editorial.whyPlay,
     editorial.editorialNote,
@@ -216,7 +216,7 @@ export default async function GamePage({ params }: Props) {
   const organizationSchema = {
     '@type': 'Organization',
     '@id': `${siteOrigin}#organization`,
-    name: 'Zap Game',
+    name: 'Neo Play',
     url: siteOrigin,
   }
   const webPageSchema = {
@@ -240,7 +240,7 @@ export default async function GamePage({ params }: Props) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(structuredData) }} />
     <div className="zg-wrap">
       <header className="zg-topbar">
-        <Link href="/" aria-label="Zap Game início"><img className="zg-logo" src="/brand/zapgame-logo.svg" alt="Zap Game" /></Link>
+        <Link href="/" aria-label="Neo Play início"><img className="zg-logo" src="/brand/neo-play-logo.svg" alt="Neo Play" /></Link>
         <nav className="zg-nav" aria-label="Navegação principal"><Link href="/#catalogo">Jogos</Link><Link href="/#categorias">Categorias</Link><Link href="/#sobre">Sobre</Link></nav>
         <Link className="zg-top-cta zg-top-link" href="/">Voltar ao acervo</Link>
       </header>
@@ -272,7 +272,7 @@ export default async function GamePage({ params }: Props) {
         <section className="zg-detail-information">
           <div>
             <p className="zg-kicker">Sobre o jogo</p>
-            <h2>{game.title} no acervo Zap Game</h2>
+            <h2>{game.title} no acervo Neo Play</h2>
             <p>Esta ficha reúne a descrição e os dados que estão disponíveis na fonte indicada. Crédito, data e assuntos abaixo reproduzem o que informa o serviço de origem; não confirmam, por si só, autoria ou data de lançamento.</p>
             <p>O botão abre a versão disponível em {sourceName}. A disponibilidade e a compatibilidade dependem do serviço externo.</p>
           </div>
@@ -289,7 +289,7 @@ export default async function GamePage({ params }: Props) {
 
         {'editorial' in game && game.editorial && <section className="zg-detail-information">
           <div>
-            <p className="zg-kicker">Curadoria Zap Game</p>
+            <p className="zg-kicker">Curadoria Neo Play</p>
             <h2>Por que conhecer {game.title}?</h2>
             {game.editorial.headline && <p className="zg-kicker">{game.editorial.headline}</p>}
             <p>{game.editorial.whyPlay}</p>
@@ -303,7 +303,7 @@ export default async function GamePage({ params }: Props) {
             {session && <div><dt>Sessão</dt><dd>{session}</dd></div>}
             {controls && <div><dt>Controles</dt><dd>{controls}</dd></div>}
             {difficulty && <div><dt>Dificuldade (curadoria)</dt><dd>{difficulty}</dd></div>}
-            {verifiedAt && <div><dt>Verificado pelo Zap Game</dt><dd>{displayEditorialDate(verifiedAt)}</dd></div>}
+            {verifiedAt && <div><dt>Verificado pelo Neo Play</dt><dd>{displayEditorialDate(verifiedAt)}</dd></div>}
             {game.editorial.tags && <div><dt>Temas</dt><dd>{game.editorial.tags.join(' · ')}</dd></div>}
             <div><dt>Tipo de conteúdo</dt><dd>Comentário editorial baseado na descrição informada pelo parceiro</dd></div>
           </dl>
@@ -316,7 +316,7 @@ export default async function GamePage({ params }: Props) {
 
         <section className="zg-detail-information">
           <div><p className="zg-kicker">Continue a descoberta</p><h2>Escolha o próximo jogo</h2><p>Use o <Link href="/guias/qual-jogo-escolher">quiz de recomendação</Link> ou consulte o <Link href="/guias/comparativo-jogos-de-navegador">comparativo editorial</Link> para encontrar outra experiência.</p></div>
-          <dl className="zg-game-facts"><div><dt>Mais guias</dt><dd><Link href="/guias">Ver a central de guias</Link></dd></div><div><dt>Correções</dt><dd><Link href="/contato">Falar com o Zap Game</Link></dd></div></dl>
+          <dl className="zg-game-facts"><div><dt>Mais guias</dt><dd><Link href="/guias">Ver a central de guias</Link></dd></div><div><dt>Correções</dt><dd><Link href="/contato">Falar com o Neo Play</Link></dd></div></dl>
         </section>
 
         <div className="zg-mobile-playbar" aria-label="Ação principal do jogo">
@@ -327,7 +327,7 @@ export default async function GamePage({ params }: Props) {
         <div className="zg-detail-back"><Link href="/">← Voltar para todos os jogos</Link>{categoryHref && <Link href={categoryHref}>Explorar categoria {category} →</Link>}</div>
       </article>
 
-      <footer className="zg-footer"><img src="/brand/zapgame-logo.svg" alt="Zap Game" /><span>Um memorial vivo dos jogos que marcaram época. © Zap Game · <Link href="/sobre">Sobre</Link> · <Link href="/privacidade">Privacidade</Link> · <Link href="/termos">Termos</Link> · <Link href="/direitos-autorais">Direitos autorais</Link> · <Link href="/contato">Contato</Link></span></footer>
+      <footer className="zg-footer"><img src="/brand/neo-play-logo.svg" alt="Neo Play" /><span>Um memorial vivo dos jogos que marcaram época. © Neo Play · <Link href="/sobre">Sobre</Link> · <Link href="/privacidade">Privacidade</Link> · <Link href="/termos">Termos</Link> · <Link href="/direitos-autorais">Direitos autorais</Link> · <Link href="/contato">Contato</Link></span></footer>
     </div>
   </main>
 }

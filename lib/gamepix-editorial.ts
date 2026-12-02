@@ -26,7 +26,7 @@ export const gamePixEditorial: Record<string, GamePixEditorial> = {
     description: 'Body Drop 3D usa física, movimento e impacto como centro da experiência. A graça está em observar como o personagem reage a cada situação e em descobrir o comportamento mais interessante de cada cenário.',
     whyPlay: 'É uma opção diferente para quem prefere experimentar movimentos e simulações rápidas em vez de seguir uma campanha longa.',
     audience: 'Indicado para quem gosta de física, simulação casual e partidas curtas.',
-    editorialNote: 'Texto editorial do Zap Game baseado na proposta apresentada pelo parceiro GamePix; a disponibilidade pode mudar conforme a versão externa.',
+    editorialNote: 'Texto editorial do Neo Play baseado na proposta apresentada pelo parceiro GamePix; a disponibilidade pode mudar conforme a versão externa.',
   },
   '35LBE': {
     description: 'Basketball Stars leva o basquete para partidas diretas, com foco em arremessos, defesa e disputa entre equipes. A proposta é começar rapidamente e concentrar a atenção nos momentos decisivos de cada confronto.',
@@ -58,7 +58,7 @@ export const gamePixEditorial: Record<string, GamePixEditorial> = {
     description: 'Alpha Guns é um jogo de ação lateral com inspiração nos clássicos de tiro arcade. O jogador avança por fases, enfrenta ameaças e mantém o ritmo em uma experiência centrada em movimento e disparos.',
     whyPlay: 'É uma boa porta de entrada para quem procura ação direta e fases fáceis de entender.',
     audience: 'Indicado para fãs de tiro 2D, ação arcade e jogos com visual retrô.',
-    editorialNote: 'A página do Zap Game acrescenta contexto ao título, enquanto a versão jogável e seus recursos pertencem ao parceiro GamePix.',
+    editorialNote: 'A página do Neo Play acrescenta contexto ao título, enquanto a versão jogável e seus recursos pertencem ao parceiro GamePix.',
   },
   '40344': {
     description: 'Bomber Friends coloca os participantes em uma arena de obstáculos e explosões. O desafio está em usar o espaço com cuidado, encontrar oportunidades e evitar ficar preso pelas próprias decisões.',
@@ -80,7 +80,7 @@ export const gamePixEditorial: Record<string, GamePixEditorial> = {
     description: 'Babel Tower é uma experiência de construção e gerenciamento baseada no crescimento de uma torre. A progressão depende de organizar trabalhadores e acompanhar a expansão do projeto ao longo da partida.',
     whyPlay: 'A proposta é interessante para quem gosta de ver um projeto crescer aos poucos e tomar decisões de administração.',
     audience: 'Indicado para fãs de construção, gerenciamento e evolução progressiva.',
-    editorialNote: 'Os detalhes de recursos e progressão podem ser atualizados pelo parceiro sem aviso ao Zap Game.',
+    editorialNote: 'Os detalhes de recursos e progressão podem ser atualizados pelo parceiro sem aviso ao Neo Play.',
   },
   '40307': {
     description: 'Basket Champs leva o basquete para uma competição em formato de campeonato. A experiência combina partidas esportivas objetivas com a sensação de avançar por uma sequência de confrontos.',

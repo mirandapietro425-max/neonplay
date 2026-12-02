@@ -1,4 +1,4 @@
-# Plano de receita do Zap Game
+# Plano de receita do Neo Play
 
 ## Modelo
 
