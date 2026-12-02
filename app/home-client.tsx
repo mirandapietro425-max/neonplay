@@ -22,36 +22,42 @@ type GamePixGame = {
   source: 'gamepix'
   providerRank: number
 }
-type Game = CatalogGame | GamePixGame
+type GameMonetizeGame = Omit<GamePixGame, 'source'> & { source: 'gamemonetize' }
+type Game = CatalogGame | GamePixGame | GameMonetizeGame
 type HomeClientProps = { initialGames: Game[] }
 const fetcher = (url: string) => fetch(url, { cache: 'no-store' }).then((r) => r.json())
-const names: Record<string, string> = { todos: 'Todos', gamepix: 'GamePix', ...categoryLabels }
+const names: Record<string, string> = { todos: 'Todos', gamepix: 'GamePix', gamemonetize: 'GameMonetize.com', ...categoryLabels }
 
 function categoryArt(category: string) {
   return `/brand/category-${category === 'gamepix' ? 'arcade' : category}.webp`
 }
 
 function imageFor(game: Game) {
-  return game.source === 'gamepix' ? game.imageUrl : game.imagePath
+  return game.source === 'gamepix' || game.source === 'gamemonetize' ? game.imageUrl : game.imagePath
 }
 
 function isGamePix(game: Game): game is GamePixGame {
   return game.source === 'gamepix'
 }
 
+function isGameMonetize(game: Game): game is GameMonetizeGame {
+  return game.source === 'gamemonetize'
+}
+
 export default function Page({ initialGames }: HomeClientProps) {
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('todos')
-  const [source, setSource] = useState<'todos' | 'gamepix'>('todos')
+  const [source, setSource] = useState<'todos' | 'gamepix' | 'gamemonetize'>('todos')
   const [sort, setSort] = useState<'featured' | 'az'>('featured')
   const [visibleCount, setVisibleCount] = useState(90)
   const searchRef = useRef<HTMLInputElement>(null)
   useEffect(() => { setVisibleCount(90) }, [search, category, source, sort])
   const { data, isLoading, error, mutate } = useSWR<{ games?: Game[] }>('/api/games?source=gamepix', fetcher, { revalidateOnFocus: false })
+  const { data: gameMonetizeData, isLoading: isGameMonetizeLoading, error: gameMonetizeError, mutate: mutateGameMonetize } = useSWR<{ games?: Game[] }>('/api/games?source=gamemonetize', fetcher, { revalidateOnFocus: false })
 
   const allGames = useMemo(() => data
-    ? [...catalogGames, ...(data.games ?? []).filter(isGamePix)]
-    : initialGames, [data, initialGames])
+    ? [...catalogGames, ...(data.games ?? []).filter(isGamePix), ...(gameMonetizeData?.games ?? []).filter(isGameMonetize)]
+    : initialGames, [data, gameMonetizeData, initialGames])
   const categories = useMemo(() => Array.from(new Set(allGames.map((game) => game.category)))
     .filter((id) => id !== 'gamepix')
     .map((id) => ({ id, count: allGames.filter((game) => game.category === id).length })), [allGames])
@@ -69,6 +75,9 @@ export default function Page({ initialGames }: HomeClientProps) {
       if (isGamePix(a) && isGamePix(b)) return a.providerRank - b.providerRank
       if (isGamePix(a)) return 1
       if (isGamePix(b)) return -1
+      if (isGameMonetize(a) && isGameMonetize(b)) return a.providerRank - b.providerRank
+      if (isGameMonetize(a)) return -1
+      if (isGameMonetize(b)) return 1
       return compareCatalogPopularity(a, b)
     })
   }, [allGames, category, search, sort, source])
@@ -119,6 +128,7 @@ export default function Page({ initialGames }: HomeClientProps) {
       <div className="zg-category-row" id="categorias">
         <button className={`zg-filter ${category === 'todos' && source === 'todos' ? 'active' : ''}`} onClick={() => { setCategory('todos'); setSource('todos') }}>Todos <span>{allGames.length}</span></button>
         <button className={`zg-filter ${source === 'gamepix' ? 'active' : ''}`} onClick={() => { setSource('gamepix'); setCategory('todos') }}>GamePix <span>{allGames.filter((game) => game.source === 'gamepix').length}</span></button>
+        <button className={`zg-filter ${source === 'gamemonetize' ? 'active' : ''}`} onClick={() => { setSource('gamemonetize'); setCategory('todos') }}>GameMonetize.com <span>{allGames.filter((game) => game.source === 'gamemonetize').length}</span></button>
         {categories.map((item) => <button key={item.id} className={`zg-filter ${category === item.id && source === 'todos' ? 'active' : ''}`} onClick={() => setCategory(item.id)}>{names[item.id] ?? item.id} <span>{item.count}</span></button>)}
       </div>
 
@@ -128,6 +138,8 @@ export default function Page({ initialGames }: HomeClientProps) {
 
       {isLoading && <div className="zg-source-status">Carregando o catálogo GamePix…</div>}
       {error && <div className="zg-source-error">Não foi possível atualizar o GamePix. <button onClick={() => void mutate()}>Tentar novamente</button></div>}
+      {isGameMonetizeLoading && <div className="zg-source-status">Carregando o catálogo GameMonetize.com…</div>}
+      {gameMonetizeError && <div className="zg-source-error">Não foi possível atualizar o GameMonetize.com. <button onClick={() => void mutateGameMonetize()}>Tentar novamente</button></div>}
 
       {!search && category === 'todos' && source === 'todos' && featuredGames.length > 0 && <div className="zg-discovery">
         <div className="zg-discovery-head"><div><p className="zg-kicker">Destaques do catálogo</p><h3>Escolhas para começar</h3></div><span>Seleção GamePix</span></div>
@@ -148,6 +160,7 @@ export default function Page({ initialGames }: HomeClientProps) {
         <div className="zg-game-grid">{visibleGames.map((game) => <a className="zg-game-card" key={game.id} href={`/jogos/${game.slug}`} aria-label={`Ver ficha de ${game.title} e jogar agora`} onClick={() => trackGameOpen(game, 'catalog')}>
           {game.source === 'browser-games' && <b className="zg-browser-tag">Jogue agora</b>}
           {game.source === 'gamepix' && <b className="zg-gamepix-tag">Parceiro GamePix</b>}
+          {game.source === 'gamemonetize' && <b className="zg-gamepix-tag">GameMonetize.com</b>}
           <div className="zg-game-thumb"><img src={imageFor(game)} alt={`Capa de ${game.title}`} loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = categoryArt(game.category) }} /><span className="zg-play-mark"><ArrowUpRight size={14} /></span></div>
           <div className="zg-game-info"><strong>{game.title}</strong><small>{names[game.category] ?? game.category}</small><span className="zg-card-cta">Ver ficha e jogar <span aria-hidden="true">↗</span></span></div>
         </a>)}</div>

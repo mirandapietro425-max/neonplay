@@ -3,13 +3,14 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { catalogGames, categoryLabels, compareCatalogPopularity } from '@/lib/game-catalog'
 import { getGamePixGames, type GamePixCatalogGame } from '@/lib/gamepix-catalog'
+import { getGameMonetizeGames, type GameMonetizeCatalogGame } from '@/lib/gamemonetize-catalog'
 import { hasDistinctiveGameSummary } from '@/lib/game-seo'
 import { TrackedGameLink } from '@/components/tracked-game-link'
 
 const siteOrigin = 'https://www.zapgame.com.br'
 const categoryIds = Object.keys(categoryLabels)
 type Props = { params: Promise<{ category: string }> }
-type CategoryGame = (typeof catalogGames)[number] | GamePixCatalogGame
+type CategoryGame = (typeof catalogGames)[number] | GamePixCatalogGame | GameMonetizeCatalogGame
 
 const categoryIntros: Record<string, string> = {
   acao: 'Reviva combates, desafios e aventuras de ação preservados em diferentes gerações de jogos de navegador.',
@@ -61,13 +62,17 @@ function compareCategoryGames(a: CategoryGame, b: CategoryGame) {
   if (a.source === 'gamepix' && b.source === 'gamepix') return a.providerRank - b.providerRank
   if (a.source === 'gamepix') return -1
   if (b.source === 'gamepix') return 1
+  if (a.source === 'gamemonetize' && b.source === 'gamemonetize') return a.providerRank - b.providerRank
+  if (a.source === 'gamemonetize') return -1
+  if (b.source === 'gamemonetize') return 1
   return compareCatalogPopularity(a, b)
 }
 
 async function gamesForCategory(category: string): Promise<CategoryGame[]> {
   const staticGames = catalogGames.filter((game) => game.category === category)
   const gamePixGames = (await getGamePixGames()).filter((game) => game.category === category)
-  return [...staticGames, ...gamePixGames].sort(compareCategoryGames)
+  const gameMonetizeGames = (await getGameMonetizeGames()).filter((game) => game.category === category)
+  return [...staticGames, ...gamePixGames, ...gameMonetizeGames].sort(compareCategoryGames)
 }
 
 function isIndexableEditorialGame(game: CategoryGame): game is FeaturedGame {
@@ -139,7 +144,8 @@ export default async function CategoryPage({ params }: Props) {
   const label = categoryLabels[category]
   if (!label) notFound()
   const gamePixGames = await getGamePixGames()
-  const allGames: CategoryGame[] = [...catalogGames, ...gamePixGames]
+  const gameMonetizeGames = await getGameMonetizeGames()
+  const allGames: CategoryGame[] = [...catalogGames, ...gamePixGames, ...gameMonetizeGames]
   const games = allGames.filter((game) => game.category === category).sort(compareCategoryGames)
   const description = categoryIntros[category]
   const editorialGames = games.filter(isIndexableEditorialGame)
@@ -214,6 +220,7 @@ export default async function CategoryPage({ params }: Props) {
           <TrackedGameLink key={game.id} className="zg-game-card" href={`/jogos/${game.slug}`} ariaLabel={`Ver ficha de ${game.title} e jogar agora`} gameSlug={game.slug} gameTitle={game.title} gameSource={game.source} gameCategory={game.category} sourceCategory={category} placement="category_grid">
             {game.source === 'browser-games' && <b className="zg-browser-tag">Jogue agora</b>}
             {game.source === 'gamepix' && <b className="zg-gamepix-tag">GamePix</b>}
+            {game.source === 'gamemonetize' && <b className="zg-gamepix-tag">GameMonetize.com</b>}
             <div className="zg-game-thumb"><img src={imageFor(game)} alt={`Capa de ${game.title}`} loading="lazy" /><span className="zg-play-mark"><span aria-hidden="true">↗</span></span></div>
             <div className="zg-game-info"><strong>{game.title}</strong><small>{label}</small></div>
           </TrackedGameLink>

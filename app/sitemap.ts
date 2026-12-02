@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { catalogGames, categoryLabels } from '@/lib/game-catalog'
 import { getGamePixGames } from '@/lib/gamepix-catalog'
+import { getGameMonetizeGames } from '@/lib/gamemonetize-catalog'
 import { hasDistinctiveGameSummary } from '@/lib/game-seo'
 import { intentGuides } from '@/lib/intent-guides'
 
@@ -9,7 +10,8 @@ export const revalidate = 600
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const gamePixGames = await getGamePixGames()
-  const categoriesWithGames = new Set([...catalogGames, ...gamePixGames].map((game) => game.category))
+  const gameMonetizeGames = await getGameMonetizeGames()
+  const categoriesWithGames = new Set([...catalogGames, ...gamePixGames, ...gameMonetizeGames].map((game) => game.category))
   const categoryPages: MetadataRoute.Sitemap = Object.keys(categoryLabels)
     .filter((category) => categoriesWithGames.has(category))
     .map((category) => ({
@@ -27,6 +29,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${siteOrigin}/jogos/${game.slug}`,
     changeFrequency: 'weekly',
     priority: 0.6,
+    images: game.imageUrl ? [game.imageUrl] : undefined,
+  }))
+  const gameMonetizePages: MetadataRoute.Sitemap = gameMonetizeGames.map((game) => ({
+    url: `${siteOrigin}/jogos/${game.slug}`,
+    changeFrequency: 'daily',
+    priority: 0.55,
     images: game.imageUrl ? [game.imageUrl] : undefined,
   }))
 
@@ -48,5 +56,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...categoryPages,
     ...staticGamePages,
     ...gamePixPages,
+    ...gameMonetizePages,
   ]
 }
