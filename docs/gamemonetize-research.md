@@ -19,3 +19,9 @@ O Neo Play usa `GAMEMONETIZE_FEED_URL` somente no servidor. Sem a URL oficial en
 ## Limites de implementação
 
 O adaptador normaliza apenas registros retornados pelo feed oficial, valida URLs HTTP/HTTPS, limita a 300 jogos, remove duplicados e marca a origem como `gamemonetize`. Jogos GameMonetize só entram no catálogo principal depois de o feed oficial retornar jogos válidos e essa integração ser confirmada.
+
+## Publisher Game Feed (conta Neo Play)
+
+Em 02/12/2026, a conta publisher `mirandapietro425@gmail.com` abriu a página oficial `https://gamemonetize.com/account/gamefeed.php`. A página oferece geração oficial de feed em JSON ou XML, com filtros de quantidade, categoria, empresa, plataforma, copyright e nome do jogo, além do botão `Generate Game Feed` / `Gerar Feed de Jogos`. Após a geração, a página mostra jogos com links oficiais individuais XML/JSON. Ainda não configurar o projeto com uma URL até identificar e validar a URL de feed completa e confirmá-la como feed oficial da conta.
+
+A página de websites mostrou o snippet oficial GameMonetize e o domínio `zapgame.com.br` como `Waiting to approval`; o `ads.txt` público já retorna HTTP 200 com as linhas oficiais, mas o painel ainda exibe `MISSING ADS.TXT SNIPPET`, possivelmente por cache/processamento pendente.
