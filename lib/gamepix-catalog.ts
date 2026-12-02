@@ -2,6 +2,7 @@ import { cache } from 'react'
 import { gamePixEditorial, type GamePixEditorial } from '@/lib/gamepix-editorial'
 
 const GAMEPIX_CATALOG_LIMIT = 1000
+const GAMEPIX_PAGE_SIZE = 500
 
 export type GamePixCatalogGame = {
   id: string
@@ -122,12 +123,18 @@ export const getGamePixGames = cache(async function getGamePixGames(): Promise<G
   if (!sid) return []
 
   try {
-    const response = await fetch(`https://games.gamepix.com/games?sid=${encodeURIComponent(sid)}&limit=1000&offset=0`, {
-      next: { revalidate: 3600 },
-    })
-    if (!response.ok) return []
-    const payload = await response.json() as { data?: Record<string, unknown>[]; games?: Record<string, unknown>[] } | Record<string, unknown>[]
-    const records = Array.isArray(payload) ? payload : payload.data ?? payload.games ?? []
+    const pages = await Promise.all(
+      Array.from({ length: Math.ceil(GAMEPIX_CATALOG_LIMIT / GAMEPIX_PAGE_SIZE) }, async (_, pageIndex) => {
+        const offset = pageIndex * GAMEPIX_PAGE_SIZE
+        const response = await fetch(`https://games.gamepix.com/games?sid=${encodeURIComponent(sid)}&limit=${GAMEPIX_PAGE_SIZE}&offset=${offset}`, {
+          next: { revalidate: 3600 },
+        })
+        if (!response.ok) throw new Error(`GamePix API returned HTTP ${response.status}`)
+        const payload = await response.json() as { data?: Record<string, unknown>[]; games?: Record<string, unknown>[] } | Record<string, unknown>[]
+        return Array.isArray(payload) ? payload : payload.data ?? payload.games ?? []
+      }),
+    )
+    const records = pages.flat()
     const candidates = records.flatMap((game) => {
       const providerId = typeof game.id === 'string' ? game.id : typeof game.gid === 'string' ? game.gid : ''
       const title = (typeof game.title === 'string' ? game.title : typeof game.name === 'string' ? game.name : '').trim()
