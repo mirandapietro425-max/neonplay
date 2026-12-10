@@ -1,0 +1,50 @@
+# Operação do Neo Play
+
+## Variáveis do ambiente
+
+Configure estas variáveis no projeto de produção:
+
+| Variável | Onde é usada | Obrigatória |
+|---|---|---|
+| `GAMEPIX_API_KEY` | Catálogo server-side do GamePix | Sim para o catálogo GamePix |
+| `GAMEMONETIZE_FEED_URL` | Feed oficial JSON/XML do GameMonetize | Não |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 | Não, mas necessária para medir o site no GA4 |
+
+O valor de `NEXT_PUBLIC_GA_MEASUREMENT_ID` deve ter o formato `G-XXXXXXXXXX`. Ele não é a propriedade do Google Analytics nem o código do AdSense.
+
+## Google Analytics 4
+
+1. Crie ou selecione uma propriedade GA4 na conta Google que administra o domínio.
+2. Crie um fluxo de dados Web para `https://www.zapgame.com.br`.
+3. Copie o Measurement ID que começa com `G-`.
+4. Salve esse valor como `NEXT_PUBLIC_GA_MEASUREMENT_ID` no ambiente de produção.
+5. Faça um novo deploy.
+6. Abra o site e confirme em **Relatórios > Tempo real** se a visita aparece.
+
+O código registra page views da entrada inicial e também das navegações internas do App Router. Eventos de descoberta e clique para jogar continuam sendo enviados pelos componentes existentes.
+
+A criação da propriedade, do fluxo e das definições no Google Analytics precisa ser feita no painel do Google. A conta conectada à sessão de desenvolvimento não expôs uma propriedade GA4 para configuração automática.
+
+## AdSense
+
+O layout já carrega o script do publisher configurado no projeto. A aprovação do domínio e a publicação de blocos de anúncio são etapas do painel do AdSense. Não incentive cliques, não compre tráfego e não coloque anúncios em posições que confundam o visitante com o botão de jogar.
+
+Antes de ativar novos formatos, valide `ads.txt`, consentimento aplicável, política de privacidade e experiência em celular. A receita deve ser avaliada com dados reais do AdSense e do GA4.
+
+## Novos catálogos
+
+GamePix e GameMonetize são adaptados separadamente. Um novo fornecedor só deve entrar depois de fornecer feed, API ou embed oficial, autorização para o domínio `zapgame.com.br`, regras para o Brasil e regras de anúncios.
+
+Os próximos candidatos documentados em `docs/games-provider-research.md` são GameDistribution, Playgama e Gamezop. Cadastro gratuito não significa acesso automático ao catálogo nem autorização para redistribuição. Não adicione scraping de portais como CrazyGames ou Y8.
+
+## Verificação após deploy
+
+Verifique estes endereços sem depender do JavaScript do navegador:
+
+- `https://www.zapgame.com.br/robots.txt`
+- `https://www.zapgame.com.br/sitemap.xml`
+- uma página editorial de guia
+- uma página de jogo com curadoria
+- uma rota inexistente, que deve retornar 404
+
+Depois, confirme no GA4 uma page view, um `game_detail_view` e um `game_play_click` de teste.
