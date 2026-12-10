@@ -9,6 +9,7 @@ Configure estas variáveis no projeto de produção:
 | `GAMEPIX_API_KEY` | Catálogo server-side do GamePix | Sim para o catálogo GamePix |
 | `GAMEMONETIZE_FEED_URL` | Feed oficial JSON/XML do GameMonetize | Não |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 | Não, mas necessária para medir o site no GA4 |
+| `NEXT_PUBLIC_ADSENSE_HOME_SLOT` | Bloco responsivo de publicidade na home | Não, só depois de criar o bloco no AdSense |
 
 O valor de `NEXT_PUBLIC_GA_MEASUREMENT_ID` deve ter o formato `G-XXXXXXXXXX`. Ele não é a propriedade do Google Analytics nem o código do AdSense.
 
@@ -28,6 +29,8 @@ A criação da propriedade, do fluxo e das definições no Google Analytics prec
 ## AdSense
 
 O layout já carrega o script do publisher configurado no projeto. A aprovação do domínio e a publicação de blocos de anúncio são etapas do painel do AdSense. Não incentive cliques, não compre tráfego e não coloque anúncios em posições que confundam o visitante com o botão de jogar.
+
+O componente de publicidade da home só renderiza quando `NEXT_PUBLIC_ADSENSE_HOME_SLOT` existe. O slot fica fora do grid de jogos, recebe o rótulo “Publicidade” e reserva altura para reduzir mudanças de layout. Não preencha essa variável com um ID inventado: primeiro crie um bloco responsivo no painel do AdSense e use o `data-ad-slot` fornecido pelo Google.
 
 Antes de ativar novos formatos, valide `ads.txt`, consentimento aplicável, política de privacidade e experiência em celular. A receita deve ser avaliada com dados reais do AdSense e do GA4.
 

@@ -12,6 +12,7 @@ import {
 } from '@/lib/game-catalog'
 import { gamePixEditorial } from '@/lib/gamepix-editorial'
 import { MonetizePanel } from '@/components/monetize-panel'
+import { AdsenseSlot } from '@/components/adsense-slot'
 
 type GamePixGame = {
   id: string
@@ -108,10 +109,14 @@ export default function Page({ initialGames }: HomeClientProps) {
     <section id="top" className="zg-hero">
       <div className="zg-hero-art" aria-hidden="true" />
       <div className="zg-hero-copy">
-        <div className="zg-eyebrow">Descoberta de jogos de navegador</div>
-        <h1>Jogos de navegador.<br /><span>Volta no tempo.</span></h1>
-        <p>Jogue sem baixar. Explore o catálogo por categoria, intenção e ritmo e encontre uma experiência para sua próxima pausa.</p>
-        <button className="zg-primary-btn" onClick={() => document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' })}>Explorar o acervo <ArrowDown size={16} /></button>
+        <div className="zg-eyebrow">Jogos de navegador · sem instalação</div>
+        <h1>Clássicos direto no navegador.<br /><span>Sem baixar nada.</span></h1>
+        <p>Jogos para jogar online no PC ou celular. Encontre uma partida rápida, um arcade conhecido ou uma nova obsessão.</p>
+        <div className="zg-hero-actions">
+          <button className="zg-primary-btn" onClick={() => document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' })}>Jogar agora <ArrowDown size={16} /></button>
+          <a className="zg-hero-secondary" href="#catalogo">Ver todo o catálogo <ArrowUpRight size={15} /></a>
+        </div>
+        <ul className="zg-hero-trust" aria-label="Características do Neo Play"><li>Grátis</li><li>Sem instalação</li><li>PC e celular</li></ul>
       </div>
       <div className="zg-hero-aside"><i /> Clássicos guardados. Diversão viva.</div>
     </section>
@@ -125,8 +130,8 @@ export default function Page({ initialGames }: HomeClientProps) {
 
     <section className="zg-section" id="catalogo">
       <div className="zg-section-head">
-        <div><p className="zg-kicker">Um passeio pela memória</p><h2>Jogos clássicos para jogar de novo.</h2></div>
-        <label className="zg-searchbox"><Search size={17} /><input ref={searchRef} type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Buscar pelo nome do jogo" aria-label="Buscar jogo pelo título" /></label>
+        <div><p className="zg-kicker">Comece por aqui</p><h2>Encontre seu próximo jogo.</h2></div>
+        <label className="zg-searchbox"><Search size={17} /><input ref={searchRef} type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Busque por título, gênero ou ritmo" aria-label="Buscar jogo pelo título, gênero ou ritmo" /></label>
       </div>
 
       <div className="zg-category-row" id="categorias">
@@ -150,13 +155,15 @@ export default function Page({ initialGames }: HomeClientProps) {
         <div className="zg-mini-grid">{featuredGames.map((game) => <a className="zg-mini-card" key={`featured-${game.id}`} href={`/jogos/${game.slug}`} onClick={() => trackGameOpen(game, 'featured')}><img src={imageFor(game)} alt={`Capa de ${game.title}`} loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = categoryArt(game.category) }} /><span>{game.title}</span></a>)}</div>
       </div>}
 
+      <AdsenseSlot placement="homepage-catalog" />
+
       {!search && category === 'todos' && source === 'todos' && <div className="zg-discovery zg-discovery-secondary">
         <div className="zg-discovery-head"><div><p className="zg-kicker">Escolha melhor</p><h3>Guias para encontrar seu próximo jogo</h3></div><a href="/guias">Ver todos os guias ↗</a></div>
         <div className="zg-mini-grid"><a className="zg-mini-card" href="/guias/qual-jogo-escolher"><span>Qual jogo combina com você?</span><small>Quiz em 3 perguntas</small></a><a className="zg-mini-card" href="/guias/jogos-para-partidas-curtas"><span>Jogos para partidas curtas</span><small>Para pausas rápidas</small></a><a className="zg-mini-card" href="/guias/jogos-para-jogar-com-amigos"><span>Jogos para jogar com amigos</span><small>Competição e cooperação</small></a><a className="zg-mini-card" href="/guias/como-escolher-jogos-de-navegador"><span>Como escolher um jogo</span><small>Critérios da curadoria</small></a></div>
       </div>}
 
       <div className="zg-catalog-toolbar">
-        <div className="zg-result-line"><span>{filtered.length} {filtered.length === 1 ? 'jogo encontrado' : 'jogos encontrados'}</span><span>{names[category] ?? 'Todos'}</span></div>
+        <div className="zg-result-line" aria-live="polite"><span>{filtered.length} {filtered.length === 1 ? 'jogo encontrado' : 'jogos encontrados'}</span><span>{names[category] ?? 'Todos'}</span></div>
         <label className="zg-sort">Ordenar por<select value={sort} onChange={(event) => setSort(event.target.value as 'featured' | 'az')} aria-label="Ordenar catálogo"><option value="featured">Sinais qualitativos (BR)</option><option value="az">Nome: A–Z</option></select></label>
       </div>
 
