@@ -1,53 +1,75 @@
 # Fornecedores adicionais de jogos HTML5 para o Neo Play
 
-Pesquisa realizada em 2 de dezembro de 2026. Os números abaixo são os que os próprios fornecedores anunciam ou, quando indicado, um valor dinâmico observado no feed oficial; não são uma auditoria independente da quantidade de jogos efetivamente liberada para o Neo Play. Esta comparação não é aconselhamento jurídico. Antes de publicar um parceiro, é necessário confirmar por escrito a licença, o domínio, o território, a incorporação em iframe e as regras de anúncios.
+Pesquisa atualizada em 11 de dezembro de 2026. Os fatos abaixo vêm das páginas oficiais consultadas e não representam aprovação do domínio `zapgame.com.br`, disponibilidade de títulos no Brasil ou previsão de receita. Antes de publicar qualquer parceiro, é necessário confirmar por escrito a licença, o domínio, o território, o método de incorporação, as regras de anúncios e a participação financeira.
 
 ## Resultado direto
 
-Não foi encontrada uma API pública, anônima e comprovadamente gratuita que permita ao Neo Play incorporar sem aprovação um grande catálogo comercial de terceiros. Há quatro candidatos com programas oficiais de publisher — GameDistribution, Playgama, Gamezop e Famobi — mas todos exigem cadastro, autorização, credenciais, liberação técnica ou licença comercial. CrazyGames e Y8 não têm, nas fontes consultadas, uma autorização verificável para redistribuir seus catálogos em outro portal.
+Nenhum novo fornecedor foi integrado nesta rodada. A pesquisa encontrou programas oficiais para publishers, mas todos exigem cadastro, credenciais, aprovação, whitelist, registro do domínio ou aceite de termos específicos. Um feed público de metadados não é, sozinho, autorização para republicar jogos.
 
-## Candidatos a publisher
+A recomendação atual é priorizar contatos oficiais com **GameDistribution**, **Gamezop** e **GameFlare**, nesta ordem prática: GameDistribution tem um contrato de licença de publisher explícito; Gamezop documenta API e rastreamento por identificador do publisher; GameFlare publica feed XML/JSON e uma divisão anunciada, mas condiciona a oferta a sites estabelecidos. **PlayKovo** continua em espera até confirmar por escrito a compatibilidade com o AdSense próprio do Neo Play; seus termos permitem embeds e feed, mas controlam a publicidade dentro dos jogos e anunciam share atual de 30%.
 
-**GameDistribution** é o primeiro candidato a contatar. O programa Publisher oferece incorporação por iframe ou link, e a conta é anunciada como gratuita. O onboarding, porém, exige registrar o domínio, obter aprovação/whitelist e seguir as regras de anúncios dentro dos jogos; a monetização é compartilhada e a GameDistribution controla a venda dos anúncios e compras in-game. O FAQ anuncia mais de 19 mil jogos, enquanto a página de integração anuncia 21 mil ou mais; trate os dois números como divulgação comercial, não como inventário já aprovado para o Neo Play. [1] [2] [3] [4]
+## Shortlist fundamentada
 
-**Playgama** documenta um programa Partners com widget, API e links. Sua API de exportação exige `page`, `pageSize` e um `clid` concedido pela equipe. O catálogo é anunciado como superior a 50 mil jogos, mas a página não esclarece quantos estão liberados para cada parceiro. Há uma diferença material entre o marketing de “até 50%” e os Termos para Partners consultados, que indicam 40% da receita líquida; não foi possível confirmar que o acesso à API seja gratuito. É um candidato forte em volume, condicionado a confirmação escrita de preço, percentual, Brasil e regras de anúncios. [5] [6] [7]
+### 1. GameDistribution — candidato mais claro para contato comercial
 
-**Gamezop** oferece aos publishers integração por Game Centre ou API para montar uma interface própria e encaminhar aos jogos hospedados pela Gamezop. A empresa anuncia integração gratuita para parceiro e usuários, mas exige cadastro e credenciais; para iframe, o Account Manager precisa liberar o Property ID. As páginas consultadas anunciam 250+ e 200+ jogos, respectivamente, então não há um total único confirmado. O modelo inclui partilha de receita; a licença e as condições finais precisam ser obtidas no onboarding. [8] [9] [10] [11]
+A página oficial de parceria descreve uma rede B2B de publishers e informa que a monetização usa SDK com pre-rolls, mid-rolls e anúncios recompensados. A documentação também diz que o processo envolve cadastro, upload, QA e lançamento; a aprovação pode levar até três semanas. O contrato de publisher concede uma sublicença limitada e não transferível para disponibilizar jogos nas propriedades cadastradas, condicionada ao cumprimento dos termos. O contrato também prevê tags fornecidas pela plataforma, aprovação da implementação técnica e autorização exclusiva para comercialização dos anúncios dentro dos jogos.
 
-**Famobi** oferece embeds, mas o uso de iframe precisa ser liberado individualmente. O programa de afiliados exige candidatura e, segundo a Famobi, ao menos 50 mil visitas mensais para participar da partilha de receita. A empresa anuncia um portfólio de 500+ jogos; o feed oficial de metadados retornou 648 jogos na consulta, valor dinâmico que não prova disponibilidade para incorporação. O feed de thumbnails não é uma API de licença ou distribuição de jogos. Para o Neo Play, vale explorar somente se cumprir o requisito de audiência ou negociar uma licença comercial. [12] [13] [14]
+**Leitura para o Neo Play:** há um caminho real de publisher e licenciamento, mas não é um feed anônimo para copiar títulos. O domínio precisa ser aceito, a implementação deve seguir as tags/SDK e os anúncios do parceiro não podem ser alterados. Confirmar especificamente: elegibilidade de `zapgame.com.br`, países atendidos, revenue share de publisher, necessidade de tráfego mínimo, embed/link permitido e impacto das tags no AdSense do site.
 
-## Não recomendados sem autorização específica
+Fontes: [GameDistribution Partnership][1] e [Publisher Game License Agreement][2].
 
-**CrazyGames** documenta principalmente a publicação de jogos próprios dos desenvolvedores na plataforma. O SDK e as APIs públicas examinadas são para integrar recursos da CrazyGames aos jogos publicados, não para buscar ou redistribuir seu catálogo em um site externo. Não integrar títulos do catálogo por iframe ou cópia sem autorização escrita específica. [15] [16] [17]
+### 2. Gamezop — API real, porém autenticada e dependente de Property ID
 
-**Y8.com** anuncia mais de 100 mil jogos hospedados, mas esse número não significa que estejam licenciados para incorporação por terceiros. O portal de desenvolvedores e seu SDK se destinam a jogos enviados pelos próprios criadores. A página “Games for your website” não forneceu termos verificáveis de feed, disponibilidade ou licença para o Neo Play; não presumir autorização. [18] [19] [20] [21]
+A documentação oficial da API `GET /v3/games` afirma que o endpoint devolve os jogos habilitados para o Property ID, usa Bearer token e retorna metadados, imagens e URL do jogo. A própria documentação recomenda cache no servidor e diz que uma atualização a cada 24 horas é suficiente. Para iframe, o Property ID precisa ser liberado pelo Account Manager; por padrão, os jogos não funcionam em iframe.
 
-## Próximo passo recomendado
+A página comercial para publishers descreve duas opções: um Game Centre com link personalizado ou integração por API para selecionar jogos e combinar o catálogo com a interface do site. O revenue share é rastreado por um identificador único fornecido ao parceiro, e o onboarding é feito por contato comercial.
 
-Se o objetivo for adicionar um novo fornecedor comercial, contatar primeiro GameDistribution e, em paralelo, Playgama e Gamezop. Perguntar a cada um se a parceria aceita o domínio `zapgame.com.br`, se há custo ou mínimo de tráfego, quais títulos estão liberados para o Brasil, como funciona o revenue share, quais anúncios devem permanecer no iframe e se é permitido usar os links em páginas individuais do Neo Play. Não integrar código de catálogo antes da aprovação e dos termos por escrito. Famobi só deve avançar se o Neo Play satisfizer o requisito de tráfego ou optar por negociar licença.
+**Leitura para o Neo Play:** é tecnicamente compatível com um adaptador server-side, cache, deduplicação e páginas próprias, mas só depois de receber token, Property ID, autorização de iframe/link e termos de anúncios. Não chamar o endpoint sem credenciais nem criar slugs a partir de exemplos da documentação.
 
-GamePix e GameMonetize continuam como catálogos separados. Para quantidades, rankings e estado de aprovação do publisher GameMonetize, consulte `docs/gamemonetize-research.md`; não atribuir notas ou popularidade aos itens desse feed quando esses sinais não são fornecidos.
+Fontes: [Gamezop All Games API][3] e [Gamezop Publishers][4].
+
+### 3. GameFlare — feed oficial publicado, mas com exigência de site estabelecido
+
+A página oficial para publishers anuncia jogos gratuitos para sites, integração simples, relatórios diários e revenue share de anúncios. Ela publica uma divisão atual de 50% para desenvolvedores, 35% para publishers e 15% para a rede. Também informa que o share é oferecido apenas a sites estabelecidos com tráfego de jogos de qualidade. Quando o site usa `ads.txt`, a própria página lista linhas adicionais de vendedores autorizados. A página oferece links para feeds XML e JSON.
+
+**Leitura para o Neo Play:** o feed é uma pista concreta para uma futura integração, mas a existência do XML/JSON não basta para concluir que o domínio pode importar e exibir o catálogo. É necessário cadastro, confirmação de elegibilidade e esclarecimento sobre o uso do feed, embeds, anúncios internos e coexistência com o `ads.txt` atual. Não adicionar as linhas do fornecedor ao `ads.txt` sem contrato e necessidade comprovada.
+
+Fonte: [GameFlare Games for Publishers][5].
+
+### 4. PlayKovo — tecnicamente interessante, comercialmente pendente
+
+Os Termos de Partners de novembro de 2026 definem uma licença limitada para exibir embeds fornecidos pelo PlayKovo e usar Feed Data para listar jogos que o parceiro incorpora ou pretende incorporar. Os termos exigem registro do site, preservação de branding/créditos, proíbem modificar ou esconder anúncios, recomendam cache do feed por cinco minutos e dizem que embeds em domínios não registrados não geram receita. O share atual informado é de 30% do valor das impressões válidas no site registrado.
+
+**Leitura para o Neo Play:** há feed e licença de embed documentados, mas a publicidade é controlada pelo PlayKovo e não deve ser bloqueada ou substituída. Antes de qualquer integração, pedir confirmação escrita de que o modelo é compatível com o AdSense próprio nas páginas do Neo Play, com o domínio brasileiro e com a forma planejada de apresentar fichas editoriais.
+
+Fonte: [PlayKovo Partner Terms][6].
+
+## Fornecedores já existentes ou não aprovados
+
+**GamePix** e **GameMonetize** continuam como fontes separadas já adaptadas no código. O limite de 300 registros do GameMonetize permanece inalterado após respostas 429; não aumentar sem paginação, cache, deduplicação, backoff e avaliação do sitemap.
+
+**Gamevoi**, **GameDistribution**, **Gamezop** e outros programas fechados não devem ser tratados como feeds abertos apenas porque mencionam API, SDK ou integração. **CrazyGames**, **Y8**, **Poki**, **Minijuegos** e outros portais não foram usados como fonte e continuam fora do escopo por falta de autorização explícita para redistribuição.
+
+## Próxima ação autorizada
+
+O próximo passo seguro é contatar GameDistribution, Gamezop e GameFlare pelos canais oficiais e solicitar, para `https://www.zapgame.com.br`:
+
+1. aprovação do domínio e dos países/territórios;
+2. contrato ou termos aplicáveis a publisher;
+3. feed/API/embed e credenciais reais;
+4. regras de iframe, referrer, branding, créditos e cache;
+5. anúncios próprios do fornecedor, `ads.txt`, consentimento e compatibilidade com AdSense;
+6. revenue share, mínimo de tráfego, pagamentos e relatórios;
+7. limites de requisição, webhook ou atualização e tratamento de jogos removidos.
+
+Só após essa confirmação vale implementar um novo adaptador. A implementação deverá comparar IDs e títulos com GamePix/GameMonetize, manter `source` distinto, deduplicar por ID e slug, aplicar cache e backoff, atribuir o parceiro nas fichas, evitar páginas vazias no sitemap e falhar de modo seguro quando o feed estiver indisponível.
 
 ## Fontes oficiais
 
-[1]: https://gamedistribution.com/publishers/partnership/ "GameDistribution Publisher Partnership"
-[2]: https://gamedistribution.com/publishers/direct-game-integration/ "GameDistribution Direct Game Integration"
-[3]: https://gamedistribution.com/publishers/faq/first-steps/creating-an-account/ "GameDistribution Creating an Account"
-[4]: https://gamedistribution.com/publishers/faq/general-questions/how-many-games-do-you-have-available-in-your-catalog/ "GameDistribution Catalog FAQ"
-[5]: https://playgama.com/partners "Playgama Partners"
-[6]: https://playgama.com/partners-api "Playgama Partners API"
-[7]: https://playgama.com/termsofuse#partners-terms "Playgama Terms for Partners"
-[8]: https://business.gamezop.com/publishers "Gamezop Publishers"
-[9]: https://docs.platform.gamezop.com/publishers/gamezop/types-of-integration/all-games-api "Gamezop All Games API"
-[10]: https://docs.platform.gamezop.com/publishers/get-started/sign-up "Gamezop Publisher Sign-up"
-[11]: https://business.gamezop.com/blog/white-label-games-for-your-website-app "Gamezop White-label Games"
-[12]: https://famobi.com/publishers/ "Famobi Publishers"
-[13]: https://help.famobi.com/ "Famobi Help and FAQ"
-[14]: https://api.famobi.com/feed "Famobi Official Feed"
-[15]: https://developer.crazygames.com/ "CrazyGames Developer Portal"
-[16]: https://docs.crazygames.com/sdk/intro/ "CrazyGames SDK Documentation"
-[17]: https://files.crazygames.com/documents/developer_terms_20250818.pdf "CrazyGames Developer Terms"
-[18]: https://developer.y8.com/ "Y8 Developer Portal"
-[19]: https://docs.y8.com/sdk/intro/ "Y8 SDK Documentation"
-[20]: https://www.y8.com/games_for_your_website "Y8 Games for Your Website"
-[21]: https://www.y8.com/terms "Y8 Terms of Use"
+[1]: https://gamedistribution.com/developers/partnership/ "GameDistribution Partnership"
+[2]: https://static.gamedistribution.com/terms/publisher.html "GameDistribution Publisher Game License Agreement"
+[3]: https://docs.platform.gamezop.com/publishers/gamezop/types-of-integration/all-games-api "Gamezop All Games API"
+[4]: https://business.gamezop.com/publishers "Gamezop Publishers"
+[5]: https://distribution.gameflare.com/publishers/ "GameFlare Games for Publishers"
+[6]: https://playkovo.com/partners/terms "PlayKovo Partner Terms"
+[7]: https://partners.gamepix.com/publishers "GamePix Publishers"

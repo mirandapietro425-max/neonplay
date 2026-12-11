@@ -567,8 +567,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 600px) { .zg-detail-badges { gap: 5px; } .zg-detail-badges span { font-size: 8px; padding: 6px 7px; } .zg-discovery-progress { grid-template-columns: 1fr; gap: 17px; padding: 18px; } .zg-discovery-toast, .zg-discovery-next { grid-column: auto; } .zg-discovery-next { justify-self: start; } .zg-discovery-progress-side { min-width: 0; } }
 
 /* Painel de confiança e descoberta da home */
-.zg-proof-strip { display: grid; grid-template-columns: repeat(3, 1fr) 1.5fr; align-items: center; gap: 0; margin: 22px 0 2px; padding: 18px 21px; border: 1px solid rgba(176,190,255,.12); border-radius: 18px; background: rgba(18,21,38,.74); box-shadow: 0 15px 35px rgba(0,0,0,.12); }
-.zg-proof-strip > div { display: grid; gap: 4px; min-height: 36px; padding: 0 20px; border-right: 1px solid rgba(176,190,255,.11); }
+.zg-proof-strip { display: grid; grid-template-columns: repeat(3, 1fr) 1.5fr; align-items: center; gap: 0; margin: 22px 0 2px; padding: 18px 21px; border: 1px solid rgba(176,190,255,.12); border-radius: 18px; background: linear-gradient(105deg, rgba(18,21,38,.88), rgba(22,27,47,.72)); box-shadow: 0 15px 35px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.035); }
+.zg-proof-strip > div { display: grid; gap: 4px; min-width: 0; min-height: 36px; padding: 0 20px; border-right: 1px solid rgba(176,190,255,.11); }
 .zg-proof-strip > div:first-child { padding-left: 0; }
 .zg-proof-strip > div:nth-child(3) { border-right: 0; }
 .zg-proof-strip strong { color: var(--fg); font-size: 23px; line-height: 1; letter-spacing: -.05em; }

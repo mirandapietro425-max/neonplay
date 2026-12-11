@@ -38,7 +38,9 @@ Antes de ativar novos formatos, valide `ads.txt`, consentimento aplicável, pol�
 
 GamePix e GameMonetize são adaptados separadamente. Um novo fornecedor só deve entrar depois de fornecer feed, API ou embed oficial, autorização para o domínio `zapgame.com.br`, regras para o Brasil e regras de anúncios.
 
-Os próximos candidatos documentados em `docs/games-provider-research.md` são GameDistribution, Playgama e Gamezop. Cadastro gratuito não significa acesso automático ao catálogo nem autorização para redistribuição. Não adicione scraping de portais como CrazyGames ou Y8.
+Os candidatos documentados em `docs/games-provider-research.md` são GameDistribution, Gamezop, GameFlare e PlayKovo. Nenhum foi integrado nesta rodada. Cadastro, feed público ou API documentada não significam acesso automático ao catálogo nem autorização para redistribuição. Não adicione scraping de portais como CrazyGames, Y8, Poki ou Minijuegos.
+
+A home recebeu apenas uma melhoria visual de baixo risco na faixa de confiança/descoberta: contraste, gradiente discreto, separadores e comportamento responsivo foram refinados sem alterar catálogo, anúncios, `ads.txt` ou rotas.
 
 ## Verificação após deploy
 
