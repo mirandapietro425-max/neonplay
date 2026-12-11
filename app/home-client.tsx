@@ -134,7 +134,7 @@ export default function Page({ initialGames }: HomeClientProps) {
   return <main className="zg-shell"><div className="zg-wrap">
     <header className="zg-topbar">
       <a href="#top" aria-label="Neo Play início"><img className="zg-logo" src="/brand/neo-play-logo.svg" alt="Neo Play" /></a>
-      <nav className="zg-nav" aria-label="Navegação principal"><a href="#catalogo">Jogos</a><a href="#categorias">Categorias</a><a href="/guias">Guias</a><a href="/monetize">Game Monetize</a><a href="#sobre">Sobre</a></nav>
+      <nav className="zg-nav" aria-label="Navegação principal"><a href="#catalogo">Jogos</a><a href="#categorias">Categorias</a><a href="/guias">Guias</a><a href="/favoritos">Favoritos</a><a href="/monetize">Game Monetize</a><a href="#sobre">Sobre</a></nav>
       <button className="zg-top-cta" onClick={() => searchRef.current?.focus()}><Search size={15} /> Buscar jogo</button>
     </header>
 
@@ -142,6 +142,7 @@ export default function Page({ initialGames }: HomeClientProps) {
       <a href="#catalogo">Explorar jogos</a>
       <a href="#categorias">Categorias</a>
       <a href="/guias">Guias</a>
+      <a href="/favoritos">Favoritos</a>
     </nav>
 
     <section id="top" className="zg-hero">
@@ -192,7 +193,7 @@ export default function Page({ initialGames }: HomeClientProps) {
       {gamezopError && <div className="zg-source-error">Não foi possível atualizar o Gamezop. <button onClick={() => void mutateGamezop()}>Tentar novamente</button></div>}
 
       {!search && category === 'todos' && source === 'todos' && featuredGames.length > 0 && <div className="zg-discovery">
-        <div className="zg-discovery-head"><div><p className="zg-kicker">Parceiros oficiais</p><h3>Escolhas para começar</h3></div><span>GamePix + GameMonetize.com</span></div>
+        <div className="zg-discovery-head"><div><p className="zg-kicker">Parceiros oficiais</p><h3>Escolhas para começar</h3></div><span>{Array.from(new Set(featuredGames.map((game) => names[game.source] ?? game.source))).join(' + ')}</span></div>
         <div className="zg-mini-grid">{featuredGames.map((game) => <a className="zg-mini-card" key={`featured-${game.id}`} href={`/jogos/${game.slug}`} onClick={() => trackGameOpen(game, 'featured')}><img src={imageFor(game)} alt={`Capa de ${game.title}`} loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = categoryArt(game.category) }} /><span>{game.title}</span></a>)}</div>
       </div>}
 

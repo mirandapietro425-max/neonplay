@@ -288,6 +288,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .zg-detail-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
 .zg-detail-primary { text-decoration: none; }
 .zg-detail-primary span { margin-left: 3px; font-size: 17px; line-height: 1; }
+.zg-favorite-btn { display: inline-flex; align-items: center; gap: 8px; width: fit-content; margin-top: 12px; padding: 8px 11px; border: 1px solid rgba(255,111,186,.28); border-radius: 999px; background: rgba(255,111,186,.06); color: #e7b6d0; font: 500 11px var(--mono); transition: border-color .18s, color .18s, background .18s, transform .18s; }
+.zg-favorite-btn:hover { transform: translateY(-1px); border-color: rgba(255,111,186,.65); color: #ffd8e9; background: rgba(255,111,186,.12); }
+.zg-favorite-btn.active { border-color: rgba(101,240,180,.42); background: rgba(101,240,180,.08); color: var(--green); }
+.zg-favorite-btn > span { font-size: 17px; line-height: .7; }
 .zg-play-reassurance { display: flex; align-items: center; gap: 7px; margin: 11px 0 0; color: #8f97af; font: 10px var(--mono); }
 .zg-play-reassurance span { color: var(--green); font-size: 14px; }
 .zg-secondary-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 17px; border: 1px solid rgba(176,190,255,.18); border-radius: 12px; background: rgba(9,12,23,.36); color: #d4d8e5; font-size: 13px; font-weight: 700; text-decoration: none; transition: border-color .18s, color .18s, background .18s; }

@@ -15,6 +15,7 @@ import { isIndexableGame } from '@/lib/game-seo'
 import { TrackedPlayLink } from '@/components/tracked-play-link'
 import { GameDiscoveryProgress } from '@/components/game-discovery-progress'
 import { RecentGames } from '@/components/recent-games'
+import { FavoriteGameButton } from '@/components/favorite-game-button'
 
 const siteOrigin = 'https://www.zapgame.com.br'
 type Props = { params: Promise<{ slug: string }> }
@@ -256,7 +257,7 @@ export default async function GamePage({ params }: Props) {
     <div className="zg-wrap">
       <header className="zg-topbar">
         <Link href="/" aria-label="Neo Play início"><img className="zg-logo" src="/brand/neo-play-logo.svg" alt="Neo Play" /></Link>
-        <nav className="zg-nav" aria-label="Navegação principal"><Link href="/#catalogo">Jogos</Link><Link href="/#categorias">Categorias</Link><Link href="/#sobre">Sobre</Link></nav>
+        <nav className="zg-nav" aria-label="Navegação principal"><Link href="/#catalogo">Jogos</Link><Link href="/#categorias">Categorias</Link><Link href="/favoritos">Favoritos</Link><Link href="/#sobre">Sobre</Link></nav>
         <Link className="zg-top-cta zg-top-link" href="/">Voltar ao acervo</Link>
       </header>
 
@@ -279,6 +280,7 @@ export default async function GamePage({ params }: Props) {
               <TrackedPlayLink className="zg-primary-btn zg-detail-primary" href={game.launchUrl} target="_blank" rel="noopener noreferrer" aria-label={`Jogar agora: ${game.title}. Abre em uma nova aba no ${sourceName}.`} gameSlug={game.slug} gameSource={game.source} gameTitle={game.title}>Jogar agora<span aria-hidden="true">↗</span></TrackedPlayLink>
               {hasDistinctSource ? <a className="zg-secondary-btn" href={game.sourceUrl} target="_blank" rel="noopener noreferrer">Ver registro da fonte</a> : <span className="zg-secondary-btn" aria-label={`Fonte: ${sourceName}`}>Fonte: {sourceName}</span>}
             </div>
+            <FavoriteGameButton slug={game.slug} title={game.title} category={category} image={image} gameSource={game.source} />
             <p className="zg-play-reassurance"><span aria-hidden="true">↗</span>{playHint}</p>
           </div>
           <figure className="zg-detail-cover"><img src={image} alt={`Capa de ${game.title}`} width="640" height="432" fetchPriority="high" decoding="async" /><figcaption>Imagem de referência de {game.title}</figcaption></figure>

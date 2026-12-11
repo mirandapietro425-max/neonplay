@@ -27,6 +27,10 @@ O valor de `NEXT_PUBLIC_GA_MEASUREMENT_ID` deve ter o formato `G-XXXXXXXXXX`. El
 
 O código registra page views da entrada inicial e também das navegações internas do App Router. Eventos de descoberta e clique para jogar continuam sendo enviados pelos componentes existentes.
 
+## Favoritos locais
+
+As páginas de jogo permitem salvar até 30 favoritos no `localStorage` do navegador, sem cadastro, cookie novo ou sincronização com servidor. A lista fica em `/favoritos`, que usa `noindex` porque seu conteúdo depende do dispositivo do visitante e não é uma página editorial pública. Os eventos `favorite_add` e `favorite_remove` são enviados ao Vercel Analytics e ao GA4 quando disponíveis. Limpar o armazenamento do navegador remove a lista; isso é esperado e não deve ser tratado como dado de conta.
+
 A criação da propriedade, do fluxo e das definições no Google Analytics precisa ser feita no painel do Google. A conta conectada à sessão de desenvolvimento não expôs uma propriedade GA4 para configuração automática.
 
 ## AdSense
