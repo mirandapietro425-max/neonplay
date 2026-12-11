@@ -10,3 +10,16 @@ export function hasDistinctiveGameSummary(summary: string | null | undefined): b
   if (!normalized) return false
   return !archivePlaceholder.test(normalized)
 }
+
+type IndexableGame = {
+  source: 'internet-archive' | 'browser-games' | 'gamepix' | 'gamemonetize'
+  summary?: string | null
+  editorial?: { description?: string | null } | null
+}
+
+export function isIndexableGame(game: IndexableGame): boolean {
+  if (game.source === 'gamepix') {
+    return hasDistinctiveGameSummary(game.editorial?.description) || hasDistinctiveGameSummary(game.summary)
+  }
+  return hasDistinctiveGameSummary(game.summary)
+}

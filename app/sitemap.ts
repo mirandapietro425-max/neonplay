@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 import { catalogGames, categoryLabels } from '@/lib/game-catalog'
 import { getGamePixGames } from '@/lib/gamepix-catalog'
 import { getGameMonetizeGames } from '@/lib/gamemonetize-catalog'
-import { hasDistinctiveGameSummary } from '@/lib/game-seo'
+import { hasDistinctiveGameSummary, isIndexableGame } from '@/lib/game-seo'
 import { intentGuides } from '@/lib/intent-guides'
 
 const siteOrigin = 'https://www.zapgame.com.br'
@@ -25,13 +25,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.65,
     images: [`${siteOrigin}${game.imagePath}`],
   }))
-  const gamePixPages: MetadataRoute.Sitemap = gamePixGames.filter((game) => Boolean(game.editorial)).map((game) => ({
+  const gamePixPages: MetadataRoute.Sitemap = gamePixGames.filter(isIndexableGame).map((game) => ({
     url: `${siteOrigin}/jogos/${game.slug}`,
     changeFrequency: 'weekly',
     priority: 0.6,
     images: game.imageUrl ? [game.imageUrl] : undefined,
   }))
-  const gameMonetizePages: MetadataRoute.Sitemap = gameMonetizeGames.map((game) => ({
+  const gameMonetizePages: MetadataRoute.Sitemap = gameMonetizeGames.filter(isIndexableGame).map((game) => ({
     url: `${siteOrigin}/jogos/${game.slug}`,
     changeFrequency: 'daily',
     priority: 0.55,

@@ -10,7 +10,7 @@ import {
 } from '@/lib/game-catalog'
 import { getGamePixGames, getGamePixGameBySlug, type GamePixCatalogGame } from '@/lib/gamepix-catalog'
 import { getGameMonetizeGames, getGameMonetizeGameBySlug, type GameMonetizeCatalogGame } from '@/lib/gamemonetize-catalog'
-import { hasDistinctiveGameSummary } from '@/lib/game-seo'
+import { isIndexableGame } from '@/lib/game-seo'
 import { TrackedPlayLink } from '@/components/tracked-play-link'
 import { GameDiscoveryProgress } from '@/components/game-discovery-progress'
 
@@ -103,7 +103,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = metaDescription(game)
   const canonical = `/jogos/${game.slug}`
   const image = gameImage(game)
-  const indexable = 'editorial' in game ? Boolean(game.editorial) : hasDistinctiveGameSummary(game.summary)
+  const indexable = isIndexableGame(game)
 
   return {
     title,

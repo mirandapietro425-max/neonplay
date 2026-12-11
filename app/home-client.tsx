@@ -46,6 +46,17 @@ function isGameMonetize(game: Game): game is GameMonetizeGame {
   return game.source === 'gamemonetize'
 }
 
+function normalizeSearchText(value: string) {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR')
+}
+
+function searchableGameText(game: Game) {
+  const values = [game.title, categoryLabels[game.category] ?? game.category]
+  if ('summary' in game && typeof game.summary === 'string') values.push(game.summary)
+  if ('archiveSubjects' in game) values.push(...game.archiveSubjects)
+  return normalizeSearchText(values.join(' '))
+}
+
 export default function Page({ initialGames }: HomeClientProps) {
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('todos')
@@ -66,11 +77,11 @@ export default function Page({ initialGames }: HomeClientProps) {
   const editorialCount = Object.keys(gamePixEditorial).length
 
   const filtered = useMemo(() => {
-    const query = search.trim().toLocaleLowerCase('pt-BR')
+    const query = normalizeSearchText(search.trim())
     const matching = allGames.filter((game) =>
       (category === 'todos' || game.category === category) &&
       (source === 'todos' || game.source === source) &&
-      (!query || game.title.toLocaleLowerCase('pt-BR').includes(query)),
+      (!query || searchableGameText(game).includes(query)),
     )
     return [...matching].sort((a, b) => {
       if (sort === 'az') return a.title.localeCompare(b.title, 'pt-BR')
