@@ -71,6 +71,10 @@ export default function Page({ initialGames }: HomeClientProps) {
     setSource('todos')
     searchRef.current?.focus()
   }
+  const scrollToCatalog = () => {
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    document.getElementById('catalogo')?.scrollIntoView({ behavior })
+  }
   useEffect(() => { setVisibleCount(90) }, [search, category, source, sort])
   const { data, isLoading, error, mutate } = useSWR<{ games?: Game[] }>('/api/games?source=gamepix', fetcher, { revalidateOnFocus: false })
   const { data: gameMonetizeData, isLoading: isGameMonetizeLoading, error: gameMonetizeError, mutate: mutateGameMonetize } = useSWR<{ games?: Game[] }>('/api/games?source=gamemonetize', fetcher, { revalidateOnFocus: false })
@@ -137,7 +141,7 @@ export default function Page({ initialGames }: HomeClientProps) {
         <h1>Clássicos direto no navegador.<br /><span>Sem baixar nada.</span></h1>
         <p>Jogos para jogar online no PC ou celular. Encontre uma partida rápida, um arcade conhecido ou uma nova obsessão.</p>
         <div className="zg-hero-actions">
-          <button className="zg-primary-btn" onClick={() => document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' })}>Jogar agora <ArrowDown size={16} /></button>
+          <button className="zg-primary-btn" onClick={scrollToCatalog}>Jogar agora <ArrowDown size={16} /></button>
           <a className="zg-hero-secondary" href="#catalogo">Ver todo o catálogo <ArrowUpRight size={15} /></a>
         </div>
         <ul className="zg-hero-trust" aria-label="Características do Neo Play"><li>Grátis</li><li>Sem instalação</li><li>PC e celular</li></ul>
@@ -205,7 +209,7 @@ export default function Page({ initialGames }: HomeClientProps) {
 
     <MonetizePanel />
 
-    <section className="zg-promo" id="sobre"><div><p className="zg-kicker">MEMÓRIA INTERATIVA · DESDE O PRIMEIRO CLIQUE</p><h2>Tem jogo que<br />fica pra sempre.</h2><p>Um espaço para celebrar os jogos que fizeram parte da infância — e deixar a próxima geração descobrir por que eles nunca saem de moda.</p><button className="zg-primary-btn" onClick={() => { setCategory('arcade'); document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' }) }}>Revisitar os arcades <ArrowUpRight size={16} /></button></div><div className="zg-promo-visual" /></section>
+    <section className="zg-promo" id="sobre"><div><p className="zg-kicker">MEMÓRIA INTERATIVA · DESDE O PRIMEIRO CLIQUE</p><h2>Tem jogo que<br />fica pra sempre.</h2><p>Um espaço para celebrar os jogos que fizeram parte da infância — e deixar a próxima geração descobrir por que eles nunca saem de moda.</p><button className="zg-primary-btn" onClick={() => { setCategory('arcade'); scrollToCatalog() }}>Revisitar os arcades <ArrowUpRight size={16} /></button></div><div className="zg-promo-visual" /></section>
 
     <footer className="zg-footer"><img src="/brand/neo-play-logo.svg" alt="Neo Play" /><span>Um memorial vivo dos jogos que marcaram época. © Neo Play · <a href="/sobre">Sobre</a> · <a href="/privacidade">Privacidade</a> · <a href="/termos">Termos</a> · <a href="/direitos-autorais">Direitos autorais</a> · <a href="/contato">Contato</a></span></footer>
   </div></main>
