@@ -64,6 +64,13 @@ export default function Page({ initialGames }: HomeClientProps) {
   const [sort, setSort] = useState<'featured' | 'az'>('featured')
   const [visibleCount, setVisibleCount] = useState(90)
   const searchRef = useRef<HTMLInputElement>(null)
+  const hasActiveFilters = search.trim().length > 0 || category !== 'todos' || source !== 'todos'
+  const clearFilters = () => {
+    setSearch('')
+    setCategory('todos')
+    setSource('todos')
+    searchRef.current?.focus()
+  }
   useEffect(() => { setVisibleCount(90) }, [search, category, source, sort])
   const { data, isLoading, error, mutate } = useSWR<{ games?: Game[] }>('/api/games?source=gamepix', fetcher, { revalidateOnFocus: false })
   const { data: gameMonetizeData, isLoading: isGameMonetizeLoading, error: gameMonetizeError, mutate: mutateGameMonetize } = useSWR<{ games?: Game[] }>('/api/games?source=gamemonetize', fetcher, { revalidateOnFocus: false })
@@ -180,7 +187,7 @@ export default function Page({ initialGames }: HomeClientProps) {
       </div>}
 
       <div className="zg-catalog-toolbar">
-        <div className="zg-result-line" aria-live="polite"><span>{filtered.length} {filtered.length === 1 ? 'jogo encontrado' : 'jogos encontrados'}</span><span>{names[category] ?? 'Todos'}</span></div>
+        <div className="zg-result-line"><span aria-live="polite" aria-atomic="true">{filtered.length} {filtered.length === 1 ? 'jogo encontrado' : 'jogos encontrados'}</span><span>{names[category] ?? 'Todos'}</span>{hasActiveFilters && <button type="button" className="zg-reset" onClick={clearFilters} aria-label="Limpar filtros de busca, categoria e fonte">Limpar filtros</button>}</div>
         <label className="zg-sort">Ordenar por<select value={sort} onChange={(event) => setSort(event.target.value as 'featured' | 'az')} aria-label="Ordenar catálogo"><option value="featured">Ordem do catálogo</option><option value="az">Nome: A–Z</option></select></label>
       </div>
 
@@ -193,7 +200,7 @@ export default function Page({ initialGames }: HomeClientProps) {
           <div className="zg-game-info"><strong>{game.title}</strong><small>{names[game.category] ?? game.category}</small><span className="zg-card-cta">Ver ficha e jogar <span aria-hidden="true">↗</span></span></div>
         </a>)}</div>
         {visibleGames.length < filtered.length && <div className="zg-load-more"><button className="zg-load-more-btn" onClick={() => setVisibleCount((current) => Math.min(current + 24, filtered.length))}>Carregar mais jogos <span>({filtered.length - visibleGames.length} restantes)</span></button></div>}
-      </> : <div className="zg-empty"><img src="/brand/brand-empty-library.svg" alt="" /><h3>Nenhum jogo por aqui.</h3><p>Tente outro título ou limpe os filtros.</p><button className="zg-reset" onClick={() => { setSearch(''); setCategory('todos'); setSource('todos') }}>Limpar filtros</button></div>}
+      </> : <div className="zg-empty"><img src="/brand/brand-empty-library.svg" alt="" /><h3>Nenhum jogo por aqui.</h3><p>Tente outro título ou limpe os filtros.</p><button type="button" className="zg-reset" onClick={clearFilters}>Limpar filtros</button></div>}
     </section>
 
     <MonetizePanel />

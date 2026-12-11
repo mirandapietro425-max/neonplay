@@ -135,7 +135,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .zg-source-status, .zg-catalog-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 15px 0 14px; }
 .zg-sort { display: flex; align-items: center; gap: 9px; color: var(--muted); font: 500 11px var(--mono); white-space: nowrap; }
 .zg-sort select { appearance: none; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--fg); padding: 9px 30px 9px 13px; font: 500 12px var(--sans); }
-.zg-result-line { min-height: 34px; display: flex; align-items: center; gap: 12px; color: #9299b0; font: 10px var(--mono); text-transform: uppercase; letter-spacing: .09em; }
+.zg-result-line { min-height: 34px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; color: #9299b0; font: 10px var(--mono); text-transform: uppercase; letter-spacing: .09em; }
 .zg-result-line span + span { color: var(--green); padding-left: 12px; border-left: 1px solid var(--border); }
 .zg-source-status { justify-content: flex-end; min-height: 24px; color: var(--muted); font-size: 12px; }
 .zg-source-error { margin: 0 0 8px; padding: 11px 13px; display: flex; justify-content: space-between; border: 1px solid rgba(255,111,186,.28); border-radius: 12px; color: #f2b6d4; background: rgba(255,111,186,.08); font-size: 12px; }
