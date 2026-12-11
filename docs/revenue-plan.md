@@ -19,6 +19,8 @@ Com 1,8 páginas por sessão, a meta de R$1.000 exige aproximadamente 69.444 ses
 
 A prioridade é aumentar sessões qualificadas e páginas por sessão antes de aumentar a densidade de anúncios. O quiz, o comparativo e os guias devem ser medidos por início, conclusão, clique em recomendação, abertura de ficha e clique em jogar. Depois da aprovação do AdSense, testar anúncios apenas em páginas editoriais com tráfego e boa experiência.
 
+O código também aceita um slot responsivo opcional nas fichas de jogos (`NEXT_PUBLIC_ADSENSE_DETAIL_SLOT`). Ele fica separado do CTA “Jogar agora” e dos cards relacionados, preservando a distinção entre publicidade e navegação. A ativação deve ser gradual, com revisão de preenchimento, RPM, Core Web Vitals e sinais de cliques acidentais antes de aumentar o inventário.
+
 ## Limites
 
 Não contar receita GamePix sem relatório real do parceiro. Não usar cliques próprios, incentivos a cliques ou tráfego comprado de baixa qualidade. Atualizar as hipóteses quando Search Console, Analytics e AdSense fornecerem dados reais.

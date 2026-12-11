@@ -12,7 +12,9 @@ type AdsenseSlotProps = { placement: string }
 
 export function AdsenseSlot({ placement }: AdsenseSlotProps) {
   const adLoaded = useRef(false)
-  const slot = process.env.NEXT_PUBLIC_ADSENSE_HOME_SLOT
+  const slot = placement === 'game-detail'
+    ? process.env.NEXT_PUBLIC_ADSENSE_DETAIL_SLOT
+    : process.env.NEXT_PUBLIC_ADSENSE_HOME_SLOT
   const client = process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? 'ca-pub-9532843897939144'
 
   useEffect(() => {

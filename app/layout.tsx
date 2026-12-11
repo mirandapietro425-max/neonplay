@@ -5,7 +5,9 @@ import './globals.css'
 
 const siteOrigin = 'https://www.zapgame.com.br'
 const siteDescription = 'Encontre jogos de navegador para jogar online sem baixar no Neo Play. Explore arcade, ação, aventura, esporte e puzzles em um catálogo com curadoria editorial.'
-const adsenseSlot = process.env.NEXT_PUBLIC_ADSENSE_HOME_SLOT
+const adsenseEnabled = Boolean(
+  process.env.NEXT_PUBLIC_ADSENSE_HOME_SLOT || process.env.NEXT_PUBLIC_ADSENSE_DETAIL_SLOT,
+)
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
@@ -92,7 +94,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://games.assets.gamepix.com" />
-        {adsenseSlot && (
+        {adsenseEnabled && (
           <script
             async
             src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9532843897939144"

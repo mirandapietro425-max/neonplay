@@ -10,6 +10,7 @@ Configure estas variáveis no projeto de produção:
 | `GAMEMONETIZE_FEED_URL` | Feed oficial JSON/XML do GameMonetize | Não |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 | Não, mas necessária para medir o site no GA4 |
 | `NEXT_PUBLIC_ADSENSE_HOME_SLOT` | Bloco responsivo de publicidade na home | Não, só depois de criar o bloco no AdSense |
+| `NEXT_PUBLIC_ADSENSE_DETAIL_SLOT` | Bloco responsivo opcional nas fichas de jogos | Não, só depois de criar e revisar o bloco no AdSense |
 | `GAMEZOP_API_URL` | Endpoint oficial Gamezop no adaptador server-side | Não; deve conter `{propertyId}` |
 | `GAMEZOP_API_TOKEN` | Bearer token Gamezop, somente no servidor | Não |
 | `GAMEZOP_PROPERTY_ID` | Property ID liberado para o domínio | Não |
@@ -37,7 +38,9 @@ A criação da propriedade, do fluxo e das definições no Google Analytics prec
 
 O layout já carrega o script do publisher configurado no projeto. A aprovação do domínio e a publicação de blocos de anúncio são etapas do painel do AdSense. Não incentive cliques, não compre tráfego e não coloque anúncios em posições que confundam o visitante com o botão de jogar.
 
-O componente de publicidade da home só renderiza quando `NEXT_PUBLIC_ADSENSE_HOME_SLOT` existe. O slot fica fora do grid de jogos, recebe o rótulo “Publicidade” e reserva altura para reduzir mudanças de layout. Não preencha essa variável com um ID inventado: primeiro crie um bloco responsivo no painel do AdSense e use o `data-ad-slot` fornecido pelo Google.
+Os componentes de publicidade só renderizam quando o slot correspondente existe. O slot da home fica fora do grid de jogos; o slot opcional das fichas aparece depois da área de descoberta e antes da curadoria/relacionados. Ambos recebem o rótulo “Publicidade” e reservam altura para reduzir mudanças de layout. Não preencha essas variáveis com IDs inventados: primeiro crie os blocos responsivos no painel do AdSense e use os `data-ad-slot` fornecidos pelo Google.
+
+A recomendação é ativar primeiro apenas um slot nas fichas, observar visualizações, preenchimento, RPM, Core Web Vitals e cliques acidentais no GA4/AdSense, e só então decidir se a home também precisa de inventário. Não colocar anúncios dentro do botão “Jogar agora”, sobre controles ou em posições que pareçam parte da curadoria.
 
 Antes de ativar novos formatos, valide `ads.txt`, consentimento aplicável, política de privacidade e experiência em celular. A receita deve ser avaliada com dados reais do AdSense e do GA4.
 

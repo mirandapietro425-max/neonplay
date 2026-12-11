@@ -17,6 +17,7 @@ import { TrackedRelatedGameLink } from '@/components/tracked-related-game-link'
 import { GameDiscoveryProgress } from '@/components/game-discovery-progress'
 import { RecentGames } from '@/components/recent-games'
 import { FavoriteGameButton } from '@/components/favorite-game-button'
+import { AdsenseSlot } from '@/components/adsense-slot'
 
 const siteOrigin = 'https://www.zapgame.com.br'
 type Props = { params: Promise<{ slug: string }> }
@@ -306,6 +307,8 @@ export default async function GamePage({ params }: Props) {
         <GameDiscoveryProgress gameSlug={game.slug} gameTitle={game.title} category={category} categoryHref={categoryHref ?? '/'} />
 
         <RecentGames slug={game.slug} title={game.title} category={category} image={image} />
+
+        <AdsenseSlot placement="game-detail" />
 
         {'editorial' in game && game.editorial && <section className="zg-detail-information">
           <div>
