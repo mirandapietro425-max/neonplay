@@ -63,6 +63,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .zg-nav { display: flex; align-items: center; gap: 7px; padding: 5px; border: 1px solid rgba(255,255,255,.08); border-radius: 999px; background: rgba(255,255,255,.035); color: #c9cddd; font-size: 13px; }
 .zg-nav a { text-decoration: none; padding: 9px 15px; border-radius: 999px; transition: color .2s, background .2s; }
 .zg-nav a:hover { color: var(--green); background: rgba(255,255,255,.06); }
+.zg-mobile-nav { display: none; }
 .zg-top-cta, .zg-primary-btn {
   display: inline-flex;
   align-items: center;
@@ -210,6 +211,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .zg-logo { width: 142px; }
   .zg-nav { display: none; }
   .zg-top-cta { padding: 10px 13px; font-size: 12px; }
+  .zg-mobile-nav { display: flex; gap: 8px; overflow-x: auto; padding: 9px 0 0; scrollbar-width: none; }
+  .zg-mobile-nav::-webkit-scrollbar { display: none; }
+  .zg-mobile-nav a { flex: 1 0 auto; display: flex; justify-content: center; padding: 9px 12px; border: 1px solid rgba(176,190,255,.15); border-radius: 999px; background: rgba(20,24,42,.72); color: #c8cde0; font-size: 11px; font-weight: 700; text-decoration: none; }
+  .zg-mobile-nav a:first-child { border-color: rgba(101,240,180,.3); color: var(--green); }
   .zg-hero { display: flex; min-height: 480px; align-items: flex-end; margin-top: 14px; border-radius: 24px; }
   .zg-hero-art { background-position: 58% center; opacity: .78; }
   .zg-hero:after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, #15182b 3%, rgba(21,24,43,.94) 31%, rgba(21,24,43,.14) 86%); }

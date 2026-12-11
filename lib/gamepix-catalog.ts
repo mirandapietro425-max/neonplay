@@ -1,7 +1,7 @@
 import { cache } from 'react'
 import { gamePixEditorial, type GamePixEditorial } from '@/lib/gamepix-editorial'
 
-const GAMEPIX_CATALOG_LIMIT = 1000
+const GAMEPIX_CATALOG_LIMIT = 1500
 const GAMEPIX_PAGE_SIZE = 500
 
 export type GamePixCatalogGame = {
@@ -123,9 +123,9 @@ export const getGamePixGames = cache(async function getGamePixGames(): Promise<G
   if (!sid) return []
 
   try {
-    const pages = await Promise.all(
-      Array.from({ length: Math.ceil(GAMEPIX_CATALOG_LIMIT / GAMEPIX_PAGE_SIZE) }, async (_, pageIndex) => {
-        const offset = pageIndex * GAMEPIX_PAGE_SIZE
+    const offsets = Array.from({ length: Math.ceil(GAMEPIX_CATALOG_LIMIT / GAMEPIX_PAGE_SIZE) }, (_, pageIndex) => pageIndex * GAMEPIX_PAGE_SIZE)
+    const pages = await Promise.allSettled(
+      offsets.map(async (offset) => {
         const response = await fetch(`https://games.gamepix.com/games?sid=${encodeURIComponent(sid)}&limit=${GAMEPIX_PAGE_SIZE}&offset=${offset}`, {
           next: { revalidate: 3600 },
         })
@@ -134,7 +134,12 @@ export const getGamePixGames = cache(async function getGamePixGames(): Promise<G
         return Array.isArray(payload) ? payload : payload.data ?? payload.games ?? []
       }),
     )
-    const records = pages.flat()
+    const records = pages.flatMap((page, index) => {
+      if (page.status === 'fulfilled') return page.value
+      console.warn(`GamePix page at offset ${offsets[index]} could not be loaded; retaining successful pages.`)
+      return []
+    })
+    if (!records.length) return []
     const candidates = records.flatMap((game) => {
       const providerId = typeof game.id === 'string' ? game.id : typeof game.gid === 'string' ? game.gid : ''
       const title = (typeof game.title === 'string' ? game.title : typeof game.name === 'string' ? game.name : '').trim()

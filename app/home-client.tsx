@@ -113,9 +113,15 @@ export default function Page({ initialGames }: HomeClientProps) {
   return <main className="zg-shell"><div className="zg-wrap">
     <header className="zg-topbar">
       <a href="#top" aria-label="Neo Play início"><img className="zg-logo" src="/brand/neo-play-logo.svg" alt="Neo Play" /></a>
-        <nav className="zg-nav" aria-label="Navegação principal"><a href="#catalogo">Jogos</a><a href="#categorias">Categorias</a><a href="/guias">Guias</a><a href="/monetize">Game Monetize</a><a href="#sobre">Sobre</a></nav>
+      <nav className="zg-nav" aria-label="Navegação principal"><a href="#catalogo">Jogos</a><a href="#categorias">Categorias</a><a href="/guias">Guias</a><a href="/monetize">Game Monetize</a><a href="#sobre">Sobre</a></nav>
       <button className="zg-top-cta" onClick={() => searchRef.current?.focus()}><Search size={15} /> Buscar jogo</button>
     </header>
+
+    <nav className="zg-mobile-nav" aria-label="Navegação rápida">
+      <a href="#catalogo">Explorar jogos</a>
+      <a href="#categorias">Categorias</a>
+      <a href="/guias">Guias</a>
+    </nav>
 
     <section id="top" className="zg-hero">
       <div className="zg-hero-art" aria-hidden="true" />
@@ -142,7 +148,7 @@ export default function Page({ initialGames }: HomeClientProps) {
     <section className="zg-section" id="catalogo">
       <div className="zg-section-head">
         <div><p className="zg-kicker">Comece por aqui</p><h2>Encontre seu próximo jogo.</h2></div>
-        <label className="zg-searchbox"><Search size={17} /><input ref={searchRef} type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Busque por título, gênero ou ritmo" aria-label="Buscar jogo pelo título, gênero ou ritmo" /></label>
+        <label className="zg-searchbox"><Search size={17} /><input ref={searchRef} type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Busque por título ou categoria" aria-label="Buscar jogo pelo título ou categoria" /></label>
       </div>
 
       <div className="zg-category-row" id="categorias">
