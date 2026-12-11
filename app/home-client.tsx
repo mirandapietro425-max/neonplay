@@ -18,6 +18,7 @@ type GamePixGame = {
   id: string
   title: string
   category: string
+  summary?: string
   imageUrl: string
   slug: string
   source: 'gamepix'
@@ -70,7 +71,13 @@ export default function Page({ initialGames }: HomeClientProps) {
     const matching = allGames.filter((game) =>
       (category === 'todos' || game.category === category) &&
       (source === 'todos' || game.source === source) &&
-      (!query || game.title.toLocaleLowerCase('pt-BR').includes(query)),
+      (!query || [
+        game.title,
+        game.category,
+        categoryLabels[game.category],
+        'summary' in game ? game.summary : '',
+        'archiveSubjects' in game ? game.archiveSubjects.join(' ') : '',
+      ].filter(Boolean).join(' ').toLocaleLowerCase('pt-BR').includes(query)),
     )
     return [...matching].sort((a, b) => {
       if (sort === 'az') return a.title.localeCompare(b.title, 'pt-BR')
