@@ -13,6 +13,7 @@ import { getGameMonetizeGames, getGameMonetizeGameBySlug, type GameMonetizeCatal
 import { getGamezopGames, getGamezopGameBySlug, type GamezopCatalogGame } from '@/lib/gamezop-catalog'
 import { isIndexableGame } from '@/lib/game-seo'
 import { TrackedPlayLink } from '@/components/tracked-play-link'
+import { TrackedRelatedGameLink } from '@/components/tracked-related-game-link'
 import { GameDiscoveryProgress } from '@/components/game-discovery-progress'
 import { RecentGames } from '@/components/recent-games'
 import { FavoriteGameButton } from '@/components/favorite-game-button'
@@ -330,7 +331,7 @@ export default async function GamePage({ params }: Props) {
 
         {relatedGames.length > 0 && <section className="zg-related-section">
           <div className="zg-section-head"><div><p className="zg-kicker">Continue explorando</p><h2>Jogos relacionados</h2></div><Link className="zg-related-all" href={`/jogos/categoria/${game.category}`}>Ver {category.toLocaleLowerCase('pt-BR')} <span aria-hidden="true">↗</span></Link></div>
-          <div className="zg-related-grid">{relatedGames.map((related) => <Link className="zg-related-card" key={related.id} href={`/jogos/${related.slug}`}><img src={gameImage(related)} alt={`Capa de ${related.title}`} loading="lazy" /><span>{related.title}</span><small>{categoryLabels[related.category] ?? related.category}</small></Link>)}</div>
+          <div className="zg-related-grid">{relatedGames.map((related) => <TrackedRelatedGameLink className="zg-related-card" key={related.id} href={`/jogos/${related.slug}`} gameSlug={related.slug} gameTitle={related.title} gameSource={related.source} gameCategory={related.category} sourceGameSlug={game.slug}><img src={gameImage(related)} alt={`Capa de ${related.title}`} loading="lazy" /><span>{related.title}</span><small>{categoryLabels[related.category] ?? related.category}</small></TrackedRelatedGameLink>)}</div>
         </section>}
 
         <section className="zg-detail-information">
