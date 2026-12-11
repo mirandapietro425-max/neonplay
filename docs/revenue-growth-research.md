@@ -1,0 +1,106 @@
+# Pesquisa de crescimento e expansão de catálogo
+
+Atualizado em 11 de dezembro de 2026. O objetivo é aumentar descoberta orgânica, sessões de jogo e receita sem incentivar cliques em anúncios nem importar jogos sem autorização.
+
+## Decisão de produto
+
+O Neo Play deve crescer por páginas que resolvem uma intenção clara e por jogos licenciados de parceiros. As melhores primeiras páginas não são listas genéricas. Elas respondem a situações que aparecem na busca: jogar no celular, jogar em PC fraco, jogar com amigos e encontrar partidas rápidas.
+
+A expansão de fornecedores deve seguir esta ordem:
+
+1. acompanhar a aprovação da GameDistribution, cujo cadastro de publisher já foi enviado;
+2. solicitar contato comercial com a Gamezop;
+3. acompanhar a GameFlare como alternativa;
+4. manter GamePix e GameMonetize ativos, sem duplicar jogos;
+5. evitar copiar catálogos de portais como CrazyGames, Y8, Poki e Minijuegos sem contrato de distribuição.
+
+## Sinais de procura no Brasil
+
+O Google Trends permite comparar termos no Brasil por período, região e tipo de pesquisa. Na comparação dos últimos 12 meses consultada em 11/12/2026, o termo **jogos para celular** teve índice médio 80, contra 24 para **jogos multiplayer**, 8 para **jogos para PC fraco** e 2 para **jogos de puzzle**. Os índices são relativos dentro da comparação, não são volumes absolutos.
+
+A mesma consulta mostrou oportunidades específicas para conteúdo de PC fraco: **jogos de sobrevivência para PC fraco** apareceu como consulta em alta, com crescimento de 80%, e **melhores jogos de tiro para PC fraco** apareceu com crescimento de 60%.
+
+Os termos devem orientar a arquitetura e a curadoria, não virar páginas vazias. Cada página precisa ter jogos compatíveis, texto próprio, links para fichas e uma seleção que possa ser atualizada.
+
+### Páginas editoriais prioritárias
+
+- `/guias/jogos-para-celular`: controles por toque, carregamento leve e seleção compatível com telas pequenas.
+- `/guias/jogos-para-pc-fraco`: jogos leves, baixa exigência visual e dicas de navegador.
+- `/guias/jogos-multiplayer-para-amigos`: jogos com convite, dois jogadores ou competição local/online quando essa informação for confirmada.
+- `/guias/jogos-para-partidas-curtas`: jogos que começam rápido e não dependem de sessões longas.
+- `/jogos/categoria/futebol`, `/jogos/categoria/corrida`, `/jogos/categoria/carros` e `/jogos/categoria/tiro`: somente quando houver quantidade e qualidade suficientes no catálogo.
+
+O Google Keyword Planner pode complementar o Trends com sugestões de termos, estimativas de pesquisas mensais e custo por palavra. O acesso a recursos básicos exige configuração de faturamento na conta do Google Ads.
+
+## Como conseguir jogos melhores
+
+### GameDistribution
+
+A página oficial para publishers oferece integração direta, solução white-label e conteúdo licenciado. A plataforma informa catálogo com mais de 21 mil títulos, 26 gêneros e mais de 20 idiomas. O formulário comercial pede nome, sobrenome, e-mail, país e nome da empresa ou conta.
+
+O cadastro do Neo Play já foi enviado. Ainda falta receber aprovação do domínio, método oficial de integração, credenciais, regras de anúncios, revenue share e limites técnicos. Nenhum jogo GameDistribution foi ativado no site.
+
+Fonte: [GameDistribution para publishers](https://gamedistribution.com/publishers/partnership/).
+
+### Gamezop
+
+A Gamezop oferece duas opções: um link personalizado para o centro de jogos ou uma API para selecionar jogos individualmente. O identificador do publisher acompanha a integração e é usado para rastrear a receita.
+
+O formulário de contato pede nome, e-mail, telefone com verificação por SMS ou WhatsApp, URL do produto, usuários ativos diários e uma mensagem opcional. Para o Neo Play, a mensagem deve pedir API ou links autorizados, Property ID, autorização de iframe, países atendidos, regras de anúncios, revenue share, cache e compatibilidade com o AdSense.
+
+Fonte: [Gamezop para publishers](https://business.gamezop.com/publishers) e [formulário de contato](https://business.gamezop.com/contact-us/enquire-now).
+
+### GameFlare
+
+A GameFlare anuncia jogos gratuitos para sites, relatórios diários e participação na receita de anúncios. A página informa pagamento mensal com mínimo de 50 euros e PayPal ou Wise/TransferWise. O site também pergunta sobre critérios de elegibilidade e ads.txt.
+
+Antes de usar o feed, é necessário confirmar o cadastro do domínio, a licença, a publicidade dentro dos jogos, a convivência com o AdSense e as linhas de ads.txt exigidas.
+
+Fonte: [GameFlare para publishers](https://distribution.gameflare.com/publishers/).
+
+### GamePix
+
+A página de publishers oferece integração por embed, JSON API ou portal white-label. O cadastro de publisher aberto pelo site informa: “We are not accepting new partners at the moment. Please check back soon.” Portanto, não vale preencher ou enviar o formulário agora.
+
+Fonte: [GamePix para publishers](https://partners.gamepix.com/publishers) e [cadastro](https://partners.gamepix.com/join-us?t=publishers).
+
+### GameMonetize
+
+O Neo Play já usa um feed oficial da conta publisher GameMonetize. A página pública do programa informa participação de 45%, pagamento Net 30 e acesso ao catálogo mediante cadastro. A integração atual deve continuar usando apenas a URL oficial da conta e o adaptador server-side já existente.
+
+Fonte: [GameMonetize para publishers](https://gamemonetize.com/publishers) e [gerador oficial de feed](https://gamemonetize.com/rss-builder).
+
+## Melhorias que podem aumentar cliques sem violar políticas
+
+- Destacar na home os atalhos “Para celular”, “Para PC fraco”, “Para jogar com amigos” e “Partidas rápidas”.
+- Mostrar controles, dispositivo, duração estimada quando conhecida e modo de jogo nas fichas.
+- Criar blocos de “jogos parecidos” por categoria, dispositivo e intenção.
+- Ordenar destaques por sinais próprios: abertura da ficha, início do jogo, retorno à página e favoritos. Não chamar a ordem de “mais populares” antes de haver dados suficientes.
+- Usar títulos e descrições específicos para cada guia, categoria e ficha.
+- Manter páginas úteis mesmo quando um fornecedor falha. O site deve omitir apenas o item indisponível, sem derrubar o restante do catálogo.
+- Colocar anúncios fora dos controles e fora do botão de jogar. Não pedir cliques em anúncios.
+- Monitorar no GA4 e no Search Console: consultas, impressões, CTR, abertura de ficha, início de jogo, recomendações clicadas, favoritos e erros.
+
+## Próximo bloqueio do usuário
+
+Para solicitar o contato Gamezop, o formulário precisa de:
+
+- nome completo;
+- e-mail que receberá a resposta;
+- telefone brasileiro com acesso a SMS ou WhatsApp para verificação;
+- estimativa de usuários ativos diários, ou a opção “não sei”;
+- autorização para enviar o formulário e permitir que a Gamezop entre em contato.
+
+O formulário não deve ser enviado sem confirmar esses dados. O próximo cadastro recomendado é Gamezop, porque o site já apresenta um caminho explícito de API/links e a exigência de dados está clara.
+
+## Fontes consultadas
+
+- [Google Trends Brasil](https://trends.google.com/trending?geo=BR&hl=pt-BR)
+- [Comparação de termos no Google Trends](https://trends.google.com/trends/explore?geo=BR&q=jogos%20para%20celular,jogos%20para%20pc%20fraco,jogos%20multiplayer,jogos%20de%20puzzle)
+- [Google Keyword Planner — Ajuda oficial](https://support.google.com/google-ads/answer/7337243?hl=pt-BR)
+- [CrazyGames Developer Portal](https://developer.crazygames.com/)
+- [GameDistribution para publishers](https://gamedistribution.com/publishers/partnership/)
+- [Gamezop para publishers](https://business.gamezop.com/publishers)
+- [GameFlare para publishers](https://distribution.gameflare.com/publishers/)
+- [GamePix para publishers](https://partners.gamepix.com/publishers)
+- [GameMonetize para publishers](https://gamemonetize.com/publishers)
