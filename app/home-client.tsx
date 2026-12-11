@@ -151,11 +151,11 @@ export default function Page({ initialGames }: HomeClientProps) {
         <label className="zg-searchbox"><Search size={17} /><input ref={searchRef} type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Busque por título ou categoria" aria-label="Buscar jogo pelo título ou categoria" /></label>
       </div>
 
-      <div className="zg-category-row" id="categorias">
-        <button className={`zg-filter ${category === 'todos' && source === 'todos' ? 'active' : ''}`} onClick={() => { setCategory('todos'); setSource('todos') }}>Todos <span>{allGames.length}</span></button>
-        <button className={`zg-filter ${source === 'gamepix' ? 'active' : ''}`} onClick={() => { setSource('gamepix'); setCategory('todos') }}>GamePix <span>{allGames.filter((game) => game.source === 'gamepix').length}</span></button>
-        <button className={`zg-filter ${source === 'gamemonetize' ? 'active' : ''}`} onClick={() => { setSource('gamemonetize'); setCategory('todos') }}>GameMonetize.com <span>{allGames.filter((game) => game.source === 'gamemonetize').length}</span></button>
-        {categories.map((item) => <button key={item.id} className={`zg-filter ${category === item.id && source === 'todos' ? 'active' : ''}`} onClick={() => setCategory(item.id)}>{names[item.id] ?? item.id} <span>{item.count}</span></button>)}
+      <div className="zg-category-row" id="categorias" role="group" aria-label="Filtrar jogos por categoria ou parceiro">
+        <button aria-pressed={category === 'todos' && source === 'todos'} className={`zg-filter ${category === 'todos' && source === 'todos' ? 'active' : ''}`} onClick={() => { setCategory('todos'); setSource('todos') }}>Todos <span>{allGames.length}</span></button>
+        <button aria-pressed={source === 'gamepix'} className={`zg-filter ${source === 'gamepix' ? 'active' : ''}`} onClick={() => { setSource('gamepix'); setCategory('todos') }}>GamePix <span>{allGames.filter((game) => game.source === 'gamepix').length}</span></button>
+        <button aria-pressed={source === 'gamemonetize'} className={`zg-filter ${source === 'gamemonetize' ? 'active' : ''}`} onClick={() => { setSource('gamemonetize'); setCategory('todos') }}>GameMonetize.com <span>{allGames.filter((game) => game.source === 'gamemonetize').length}</span></button>
+        {categories.map((item) => <button key={item.id} aria-pressed={category === item.id && source === 'todos'} className={`zg-filter ${category === item.id && source === 'todos' ? 'active' : ''}`} onClick={() => setCategory(item.id)}>{names[item.id] ?? item.id} <span>{item.count}</span></button>)}
       </div>
 
       <nav className="zg-category-links" aria-label="Páginas de categorias de jogos">
@@ -181,7 +181,7 @@ export default function Page({ initialGames }: HomeClientProps) {
 
       <div className="zg-catalog-toolbar">
         <div className="zg-result-line" aria-live="polite"><span>{filtered.length} {filtered.length === 1 ? 'jogo encontrado' : 'jogos encontrados'}</span><span>{names[category] ?? 'Todos'}</span></div>
-        <label className="zg-sort">Ordenar por<select value={sort} onChange={(event) => setSort(event.target.value as 'featured' | 'az')} aria-label="Ordenar catálogo"><option value="featured">Sinais qualitativos (BR)</option><option value="az">Nome: A–Z</option></select></label>
+        <label className="zg-sort">Ordenar por<select value={sort} onChange={(event) => setSort(event.target.value as 'featured' | 'az')} aria-label="Ordenar catálogo"><option value="featured">Ordem do catálogo</option><option value="az">Nome: A–Z</option></select></label>
       </div>
 
       {filtered.length ? <>
