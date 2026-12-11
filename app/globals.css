@@ -152,6 +152,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .zg-mini-card img { width: 100%; aspect-ratio: 1.55; border-radius: 13px; object-fit: cover; background: #252a40; border: 1px solid rgba(255,255,255,.1); transition: transform .22s, filter .22s, border-color .22s; }
 .zg-mini-card span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 700; }
 .zg-mini-card:hover img { transform: translateY(-3px); filter: saturate(1.14); border-color: rgba(101,240,180,.62); }
+.zg-discovery-secondary .zg-mini-card { min-height: 92px; padding: 14px; border: 1px solid rgba(176,190,255,.12); border-radius: 14px; background: linear-gradient(145deg, rgba(30,36,61,.82), rgba(16,20,36,.72)); transition: transform .2s, border-color .2s, background .2s; }
+.zg-discovery-secondary .zg-mini-card:hover { transform: translateY(-3px); border-color: rgba(255,111,186,.45); background: linear-gradient(145deg, rgba(45,37,68,.9), rgba(18,22,40,.82)); }
+.zg-discovery-secondary .zg-mini-card small { color: #969db3; font: 10px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
 .zg-ad-slot { min-height: 280px; margin: 26px 0 25px; padding: 11px 14px 9px; border-top: 1px solid rgba(176,190,255,.12); border-bottom: 1px solid rgba(176,190,255,.12); color: #7f879c; }
 .zg-ad-slot > span { display: block; margin-bottom: 8px; font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
 
