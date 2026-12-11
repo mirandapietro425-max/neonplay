@@ -24,10 +24,11 @@ type GamePixGame = {
   providerRank: number
 }
 type GameMonetizeGame = Omit<GamePixGame, 'source'> & { source: 'gamemonetize' }
-type Game = CatalogGame | GamePixGame | GameMonetizeGame
+type GamezopGame = Omit<GamePixGame, 'source'> & { source: 'gamezop' }
+type Game = CatalogGame | GamePixGame | GameMonetizeGame | GamezopGame
 type HomeClientProps = { initialGames: Game[] }
 const fetcher = (url: string) => fetch(url, { cache: 'no-store' }).then((r) => r.json())
-const names: Record<string, string> = { todos: 'Todos', gamepix: 'GamePix', gamemonetize: 'GameMonetize.com', ...categoryLabels }
+const names: Record<string, string> = { todos: 'Todos', gamepix: 'GamePix', gamemonetize: 'GameMonetize.com', gamezop: 'Gamezop', ...categoryLabels }
 
 function categoryArt(category: string) {
   const artworkCategory = category === 'gamepix' || category === 'outros' ? 'arcade' : category
@@ -35,7 +36,7 @@ function categoryArt(category: string) {
 }
 
 function imageFor(game: Game) {
-  return game.source === 'gamepix' || game.source === 'gamemonetize' ? game.imageUrl : game.imagePath
+  return game.source === 'gamepix' || game.source === 'gamemonetize' || game.source === 'gamezop' ? game.imageUrl : game.imagePath
 }
 
 function isGamePix(game: Game): game is GamePixGame {
@@ -44,6 +45,10 @@ function isGamePix(game: Game): game is GamePixGame {
 
 function isGameMonetize(game: Game): game is GameMonetizeGame {
   return game.source === 'gamemonetize'
+}
+
+function isGamezop(game: Game): game is GamezopGame {
+  return game.source === 'gamezop'
 }
 
 function normalizeSearchText(value: string) {
@@ -60,7 +65,7 @@ function searchableGameText(game: Game) {
 export default function Page({ initialGames }: HomeClientProps) {
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('todos')
-  const [source, setSource] = useState<'todos' | 'gamepix' | 'gamemonetize'>('todos')
+  const [source, setSource] = useState<'todos' | 'gamepix' | 'gamemonetize' | 'gamezop'>('todos')
   const [sort, setSort] = useState<'featured' | 'az'>('featured')
   const [visibleCount, setVisibleCount] = useState(90)
   const searchRef = useRef<HTMLInputElement>(null)
@@ -78,10 +83,11 @@ export default function Page({ initialGames }: HomeClientProps) {
   useEffect(() => { setVisibleCount(90) }, [search, category, source, sort])
   const { data, isLoading, error, mutate } = useSWR<{ games?: Game[] }>('/api/games?source=gamepix', fetcher, { revalidateOnFocus: false })
   const { data: gameMonetizeData, isLoading: isGameMonetizeLoading, error: gameMonetizeError, mutate: mutateGameMonetize } = useSWR<{ games?: Game[] }>('/api/games?source=gamemonetize', fetcher, { revalidateOnFocus: false })
+  const { data: gamezopData, isLoading: isGamezopLoading, error: gamezopError, mutate: mutateGamezop } = useSWR<{ games?: Game[] }>('/api/games?source=gamezop', fetcher, { revalidateOnFocus: false })
 
   const allGames = useMemo(() => data
-    ? [...catalogGames, ...(data.games ?? []).filter(isGamePix), ...(gameMonetizeData?.games ?? []).filter(isGameMonetize)]
-    : initialGames, [data, gameMonetizeData, initialGames])
+    ? [...catalogGames, ...(data.games ?? []).filter(isGamePix), ...(gameMonetizeData?.games ?? []).filter(isGameMonetize), ...(gamezopData?.games ?? []).filter(isGamezop)]
+    : initialGames, [data, gameMonetizeData, gamezopData, initialGames])
   const categories = useMemo(() => Array.from(new Set(allGames.map((game) => game.category)))
     .filter((id) => id !== 'gamepix')
     .map((id) => ({ id, count: allGames.filter((game) => game.category === id).length })), [allGames])
@@ -102,6 +108,9 @@ export default function Page({ initialGames }: HomeClientProps) {
       if (isGameMonetize(a) && isGameMonetize(b)) return a.providerRank - b.providerRank
       if (isGameMonetize(a)) return -1
       if (isGameMonetize(b)) return 1
+      if (isGamezop(a) && isGamezop(b)) return a.providerRank - b.providerRank
+      if (isGamezop(a)) return -1
+      if (isGamezop(b)) return 1
       return compareCatalogPopularity(a, b)
     })
   }, [allGames, category, search, sort, source])
@@ -110,6 +119,7 @@ export default function Page({ initialGames }: HomeClientProps) {
   const featuredGames = useMemo(() => [
     ...filtered.filter(isGamePix).slice(0, 3),
     ...filtered.filter(isGameMonetize).slice(0, 3),
+    ...filtered.filter(isGamezop).slice(0, 3),
   ], [filtered])
 
   const trackGameOpen = (game: Game, placement: string) => {
@@ -166,6 +176,7 @@ export default function Page({ initialGames }: HomeClientProps) {
         <button aria-pressed={category === 'todos' && source === 'todos'} className={`zg-filter ${category === 'todos' && source === 'todos' ? 'active' : ''}`} onClick={() => { setCategory('todos'); setSource('todos') }}>Todos <span>{allGames.length}</span></button>
         <button aria-pressed={source === 'gamepix'} className={`zg-filter ${source === 'gamepix' ? 'active' : ''}`} onClick={() => { setSource('gamepix'); setCategory('todos') }}>GamePix <span>{allGames.filter((game) => game.source === 'gamepix').length}</span></button>
         <button aria-pressed={source === 'gamemonetize'} className={`zg-filter ${source === 'gamemonetize' ? 'active' : ''}`} onClick={() => { setSource('gamemonetize'); setCategory('todos') }}>GameMonetize.com <span>{allGames.filter((game) => game.source === 'gamemonetize').length}</span></button>
+        {allGames.some((game) => game.source === 'gamezop') && <button aria-pressed={source === 'gamezop'} className={`zg-filter ${source === 'gamezop' ? 'active' : ''}`} onClick={() => { setSource('gamezop'); setCategory('todos') }}>Gamezop <span>{allGames.filter((game) => game.source === 'gamezop').length}</span></button>}
         {categories.map((item) => <button key={item.id} aria-pressed={category === item.id && source === 'todos'} className={`zg-filter ${category === item.id && source === 'todos' ? 'active' : ''}`} onClick={() => setCategory(item.id)}>{names[item.id] ?? item.id} <span>{item.count}</span></button>)}
       </div>
 
@@ -177,6 +188,8 @@ export default function Page({ initialGames }: HomeClientProps) {
       {error && <div className="zg-source-error">Não foi possível atualizar o GamePix. <button onClick={() => void mutate()}>Tentar novamente</button></div>}
       {isGameMonetizeLoading && <div className="zg-source-status">Carregando o catálogo GameMonetize.com…</div>}
       {gameMonetizeError && <div className="zg-source-error">Não foi possível atualizar o GameMonetize.com. <button onClick={() => void mutateGameMonetize()}>Tentar novamente</button></div>}
+      {isGamezopLoading && <div className="zg-source-status">Carregando o catálogo Gamezop…</div>}
+      {gamezopError && <div className="zg-source-error">Não foi possível atualizar o Gamezop. <button onClick={() => void mutateGamezop()}>Tentar novamente</button></div>}
 
       {!search && category === 'todos' && source === 'todos' && featuredGames.length > 0 && <div className="zg-discovery">
         <div className="zg-discovery-head"><div><p className="zg-kicker">Parceiros oficiais</p><h3>Escolhas para começar</h3></div><span>GamePix + GameMonetize.com</span></div>
@@ -200,6 +213,7 @@ export default function Page({ initialGames }: HomeClientProps) {
           {game.source === 'browser-games' && <b className="zg-browser-tag">Jogue agora</b>}
           {game.source === 'gamepix' && <b className="zg-gamepix-tag">Parceiro GamePix</b>}
           {game.source === 'gamemonetize' && <b className="zg-gamepix-tag">GameMonetize.com</b>}
+          {game.source === 'gamezop' && <b className="zg-gamepix-tag">Parceiro Gamezop</b>}
           <div className="zg-game-thumb"><img src={imageFor(game)} alt={`Capa de ${game.title}`} loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = categoryArt(game.category) }} /><span className="zg-play-mark"><ArrowUpRight size={14} /></span></div>
           <div className="zg-game-info"><strong>{game.title}</strong><small>{names[game.category] ?? game.category}</small><span className="zg-card-cta">Ver ficha e jogar <span aria-hidden="true">↗</span></span></div>
         </a>)}</div>

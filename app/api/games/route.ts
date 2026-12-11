@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { catalogGames } from '@/lib/game-catalog'
 import { getGamePixGames } from '@/lib/gamepix-catalog'
 import { getGameMonetizeGames } from '@/lib/gamemonetize-catalog'
+import { getGamezopGames } from '@/lib/gamezop-catalog'
 
 export const dynamic = 'force-dynamic'
 
@@ -18,11 +19,14 @@ export async function GET(request: Request) {
   }))
   const gamePixGames = await getGamePixGames()
   const gameMonetizeGames = await getGameMonetizeGames()
-  const allGames = [...archiveAndBrowserGames, ...gamePixGames, ...gameMonetizeGames]
+  const gamezopGames = await getGamezopGames()
+  const allGames = [...archiveAndBrowserGames, ...gamePixGames, ...gameMonetizeGames, ...gamezopGames]
   const sourceGames = requestedSource === 'gamepix'
     ? gamePixGames
     : requestedSource === 'gamemonetize'
       ? gameMonetizeGames
+      : requestedSource === 'gamezop'
+        ? gamezopGames
     : requestedSource === 'todos'
       ? allGames
       : allGames.filter((game) => game.source === requestedSource)
@@ -40,7 +44,7 @@ export async function GET(request: Request) {
   }))
 
   return NextResponse.json(
-    { games: compactGames, total: compactGames.length, sources: ['GamePix', 'GameMonetize.com'] },
+    { games: compactGames, total: compactGames.length, sources: ['GamePix', 'GameMonetize.com', 'Gamezop'] },
     { headers: { 'Cache-Control': 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400' } },
   )
 }

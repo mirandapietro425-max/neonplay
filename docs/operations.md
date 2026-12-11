@@ -10,6 +10,9 @@ Configure estas variáveis no projeto de produção:
 | `GAMEMONETIZE_FEED_URL` | Feed oficial JSON/XML do GameMonetize | Não |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 | Não, mas necessária para medir o site no GA4 |
 | `NEXT_PUBLIC_ADSENSE_HOME_SLOT` | Bloco responsivo de publicidade na home | Não, só depois de criar o bloco no AdSense |
+| `GAMEZOP_API_URL` | Endpoint oficial Gamezop no adaptador server-side | Não; deve conter `{propertyId}` |
+| `GAMEZOP_API_TOKEN` | Bearer token Gamezop, somente no servidor | Não |
+| `GAMEZOP_PROPERTY_ID` | Property ID liberado para o domínio | Não |
 
 O valor de `NEXT_PUBLIC_GA_MEASUREMENT_ID` deve ter o formato `G-XXXXXXXXXX`. Ele não é a propriedade do Google Analytics nem o código do AdSense.
 
@@ -38,7 +41,7 @@ Antes de ativar novos formatos, valide `ads.txt`, consentimento aplicável, pol�
 
 GamePix e GameMonetize são adaptados separadamente. Um novo fornecedor só deve entrar depois de fornecer feed, API ou embed oficial, autorização para o domínio `zapgame.com.br`, regras para o Brasil e regras de anúncios.
 
-Os candidatos documentados em `docs/games-provider-research.md` são GameDistribution, Gamezop, GameFlare e PlayKovo. Nenhum foi integrado nesta rodada. Cadastro, feed público ou API documentada não significam acesso automático ao catálogo nem autorização para redistribuição. Não adicione scraping de portais como CrazyGames, Y8, Poki ou Minijuegos.
+Os candidatos documentados em `docs/games-provider-research.md` são GameDistribution, Gamezop, GameFlare e PlayKovo. O adaptador Gamezop foi preparado, mas permanece inerte até que as três variáveis estejam configuradas. `GAMEZOP_API_URL` deve ser o endpoint exato fornecido pela documentação/Account Manager e conter literalmente `{propertyId}`; isso evita inventar uma URL ou assumir o formato de autenticação. Cadastro, feed público ou API documentada não significam acesso automático ao catálogo nem autorização para redistribuição. Não adicione scraping de portais como CrazyGames, Y8, Poki ou Minijuegos.
 
 A home recebeu apenas uma melhoria visual de baixo risco na faixa de confiança/descoberta: contraste, gradiente discreto, separadores e comportamento responsivo foram refinados sem alterar catálogo, anúncios, `ads.txt` ou rotas.
 

@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { catalogGames, categoryLabels } from '@/lib/game-catalog'
 import { getGamePixGames } from '@/lib/gamepix-catalog'
 import { getGameMonetizeGames } from '@/lib/gamemonetize-catalog'
+import { getGamezopGames } from '@/lib/gamezop-catalog'
 import { hasDistinctiveGameSummary, isIndexableGame } from '@/lib/game-seo'
 import { intentGuides } from '@/lib/intent-guides'
 
@@ -11,7 +12,8 @@ export const revalidate = 600
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const gamePixGames = await getGamePixGames()
   const gameMonetizeGames = await getGameMonetizeGames()
-  const categoriesWithGames = new Set([...catalogGames, ...gamePixGames, ...gameMonetizeGames].map((game) => game.category))
+  const gamezopGames = await getGamezopGames()
+  const categoriesWithGames = new Set([...catalogGames, ...gamePixGames, ...gameMonetizeGames, ...gamezopGames].map((game) => game.category))
   const categoryPages: MetadataRoute.Sitemap = Object.keys(categoryLabels)
     .filter((category) => categoriesWithGames.has(category))
     .map((category) => ({
@@ -37,6 +39,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.55,
     images: game.imageUrl ? [game.imageUrl] : undefined,
   }))
+  const gamezopPages: MetadataRoute.Sitemap = gamezopGames.filter(isIndexableGame).map((game) => ({
+    url: `${siteOrigin}/jogos/${game.slug}`,
+    changeFrequency: 'daily',
+    priority: 0.55,
+    images: game.imageUrl ? [game.imageUrl] : undefined,
+  }))
 
   return [
     { url: siteOrigin, changeFrequency: 'weekly', priority: 1 },
@@ -57,5 +65,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticGamePages,
     ...gamePixPages,
     ...gameMonetizePages,
+    ...gamezopPages,
   ]
 }

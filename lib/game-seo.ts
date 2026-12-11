@@ -12,7 +12,7 @@ export function hasDistinctiveGameSummary(summary: string | null | undefined): b
 }
 
 type IndexableGame = {
-  source: 'internet-archive' | 'browser-games' | 'gamepix' | 'gamemonetize'
+  source: 'internet-archive' | 'browser-games' | 'gamepix' | 'gamemonetize' | 'gamezop'
   summary?: string | null
   editorial?: { description?: string | null } | null
 }

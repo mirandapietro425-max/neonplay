@@ -10,6 +10,7 @@ import {
 } from '@/lib/game-catalog'
 import { getGamePixGames, getGamePixGameBySlug, type GamePixCatalogGame } from '@/lib/gamepix-catalog'
 import { getGameMonetizeGames, getGameMonetizeGameBySlug, type GameMonetizeCatalogGame } from '@/lib/gamemonetize-catalog'
+import { getGamezopGames, getGamezopGameBySlug, type GamezopCatalogGame } from '@/lib/gamezop-catalog'
 import { isIndexableGame } from '@/lib/game-seo'
 import { TrackedPlayLink } from '@/components/tracked-play-link'
 import { GameDiscoveryProgress } from '@/components/game-discovery-progress'
@@ -17,7 +18,7 @@ import { RecentGames } from '@/components/recent-games'
 
 const siteOrigin = 'https://www.zapgame.com.br'
 type Props = { params: Promise<{ slug: string }> }
-type DetailGame = CatalogGame | GamePixCatalogGame | GameMonetizeCatalogGame
+type DetailGame = CatalogGame | GamePixCatalogGame | GameMonetizeCatalogGame | GamezopCatalogGame
 
 export const dynamicParams = true
 export const revalidate = 3600
@@ -73,16 +74,20 @@ async function getGame(slug: string): Promise<DetailGame | null> {
   if (localGame) return localGame
   const gamePixGame = await getGamePixGameBySlug(slug)
   if (gamePixGame) return gamePixGame
-  return getGameMonetizeGameBySlug(slug)
+  const gameMonetizeGame = await getGameMonetizeGameBySlug(slug)
+  if (gameMonetizeGame) return gameMonetizeGame
+  return getGamezopGameBySlug(slug)
 }
 
 export async function generateStaticParams() {
   const gamePixGames = await getGamePixGames()
   const gameMonetizeGames = await getGameMonetizeGames()
+  const gamezopGames = await getGamezopGames()
   return [
     ...catalogGames.map((game) => ({ slug: game.slug })),
     ...gamePixGames.map((game) => ({ slug: game.slug })),
     ...gameMonetizeGames.map((game) => ({ slug: game.slug })),
+    ...gamezopGames.map((game) => ({ slug: game.slug })),
   ]
 }
 
@@ -137,8 +142,9 @@ export default async function GamePage({ params }: Props) {
   const canonical = `${siteOrigin}/jogos/${game.slug}`
   const gamePixGames = game.source === 'gamepix' ? await getGamePixGames() : []
   const gameMonetizeGames = game.source === 'gamemonetize' ? await getGameMonetizeGames() : []
-  const sourceName = game.source === 'internet-archive' ? 'Internet Archive' : game.source === 'gamepix' ? 'GamePix' : game.source === 'gamemonetize' ? 'GameMonetize.com' : 'GitHub Pages'
-  const playHint = game.source === 'internet-archive' ? 'A versão arquivada abre em uma nova aba.' : game.source === 'gamepix' ? 'A versão disponível pelo GamePix abre em uma nova aba.' : game.source === 'gamemonetize' ? 'A versão disponível pelo GameMonetize.com abre em uma nova aba.' : 'A versão do navegador abre em uma nova aba.'
+  const gamezopGames = game.source === 'gamezop' ? await getGamezopGames() : []
+  const sourceName = game.source === 'internet-archive' ? 'Internet Archive' : game.source === 'gamepix' ? 'GamePix' : game.source === 'gamemonetize' ? 'GameMonetize.com' : game.source === 'gamezop' ? 'Gamezop' : 'GitHub Pages'
+  const playHint = game.source === 'internet-archive' ? 'A versão arquivada abre em uma nova aba.' : game.source === 'gamepix' ? 'A versão disponível pelo GamePix abre em uma nova aba.' : game.source === 'gamemonetize' ? 'A versão disponível pelo GameMonetize.com abre em uma nova aba.' : game.source === 'gamezop' ? 'A versão disponível pelo Gamezop abre em uma nova aba.' : 'A versão do navegador abre em uma nova aba.'
   const hasDistinctSource = game.sourceUrl !== game.launchUrl
   const summaryAttribution = 'editorial' in game && game.editorial
     ? 'Texto editorial do Neo Play, baseado na proposta informada pelo parceiro'
@@ -148,8 +154,8 @@ export default async function GamePage({ params }: Props) {
       : game.summaryOrigin === 'archive-placeholder'
         ? 'Descrição específica ainda não disponível no registro consultado'
         : 'Descrição do registro do Internet Archive'
-    : game.source === 'gamepix' ? 'Descrição fornecida pelo GamePix' : game.source === 'gamemonetize' ? 'Descrição fornecida pelo GameMonetize.com' : 'Descrição editorial do Neo Play'
-  const relatedGames = [...catalogGames.filter((item) => item.category === game.category && item.slug !== game.slug), ...gamePixGames.filter((item) => item.category === game.category && item.slug !== game.slug), ...gameMonetizeGames.filter((item) => item.category === game.category && item.slug !== game.slug)]
+    : game.source === 'gamepix' ? 'Descrição fornecida pelo GamePix' : game.source === 'gamemonetize' ? 'Descrição fornecida pelo GameMonetize.com' : game.source === 'gamezop' ? 'Descrição fornecida pelo Gamezop' : 'Descrição editorial do Neo Play'
+  const relatedGames = [...catalogGames.filter((item) => item.category === game.category && item.slug !== game.slug), ...gamePixGames.filter((item) => item.category === game.category && item.slug !== game.slug), ...gameMonetizeGames.filter((item) => item.category === game.category && item.slug !== game.slug), ...gamezopGames.filter((item) => item.category === game.category && item.slug !== game.slug)]
     .sort((a, b) => {
       const aEditorial = 'editorial' in a && a.editorial ? 1 : 0
       const bEditorial = 'editorial' in b && b.editorial ? 1 : 0
