@@ -60,3 +60,7 @@ Verifique estes endereços sem depender do JavaScript do navegador:
 - uma rota inexistente, que deve retornar 404
 
 Depois, confirme no GA4 uma page view, um `game_detail_view` e um `game_play_click` de teste.
+
+## Auditoria do catálogo
+
+O comando `pnpm run audit:catalog` consulta a API pública e o sitemap do `https://www.zapgame.com.br` para detectar IDs ou slugs duplicados, campos essenciais ausentes, imagens inseguras e URLs duplicadas no sitemap. Para auditar outro ambiente autorizado, use `CATALOG_AUDIT_URL=https://exemplo.test pnpm run audit:catalog`. O relatório é um alarme estrutural; não substitui a confirmação de licença, disponibilidade do jogo, Search Console, GA4 ou regras contratuais dos fornecedores.

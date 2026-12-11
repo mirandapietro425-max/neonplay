@@ -7,7 +7,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "audit:gamepix": "node scripts/audit-gamepix-catalog.mjs"
+    "audit:gamepix": "node scripts/audit-gamepix-catalog.mjs",
+    "audit:catalog": "node scripts/audit-catalog-quality.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
