@@ -13,6 +13,7 @@ import { getGameMonetizeGames, getGameMonetizeGameBySlug, type GameMonetizeCatal
 import { isIndexableGame } from '@/lib/game-seo'
 import { TrackedPlayLink } from '@/components/tracked-play-link'
 import { GameDiscoveryProgress } from '@/components/game-discovery-progress'
+import { RecentGames } from '@/components/recent-games'
 
 const siteOrigin = 'https://www.zapgame.com.br'
 type Props = { params: Promise<{ slug: string }> }
@@ -294,6 +295,8 @@ export default async function GamePage({ params }: Props) {
         </section>
 
         <GameDiscoveryProgress gameSlug={game.slug} gameTitle={game.title} category={category} categoryHref={categoryHref ?? '/'} />
+
+        <RecentGames slug={game.slug} title={game.title} category={category} image={image} />
 
         {'editorial' in game && game.editorial && <section className="zg-detail-information">
           <div>
