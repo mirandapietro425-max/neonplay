@@ -292,6 +292,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .zg-favorite-btn:hover { transform: translateY(-1px); border-color: rgba(255,111,186,.65); color: #ffd8e9; background: rgba(255,111,186,.12); }
 .zg-favorite-btn.active { border-color: rgba(101,240,180,.42); background: rgba(101,240,180,.08); color: var(--green); }
 .zg-favorite-btn > span { font-size: 17px; line-height: .7; }
+.zg-share-box { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 13px; margin-top: 15px; }
+.zg-share-label { color: #9da5bb; font: 500 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.zg-share-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.zg-share-action { display: inline-flex; align-items: center; justify-content: center; min-height: 31px; padding: 0 10px; border: 1px solid rgba(176,190,255,.18); border-radius: 999px; background: rgba(20,24,42,.72); color: #d5d9e6; font: 500 11px var(--mono); text-decoration: none; transition: border-color .18s, color .18s, background .18s, transform .18s; }
+.zg-share-action:hover { transform: translateY(-1px); border-color: rgba(101,240,180,.55); color: var(--green); background: rgba(101,240,180,.07); }
+.zg-share-whatsapp { border-color: rgba(101,240,180,.3); color: var(--green); }
 .zg-play-reassurance { display: flex; align-items: center; gap: 7px; margin: 11px 0 0; color: #8f97af; font: 10px var(--mono); }
 .zg-play-reassurance span { color: var(--green); font-size: 14px; }
 .zg-secondary-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 17px; border: 1px solid rgba(176,190,255,.18); border-radius: 12px; background: rgba(9,12,23,.36); color: #d4d8e5; font-size: 13px; font-weight: 700; text-decoration: none; transition: border-color .18s, color .18s, background .18s; }

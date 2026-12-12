@@ -18,6 +18,7 @@ import { GameDiscoveryProgress } from '@/components/game-discovery-progress'
 import { RecentGames } from '@/components/recent-games'
 import { FavoriteGameButton } from '@/components/favorite-game-button'
 import { AdsenseSlot } from '@/components/adsense-slot'
+import { ShareGameButtons } from '@/components/share-game-buttons'
 
 const siteOrigin = 'https://www.zapgame.com.br'
 type Props = { params: Promise<{ slug: string }> }
@@ -283,6 +284,7 @@ export default async function GamePage({ params }: Props) {
               {hasDistinctSource ? <a className="zg-secondary-btn" href={game.sourceUrl} target="_blank" rel="noopener noreferrer">Ver registro da fonte</a> : <span className="zg-secondary-btn" aria-label={`Fonte: ${sourceName}`}>Fonte: {sourceName}</span>}
             </div>
             <FavoriteGameButton slug={game.slug} title={game.title} category={category} image={image} gameSource={game.source} />
+            <ShareGameButtons title={game.title} slug={game.slug} />
             <p className="zg-play-reassurance"><span aria-hidden="true">↗</span>{playHint}</p>
           </div>
           <figure className="zg-detail-cover"><img src={image} alt={`Capa de ${game.title}`} width="640" height="432" fetchPriority="high" decoding="async" /><figcaption>Imagem de referência de {game.title}</figcaption></figure>
