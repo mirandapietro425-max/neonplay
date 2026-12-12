@@ -1,4 +1,4 @@
-# Plano de crescimento do Neo Play
+# Plano de crescimento do Zap Game
 
 Atualizado em 11 de dezembro de 2026. Este plano reúne a auditoria do projeto, a análise do site público, as recomendações obtidas no ChatGPT e Gemini pelo navegador autenticado e a pesquisa de fornecedores documentada em `docs/games-provider-research.md`.
 

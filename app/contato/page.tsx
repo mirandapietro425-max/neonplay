@@ -2,17 +2,17 @@ import type { Metadata } from 'next'
 import { createPageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Fale com o Neo Play — contato e suporte',
-  description: 'Canal de contato do Neo Play para dúvidas, correções, privacidade e direitos autorais.',
+  title: 'Fale com o Zap Game — contato e suporte',
+  description: 'Canal de contato do Zap Game para dúvidas, correções, privacidade e direitos autorais.',
   path: '/contato',
-  imageAlt: 'Fale com o Neo Play',
+  imageAlt: 'Fale com o Zap Game',
 })
 
 export default function ContactPage() {
   return (
     <main className="zg-shell">
       <div className="zg-wrap" style={{ maxWidth: 860, paddingBlock: '3rem' }}>
-        <a href="/" style={{ color: '#f05a47' }}>← Voltar ao Neo Play</a>
+        <a href="/" style={{ color: '#f05a47' }}>← Voltar ao Zap Game</a>
         <article style={{ marginTop: '2rem', lineHeight: 1.75 }}>
           <p className="zg-kicker">FALE COM O ZAP GAME</p>
           <h1>Contato</h1>
@@ -28,7 +28,7 @@ export default function ContactPage() {
           <h2>Privacidade</h2>
           <p>Para dúvidas sobre dados técnicos, cookies ou publicidade, consulte a <a href="/privacidade">Política de privacidade</a> e envie a solicitação pelo e-mail acima.</p>
 
-          <p>O Neo Play não promete prazo fixo de resposta, mas procura analisar solicitações completas em tempo razoável.</p>
+          <p>O Zap Game não promete prazo fixo de resposta, mas procura analisar solicitações completas em tempo razoável.</p>
         </article>
       </div>
     </main>

@@ -11,7 +11,7 @@ interface ShareGameButtonsProps {
 export function ShareGameButtons({ title, slug }: ShareGameButtonsProps) {
   const [copied, setCopied] = useState(false)
   const [canShare, setCanShare] = useState(false)
-  const shareText = `Jogue ${title} no Neo Play`
+  const shareText = `Jogue ${title} no Zap Game`
   const shareUrl = `${SEO_SITE_ORIGIN}/jogos/${slug}`
   const encodedText = encodeURIComponent(shareText)
   const encodedUrl = encodeURIComponent(shareUrl)

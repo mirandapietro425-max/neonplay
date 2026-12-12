@@ -1,6 +1,6 @@
 # Checklist de integração GameDistribution
 
-Status em 11 de dezembro de 2026: cadastro de publisher enviado pelo formulário oficial de parceria. O site ainda aguarda o e-mail com os próximos passos. Nenhuma credencial, endpoint ou jogo GameDistribution foi ativado no Neo Play.
+Status em 11 de dezembro de 2026: cadastro de publisher enviado pelo formulário oficial de parceria. O site ainda aguarda o e-mail com os próximos passos. Nenhuma credencial, endpoint ou jogo GameDistribution foi ativado no Zap Game.
 
 ## O que falta receber
 

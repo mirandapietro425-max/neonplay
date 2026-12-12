@@ -9,23 +9,23 @@ import './globals.css'
 const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit', display: 'swap', preload: true })
 const dmMono = DM_Mono({ subsets: ['latin'], variable: '--font-dm-mono', display: 'swap', preload: true, weight: ['400', '500'] })
 const siteOrigin = SEO_SITE_ORIGIN
-const siteDescription = 'Encontre jogos de navegador para jogar online sem baixar no Neo Play. Explore arcade, ação, aventura, esporte e puzzles em um catálogo com curadoria editorial.'
+const siteDescription = 'Encontre jogos de navegador para jogar online sem baixar no Zap Game. Explore arcade, ação, aventura, esporte e puzzles em um catálogo com curadoria editorial.'
 const adsenseEnabled = Boolean(
   process.env.NEXT_PUBLIC_ADSENSE_HOME_SLOT || process.env.NEXT_PUBLIC_ADSENSE_DETAIL_SLOT,
 )
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
-  title: 'Neo Play — jogos de navegador para jogar online',
+  title: 'Zap Game — jogos de navegador para jogar online',
   description: siteDescription,
-  applicationName: 'Neo Play',
+  applicationName: 'Zap Game',
   keywords: [
     'jogos clássicos',
     'jogos para jogar online',
     'jogos de navegador',
     'jogos de arcade',
     'jogos online',
-    'Neo Play',
+    'Zap Game',
   ],
   alternates: { canonical: siteOrigin },
   robots: {
@@ -42,18 +42,18 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'pt_BR',
-    siteName: 'Neo Play',
+    siteName: 'Zap Game',
     url: siteOrigin,
-    title: 'Neo Play — jogos de navegador para jogar online',
+    title: 'Zap Game — jogos de navegador para jogar online',
     description: siteDescription,
     images: [{
       url: '/brand/zapgame-og.webp',
-      alt: 'Neo Play: catálogo curado de jogos de navegador e guias editoriais',
+      alt: 'Zap Game: catálogo curado de jogos de navegador e guias editoriais',
     }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Neo Play — jogos de navegador para jogar online',
+    title: 'Zap Game — jogos de navegador para jogar online',
     description: siteDescription,
     images: ['/brand/zapgame-og.webp'],
   },
@@ -72,7 +72,7 @@ const structuredData = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Neo Play',
+    name: 'Zap Game',
     url: siteOrigin,
     inLanguage: 'pt-BR',
     description: siteDescription,
@@ -81,7 +81,7 @@ const structuredData = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
-    name: 'Neo Play',
+    name: 'Zap Game',
     url: siteOrigin,
     inLanguage: 'pt-BR',
     applicationCategory: 'GameApplication',

@@ -39,7 +39,7 @@ export function FavoriteGamesPage() {
   return <main className="zg-shell zg-detail-shell">
     <div className="zg-wrap">
       <header className="zg-topbar">
-        <Link href="/" aria-label="Neo Play início"><img className="zg-logo" src="/brand/neo-play-logo.svg" alt="Neo Play" /></Link>
+        <Link href="/" aria-label="Zap Game início"><img className="zg-logo" src="/brand/zapgame-logo.svg" alt="Zap Game" /></Link>
         <nav className="zg-nav" aria-label="Navegação principal"><Link href="/#catalogo">Jogos</Link><Link href="/guias">Guias</Link><Link href="/favoritos" aria-current="page">Favoritos</Link></nav>
         <Link className="zg-top-cta zg-top-link" href="/#catalogo">Explorar jogos</Link>
       </header>
@@ -58,7 +58,7 @@ export function FavoriteGamesPage() {
         </> : <div className="zg-empty"><h2>Nenhum favorito salvo.</h2><p>Abra uma ficha e use “Salvar nos favoritos” para montar sua lista.</p><Link className="zg-primary-btn zg-top-link" href="/#catalogo">Explorar catálogo <span aria-hidden="true">↗</span></Link></div>}
       </article>
 
-      <footer className="zg-footer"><img src="/brand/neo-play-logo.svg" alt="Neo Play" /><span>Um memorial vivo dos jogos que marcaram época. © Neo Play · <Link href="/sobre">Sobre</Link> · <Link href="/privacidade">Privacidade</Link> · <Link href="/termos">Termos</Link> · <Link href="/contato">Contato</Link></span></footer>
+      <footer className="zg-footer"><img src="/brand/zapgame-logo.svg" alt="Zap Game" /><span>Um memorial vivo dos jogos que marcaram época. © Zap Game · <Link href="/sobre">Sobre</Link> · <Link href="/privacidade">Privacidade</Link> · <Link href="/termos">Termos</Link> · <Link href="/contato">Contato</Link></span></footer>
     </div>
   </main>
 }

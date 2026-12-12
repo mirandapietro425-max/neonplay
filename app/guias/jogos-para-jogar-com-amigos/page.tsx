@@ -5,7 +5,7 @@ import { GuideRecommendationGrid } from '@/components/guide-recommendations'
 import { createPageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Jogos para jogar com amigos online | Neo Play',
+  title: 'Jogos para jogar com amigos online | Zap Game',
   description: 'Encontre jogos de navegador para jogar com amigos online. Compare competição, cooperação e recursos multiplayer informados pelo parceiro.',
   path: '/guias/jogos-para-jogar-com-amigos',
   image: '/brand/guide-friends.webp',
@@ -29,7 +29,7 @@ export default async function FriendsGuide() {
       <p><Link href="/jogos/gamepix-basketball-stars-35lbe">Basketball Stars</Link> é descrito como uma experiência de basquete para dois jogadores. Para conhecer outros títulos desse estilo, explore a categoria <Link href="/jogos/categoria/esporte">jogos de esporte</Link>. <Link href="/jogos/gamepix-among-at-easter-ng7tt">Among at Easter</Link> apresenta uma proposta de tarefas e dedução social para grupos. <Link href="/jogos/gamepix-bomber-friends-40344">Bomber Friends</Link> usa uma arena com bombas e confronto direto.</p>
       <h2>Como evitar frustração</h2>
       <p>Abra a ficha antes de compartilhar o link, confirme se o botão de iniciar funciona e combine quem ficará responsável por hospedar a partida quando houver conexão entre jogadores. A publicidade e os links externos também podem variar conforme o serviço que entrega o jogo.</p>
-      <p><Link href="/contato">Se a indicação de multiplayer estiver incorreta, avise o Neo Play.</Link></p>
+      <p><Link href="/contato">Se a indicação de multiplayer estiver incorreta, avise o Zap Game.</Link></p>
     </article>
   </div></main>
 }

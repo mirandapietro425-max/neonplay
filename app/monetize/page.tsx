@@ -3,8 +3,8 @@ import { ArrowLeft, BarChart3, CheckCircle2, CircleAlert, Handshake, ShieldCheck
 import { getGameMonetizeGames } from '@/lib/gamemonetize-catalog'
 
 export const metadata: Metadata = {
-  title: 'GameMonetize — transparência e parceiros | Neo Play',
-  description: 'Como o Neo Play estrutura a integração oficial GameMonetize, medição e publicidade responsável.',
+  title: 'GameMonetize — transparência e parceiros | Zap Game',
+  description: 'Como o Zap Game estrutura a integração oficial GameMonetize, medição e publicidade responsável.',
   alternates: { canonical: '/monetize' },
 }
 
@@ -22,7 +22,7 @@ export default async function MonetizePage() {
     <main className="zg-shell">
       <div className="zg-wrap zg-content-page">
         <header className="zg-topbar">
-          <a className="zg-top-link" href="/" aria-label="Voltar para o Neo Play"><img className="zg-logo" src="/brand/neo-play-logo.svg" alt="Neo Play" /></a>
+          <a className="zg-top-link" href="/" aria-label="Voltar para o Zap Game"><img className="zg-logo" src="/brand/zapgame-logo.svg" alt="Zap Game" /></a>
           <a className="zg-outline-btn" href="/"><ArrowLeft size={15} /> Voltar ao catálogo</a>
         </header>
 
@@ -43,7 +43,7 @@ export default async function MonetizePage() {
             </div>
           ) : (
             <div className="zg-monetize-games-empty">
-              {feedConfigured ? 'O feed GameMonetize está configurado, mas nenhum jogo válido foi retornado. Verifique o formato e a URL entregues no painel publisher.' : <>A integração oficial ainda aguarda configuração. Cadastre o site em <a href="https://gamemonetize.com/joinus" target="_blank" rel="noopener noreferrer">gamemonetize.com/joinus</a> e informe no ambiente do Neo Play a URL oficial do feed fornecida pela conta.</>}
+              {feedConfigured ? 'O feed GameMonetize está configurado, mas nenhum jogo válido foi retornado. Verifique o formato e a URL entregues no painel publisher.' : <>A integração oficial ainda aguarda configuração. Cadastre o site em <a href="https://gamemonetize.com/joinus" target="_blank" rel="noopener noreferrer">gamemonetize.com/joinus</a> e informe no ambiente do Zap Game a URL oficial do feed fornecida pela conta.</>}
             </div>
           )}
         </section>
@@ -60,8 +60,8 @@ export default async function MonetizePage() {
           </ul>
         </section>
 
-        <section className="zg-monetize-next"><p className="zg-kicker">PRÓXIMO PASSO</p><h2>Cadastro oficial antes de qualquer promessa.</h2><p>O publisher deve cadastrar o site em <a href="https://gamemonetize.com/joinus" target="_blank" rel="noopener noreferrer">GameMonetize.com</a> e fornecer a URL, identificador ou código oficial indicado no painel. O Neo Play não faz scraping do catálogo público nem inventa credenciais.</p></section>
-        <footer className="zg-footer"><img src="/brand/neo-play-logo.svg" alt="Neo Play" /><span>GameMonetize.com transparente · <a href="/privacidade">Privacidade</a> · <a href="/contato">Contato</a></span></footer>
+        <section className="zg-monetize-next"><p className="zg-kicker">PRÓXIMO PASSO</p><h2>Cadastro oficial antes de qualquer promessa.</h2><p>O publisher deve cadastrar o site em <a href="https://gamemonetize.com/joinus" target="_blank" rel="noopener noreferrer">GameMonetize.com</a> e fornecer a URL, identificador ou código oficial indicado no painel. O Zap Game não faz scraping do catálogo público nem inventa credenciais.</p></section>
+        <footer className="zg-footer"><img src="/brand/zapgame-logo.svg" alt="Zap Game" /><span>GameMonetize.com transparente · <a href="/privacidade">Privacidade</a> · <a href="/contato">Contato</a></span></footer>
       </div>
     </main>
   )

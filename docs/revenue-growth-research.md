@@ -4,7 +4,7 @@ Atualizado em 11 de dezembro de 2026. O objetivo é aumentar descoberta orgânic
 
 ## Decisão de produto
 
-O Neo Play deve crescer por páginas que resolvem uma intenção clara e por jogos licenciados de parceiros. As melhores primeiras páginas não são listas genéricas. Elas respondem a situações que aparecem na busca: jogar no celular, jogar em PC fraco, jogar com amigos e encontrar partidas rápidas.
+O Zap Game deve crescer por páginas que resolvem uma intenção clara e por jogos licenciados de parceiros. As melhores primeiras páginas não são listas genéricas. Elas respondem a situações que aparecem na busca: jogar no celular, jogar em PC fraco, jogar com amigos e encontrar partidas rápidas.
 
 A expansão de fornecedores deve seguir esta ordem:
 
@@ -38,7 +38,7 @@ O Google Keyword Planner pode complementar o Trends com sugestões de termos, es
 
 A página oficial para publishers oferece integração direta, solução white-label e conteúdo licenciado. A plataforma informa catálogo com mais de 21 mil títulos, 26 gêneros e mais de 20 idiomas. O formulário comercial pede nome, sobrenome, e-mail, país e nome da empresa ou conta.
 
-O cadastro do Neo Play já foi enviado. Ainda falta receber aprovação do domínio, método oficial de integração, credenciais, regras de anúncios, revenue share e limites técnicos. Nenhum jogo GameDistribution foi ativado no site.
+O cadastro do Zap Game já foi enviado. Ainda falta receber aprovação do domínio, método oficial de integração, credenciais, regras de anúncios, revenue share e limites técnicos. Nenhum jogo GameDistribution foi ativado no site.
 
 Fonte: [GameDistribution para publishers](https://gamedistribution.com/publishers/partnership/).
 
@@ -46,7 +46,7 @@ Fonte: [GameDistribution para publishers](https://gamedistribution.com/publisher
 
 A Gamezop oferece duas opções: um link personalizado para o centro de jogos ou uma API para selecionar jogos individualmente. O identificador do publisher acompanha a integração e é usado para rastrear a receita.
 
-O formulário de contato pede nome, e-mail, telefone com verificação por SMS ou WhatsApp, URL do produto, usuários ativos diários e uma mensagem opcional. Para o Neo Play, a mensagem deve pedir API ou links autorizados, Property ID, autorização de iframe, países atendidos, regras de anúncios, revenue share, cache e compatibilidade com o AdSense.
+O formulário de contato pede nome, e-mail, telefone com verificação por SMS ou WhatsApp, URL do produto, usuários ativos diários e uma mensagem opcional. Para o Zap Game, a mensagem deve pedir API ou links autorizados, Property ID, autorização de iframe, países atendidos, regras de anúncios, revenue share, cache e compatibilidade com o AdSense.
 
 Fonte: [Gamezop para publishers](https://business.gamezop.com/publishers) e [formulário de contato](https://business.gamezop.com/contact-us/enquire-now).
 
@@ -66,7 +66,7 @@ Fonte: [GamePix para publishers](https://partners.gamepix.com/publishers) e [cad
 
 ### GameMonetize
 
-O Neo Play já usa um feed oficial da conta publisher GameMonetize. A página pública do programa informa participação de 45%, pagamento Net 30 e acesso ao catálogo mediante cadastro. A integração atual deve continuar usando apenas a URL oficial da conta e o adaptador server-side já existente.
+O Zap Game já usa um feed oficial da conta publisher GameMonetize. A página pública do programa informa participação de 45%, pagamento Net 30 e acesso ao catálogo mediante cadastro. A integração atual deve continuar usando apenas a URL oficial da conta e o adaptador server-side já existente.
 
 Fonte: [GameMonetize para publishers](https://gamemonetize.com/publishers) e [gerador oficial de feed](https://gamemonetize.com/rss-builder).
 

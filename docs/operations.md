@@ -1,4 +1,4 @@
-# Operação do Neo Play
+# Operação do Zap Game
 
 ## Variáveis do ambiente
 
