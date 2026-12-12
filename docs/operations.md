@@ -7,7 +7,7 @@ Configure estas variáveis no projeto de produção:
 | Variável | Onde é usada | Obrigatória |
 |---|---|---|
 | `GAMEPIX_API_KEY` | Catálogo server-side do GamePix | Sim para o catálogo GamePix |
-| `GAMEMONETIZE_FEED_URL` | Feed oficial JSON/XML do GameMonetize | Não |
+| `GAMEMONETIZE_FEED_URL` | Feed oficial JSON/XML do GameMonetize, servido por HTTPS | Não |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 | Não, mas necessária para medir o site no GA4 |
 | `NEXT_PUBLIC_ADSENSE_HOME_SLOT` | Bloco responsivo de publicidade na home | Não, só depois de criar o bloco no AdSense |
 | `NEXT_PUBLIC_ADSENSE_DETAIL_SLOT` | Bloco responsivo opcional nas fichas de jogos | Não, só depois de criar e revisar o bloco no AdSense |
@@ -43,6 +43,8 @@ Os componentes de publicidade só renderizam quando o slot correspondente existe
 A recomendação é ativar primeiro apenas um slot nas fichas, observar visualizações, preenchimento, RPM, Core Web Vitals e cliques acidentais no GA4/AdSense, e só então decidir se a home também precisa de inventário. Não colocar anúncios dentro do botão “Jogar agora”, sobre controles ou em posições que pareçam parte da curadoria.
 
 Antes de ativar novos formatos, valide `ads.txt`, consentimento aplicável, política de privacidade e experiência em celular. A receita deve ser avaliada com dados reais do AdSense e do GA4.
+
+O adaptador GameMonetize descarta registros cujo link do jogo ou imagem não use HTTPS e rejeita credenciais embutidas em URLs. Configure somente o endpoint oficial HTTPS do fornecedor; não use URLs HTTP nem endpoints de feed enviados por visitantes.
 
 ## Novos catálogos
 
