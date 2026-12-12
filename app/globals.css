@@ -347,6 +347,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .zg-category-hero > p:not(.zg-kicker) { max-width: 720px; margin: 0; color: #b8bfd2; font-size: 16px; line-height: 1.65; }
 .zg-category-count { display: inline-block; margin-top: 19px; padding: 8px 11px; border: 1px solid rgba(101,240,180,.22); border-radius: 999px; background: rgba(101,240,180,.06); color: var(--green); font: 10px var(--mono); text-transform: uppercase; }
 .zg-category-grid { margin: 24px 0 41px; }
+.zg-pagination { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 14px 0 10px; padding: 12px 14px; border: 1px solid rgba(176,190,255,.13); border-radius: 15px; background: rgba(20,24,42,.7); }
+.zg-pagination > span { color: #aeb6c9; font: 10px var(--mono); letter-spacing: .03em; }
+.zg-pagination-controls { display: flex; align-items: center; gap: 8px; }
+.zg-pagination-list { display: flex; align-items: center; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.zg-pagination a { display: grid; place-items: center; min-width: 34px; height: 34px; padding: 0 9px; border: 1px solid rgba(176,190,255,.15); border-radius: 9px; color: #c8cde0; font: 10px var(--mono); text-decoration: none; transition: color .18s, background .18s, border-color .18s; }
+.zg-pagination a:hover { border-color: rgba(101,240,180,.5); color: var(--green); background: rgba(101,240,180,.06); }
+.zg-pagination a[aria-current='page'] { border-color: var(--green); background: var(--green); color: #10151a; font-weight: 800; }
+.zg-page-ellipsis { padding: 0 2px; color: #7f879c; font: 11px var(--mono); }
+.zg-pagination .zg-page-direction { min-width: 0; white-space: nowrap; }
 .zg-category-search-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 20px 0 -5px; }
 .zg-category-search { width: min(420px, 100%); }
 .zg-category-search-count { margin: 0; color: #9299b0; font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
@@ -371,7 +380,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .zg-guide-category-link-list a:hover { border-color: rgba(101,240,180,.55); background: rgba(101,240,180,.06); }
 
 @media (max-width: 960px) { .zg-category-discovery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 700px) { .zg-category-discovery { padding: 18px; } .zg-category-discovery-grid { grid-template-columns: 1fr; } .zg-category-discovery-head { align-items: start; flex-direction: column; } }
+@media (max-width: 700px) { .zg-category-discovery { padding: 18px; } .zg-category-discovery-grid { grid-template-columns: 1fr; } .zg-category-discovery-head { align-items: start; flex-direction: column; } .zg-pagination { align-items: flex-start; flex-direction: column; gap: 10px; padding: 12px; } .zg-pagination-controls { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 7px; } .zg-pagination-list { order: 3; width: 100%; justify-content: center; } }
 
 @media (max-width: 960px) {
   .zg-related-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

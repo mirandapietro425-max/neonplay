@@ -76,7 +76,7 @@ export default function Page({ initialGames }: HomeClientProps) {
   const [category, setCategory] = useState('todos')
   const [source, setSource] = useState<'todos' | 'gamepix' | 'gamemonetize' | 'gamezop'>('todos')
   const [sort, setSort] = useState<'featured' | 'az'>('featured')
-  const [visibleCount, setVisibleCount] = useState(90)
+  const [visibleCount, setVisibleCount] = useState(120)
   const searchRef = useRef<HTMLInputElement>(null)
   const catalogRef = useRef<HTMLElement>(null)
   const [shouldLoadProviders, setShouldLoadProviders] = useState(false)
@@ -121,7 +121,7 @@ export default function Page({ initialGames }: HomeClientProps) {
     const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
     document.getElementById('catalogo')?.scrollIntoView({ behavior })
   }
-  useEffect(() => { setVisibleCount(90) }, [search, category, source, sort])
+  useEffect(() => { setVisibleCount(120) }, [search, category, source, sort])
   const { data, isLoading, error, mutate } = useSWR<{ games?: Game[] }>(shouldLoadProviders ? '/api/games?source=todos' : null, fetcher, catalogSwrOptions)
   const providerLoading = shouldLoadProviders && isLoading
 
@@ -132,6 +132,11 @@ export default function Page({ initialGames }: HomeClientProps) {
     .filter((id) => id !== 'gamepix')
     .map((id) => ({ id, count: allGames.filter((game) => game.category === id).length })), [allGames])
   const editorialCount = Object.keys(gamePixEditorial).length
+  const catalogCount = !shouldLoadProviders || providerLoading
+    ? '…'
+    : error
+      ? '—'
+      : allGames.length.toLocaleString('pt-BR')
 
   const filtered = useMemo(() => {
     const query = normalizeSearchText(search.trim())
@@ -217,7 +222,7 @@ export default function Page({ initialGames }: HomeClientProps) {
     </section>
 
     <section className="zg-proof-strip" aria-label="Resumo do acervo Zap Game">
-      <div><strong>{allGames.length || '300+'}</strong><span>jogos disponíveis</span></div>
+      <div><strong>{catalogCount}</strong><span>jogos disponíveis</span></div>
       <div><strong>{categories.length || 6}</strong><span>categorias para explorar</span></div>
       <div><strong>{editorialCount}</strong><span>fichas com curadoria</span></div>
       <div className="zg-proof-note"><i /> Catálogo atualizado por parceiros</div>

@@ -64,8 +64,8 @@ export function CategoryGameFinder({ games, category, categoryLabel }: CategoryG
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Buscar por jogo, tema ou estilo"
-          aria-label={`Buscar jogos de ${categoryLabel} por nome, tema ou estilo`}
+          placeholder="Buscar nesta página por jogo, tema ou estilo"
+          aria-label={`Buscar nos jogos desta página de ${categoryLabel} por nome, tema ou estilo`}
           aria-controls={`jogos-${category}`}
         />
       </label>
