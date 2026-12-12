@@ -76,6 +76,21 @@ export default function Page({ initialGames }: HomeClientProps) {
     setSource('todos')
     searchRef.current?.focus()
   }
+  useEffect(() => {
+    const handleSearchShortcut = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null
+      const isTyping = target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA' || target?.isContentEditable
+      if (event.key === '/' && !isTyping) {
+        event.preventDefault()
+        searchRef.current?.focus()
+      }
+      if (event.key === 'Escape' && document.activeElement === searchRef.current && search) {
+        setSearch('')
+      }
+    }
+    window.addEventListener('keydown', handleSearchShortcut)
+    return () => window.removeEventListener('keydown', handleSearchShortcut)
+  }, [search])
   const scrollToCatalog = () => {
     const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
     document.getElementById('catalogo')?.scrollIntoView({ behavior })
@@ -179,7 +194,7 @@ export default function Page({ initialGames }: HomeClientProps) {
     <section className="zg-section" id="catalogo">
       <div className="zg-section-head">
         <div><p className="zg-kicker">Comece por aqui</p><h2>Encontre seu próximo jogo.</h2></div>
-        <label className="zg-searchbox"><Search size={17} /><input ref={searchRef} type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Busque por título ou categoria" aria-label="Buscar jogo pelo título ou categoria" /></label>
+        <label className="zg-searchbox"><Search size={17} /><input ref={searchRef} type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Busque por título ou categoria" aria-label="Buscar jogo pelo título ou categoria" /><kbd>/</kbd></label>
       </div>
 
       <div className="zg-category-row" id="categorias" role="group" aria-label="Filtrar jogos por categoria ou parceiro">
@@ -187,7 +202,7 @@ export default function Page({ initialGames }: HomeClientProps) {
         <button aria-pressed={source === 'gamepix'} className={`zg-filter ${source === 'gamepix' ? 'active' : ''}`} onClick={() => { setSource('gamepix'); setCategory('todos') }}>GamePix <span>{allGames.filter((game) => game.source === 'gamepix').length}</span></button>
         <button aria-pressed={source === 'gamemonetize'} className={`zg-filter ${source === 'gamemonetize' ? 'active' : ''}`} onClick={() => { setSource('gamemonetize'); setCategory('todos') }}>GameMonetize.com <span>{allGames.filter((game) => game.source === 'gamemonetize').length}</span></button>
         {allGames.some((game) => game.source === 'gamezop') && <button aria-pressed={source === 'gamezop'} className={`zg-filter ${source === 'gamezop' ? 'active' : ''}`} onClick={() => { setSource('gamezop'); setCategory('todos') }}>Gamezop <span>{allGames.filter((game) => game.source === 'gamezop').length}</span></button>}
-        {categories.map((item) => <button key={item.id} aria-pressed={category === item.id && source === 'todos'} className={`zg-filter ${category === item.id && source === 'todos' ? 'active' : ''}`} onClick={() => setCategory(item.id)}>{names[item.id] ?? item.id} <span>{item.count}</span></button>)}
+        {categories.map((item) => <button key={item.id} aria-pressed={category === item.id && source === 'todos'} className={`zg-filter ${category === item.id && source === 'todos' ? 'active' : ''}`} onClick={() => { setCategory(item.id); setSource('todos') }}>{names[item.id] ?? item.id} <span>{item.count}</span></button>)}
       </div>
 
       <nav className="zg-category-links" aria-label="Páginas de categorias de jogos">
@@ -228,7 +243,7 @@ export default function Page({ initialGames }: HomeClientProps) {
           <div className="zg-game-info"><strong>{game.title}</strong><small>{names[game.category] ?? game.category}</small><span className="zg-card-cta">Ver ficha e jogar <span aria-hidden="true">↗</span></span></div>
         </a>)}</div>
         {visibleGames.length < filtered.length && <div className="zg-load-more"><button className="zg-load-more-btn" onClick={() => setVisibleCount((current) => Math.min(current + 24, filtered.length))}>Carregar mais jogos <span>({filtered.length - visibleGames.length} restantes)</span></button></div>}
-      </> : <div className="zg-empty"><img src="/brand/brand-empty-library.svg" alt="" /><h3>Nenhum jogo por aqui.</h3><p>Tente outro título ou limpe os filtros.</p><button type="button" className="zg-reset" onClick={clearFilters}>Limpar filtros</button></div>}
+      </> : <div className="zg-empty"><img src="/brand/brand-empty-library.svg" alt="" /><h3>Nenhum jogo por aqui.</h3><p>{search.trim() ? <>Não encontramos resultados para <strong>“{search.trim()}”</strong>.</> : 'Tente outra combinação de filtros.'}</p><button type="button" className="zg-reset" onClick={clearFilters}>Limpar filtros</button></div>}
     </section>
 
     <MonetizePanel />

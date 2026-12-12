@@ -126,6 +126,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .zg-searchbox:focus-within { border-color: rgba(101,240,180,.65); box-shadow: 0 0 0 4px rgba(101,240,180,.08); }
 .zg-searchbox input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--fg); font-size: 13px; }
 .zg-searchbox input::placeholder { color: #858ca4; }
+.zg-searchbox kbd { flex: 0 0 auto; padding: 3px 6px; border: 1px solid rgba(176,190,255,.2); border-radius: 6px; color: #858ca4; background: rgba(255,255,255,.04); font: 10px var(--mono); }
 .zg-category-row { display: flex; gap: 9px; overflow-x: auto; scrollbar-width: none; padding: 3px 2px 18px; }
 .zg-category-row::-webkit-scrollbar { display: none; }
 .zg-filter { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border: 1px solid rgba(176,190,255,.12); border-radius: 999px; background: rgba(20,24,42,.8); color: #bbc1d4; font-size: 12px; transition: color .18s, border .18s, background .18s, transform .18s; }
@@ -231,6 +232,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .zg-section { padding-top: 49px; }
   .zg-section-head { align-items: flex-start; flex-direction: column; gap: 16px; }
   .zg-searchbox { width: 100%; }
+  .zg-searchbox kbd { display: none; }
   .zg-category-row { margin-right: -17px; padding-right: 17px; }
   .zg-game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .zg-game-thumb { aspect-ratio: 1.28; }
