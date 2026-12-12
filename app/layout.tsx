@@ -68,7 +68,6 @@ const structuredData = [
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'Neo Play',
-    alternateName: 'ZapGame',
     url: siteOrigin,
     inLanguage: 'pt-BR',
     description: siteDescription,
@@ -91,6 +90,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="pt-BR">
       <head>
+        <link rel="preload" as="image" href="/brand/zapgame-hero-redesign.webp" type="image/webp" fetchPriority="high" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://games.assets.gamepix.com" />

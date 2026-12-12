@@ -69,6 +69,8 @@ export default function Page({ initialGames }: HomeClientProps) {
   const [sort, setSort] = useState<'featured' | 'az'>('featured')
   const [visibleCount, setVisibleCount] = useState(90)
   const searchRef = useRef<HTMLInputElement>(null)
+  const catalogRef = useRef<HTMLElement>(null)
+  const [shouldLoadProviders, setShouldLoadProviders] = useState(false)
   const hasActiveFilters = search.trim().length > 0 || category !== 'todos' || source !== 'todos'
   const clearFilters = () => {
     setSearch('')
@@ -91,14 +93,29 @@ export default function Page({ initialGames }: HomeClientProps) {
     window.addEventListener('keydown', handleSearchShortcut)
     return () => window.removeEventListener('keydown', handleSearchShortcut)
   }, [search])
+  useEffect(() => {
+    const catalog = catalogRef.current
+    if (!catalog || !('IntersectionObserver' in window)) {
+      setShouldLoadProviders(true)
+      return
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setShouldLoadProviders(true)
+        observer.disconnect()
+      }
+    }, { rootMargin: '500px 0px' })
+    observer.observe(catalog)
+    return () => observer.disconnect()
+  }, [])
   const scrollToCatalog = () => {
     const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
     document.getElementById('catalogo')?.scrollIntoView({ behavior })
   }
   useEffect(() => { setVisibleCount(90) }, [search, category, source, sort])
-  const { data, isLoading, error, mutate } = useSWR<{ games?: Game[] }>('/api/games?source=gamepix', fetcher, { revalidateOnFocus: false })
-  const { data: gameMonetizeData, isLoading: isGameMonetizeLoading, error: gameMonetizeError, mutate: mutateGameMonetize } = useSWR<{ games?: Game[] }>('/api/games?source=gamemonetize', fetcher, { revalidateOnFocus: false })
-  const { data: gamezopData, isLoading: isGamezopLoading, error: gamezopError, mutate: mutateGamezop } = useSWR<{ games?: Game[] }>('/api/games?source=gamezop', fetcher, { revalidateOnFocus: false })
+  const { data, isLoading, error, mutate } = useSWR<{ games?: Game[] }>(shouldLoadProviders ? '/api/games?source=gamepix' : null, fetcher, { revalidateOnFocus: false })
+  const { data: gameMonetizeData, isLoading: isGameMonetizeLoading, error: gameMonetizeError, mutate: mutateGameMonetize } = useSWR<{ games?: Game[] }>(shouldLoadProviders ? '/api/games?source=gamemonetize' : null, fetcher, { revalidateOnFocus: false })
+  const { data: gamezopData, isLoading: isGamezopLoading, error: gamezopError, mutate: mutateGamezop } = useSWR<{ games?: Game[] }>(shouldLoadProviders ? '/api/games?source=gamezop' : null, fetcher, { revalidateOnFocus: false })
 
   const allGames = useMemo(() => data
     ? [...catalogGames, ...(data.games ?? []).filter(isGamePix), ...(gameMonetizeData?.games ?? []).filter(isGameMonetize), ...(gamezopData?.games ?? []).filter(isGamezop)]
@@ -191,7 +208,7 @@ export default function Page({ initialGames }: HomeClientProps) {
       </div>
     </section>
 
-    <section className="zg-section" id="catalogo">
+    <section className="zg-section" id="catalogo" ref={catalogRef}>
       <div className="zg-section-head">
         <div><p className="zg-kicker">Comece por aqui</p><h2>Encontre seu próximo jogo.</h2></div>
         <label className="zg-searchbox"><Search size={17} /><input ref={searchRef} type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Busque por título ou categoria" aria-label="Buscar jogo pelo título ou categoria" /><kbd>/</kbd></label>
