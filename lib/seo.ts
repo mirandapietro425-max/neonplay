@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-export const SEO_SITE_ORIGIN = 'https://www.zapgame.com.br'
+export const SEO_SITE_ORIGIN = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.zapgame.com.br').replace(/\/+$/, '')
 export const SEO_SITE_URL = `${SEO_SITE_ORIGIN}/`
 export const DEFAULT_SOCIAL_IMAGE = '/brand/zapgame-og.webp'
 

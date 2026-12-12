@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { SEO_SITE_ORIGIN } from '@/lib/seo'
 
 interface ShareGameButtonsProps {
   title: string
@@ -10,8 +11,8 @@ interface ShareGameButtonsProps {
 export function ShareGameButtons({ title, slug }: ShareGameButtonsProps) {
   const [copied, setCopied] = useState(false)
   const [canShare, setCanShare] = useState(false)
-  const shareText = `Jogue ${title} no Zap Game`
-  const shareUrl = `https://www.zapgame.com.br/jogos/${slug}`
+  const shareText = `Jogue ${title} no Neo Play`
+  const shareUrl = `${SEO_SITE_ORIGIN}/jogos/${slug}`
   const encodedText = encodeURIComponent(shareText)
   const encodedUrl = encodeURIComponent(shareUrl)
 

@@ -13,6 +13,7 @@ import {
 import { gamePixEditorial } from '@/lib/gamepix-editorial'
 import { MonetizePanel } from '@/components/monetize-panel'
 import { AdsenseSlot } from '@/components/adsense-slot'
+import { OptimizedGameImage } from '@/components/optimized-game-image'
 
 type GamePixGame = {
   id: string
@@ -235,7 +236,7 @@ export default function Page({ initialGames }: HomeClientProps) {
 
       {!search && category === 'todos' && source === 'todos' && featuredGames.length > 0 && <div className="zg-discovery">
         <div className="zg-discovery-head"><div><p className="zg-kicker">Parceiros oficiais</p><h3>Escolhas para começar</h3></div><span>{Array.from(new Set(featuredGames.map((game) => names[game.source] ?? game.source))).join(' + ')}</span></div>
-        <div className="zg-mini-grid">{featuredGames.map((game) => <a className="zg-mini-card" key={`featured-${game.id}`} href={`/jogos/${game.slug}`} onClick={() => trackGameOpen(game, 'featured')}><img src={imageFor(game)} alt={`Capa de ${game.title}`} loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = categoryArt(game.category) }} /><span>{game.title}</span></a>)}</div>
+        <div className="zg-mini-grid">{featuredGames.map((game) => <a className="zg-mini-card" key={`featured-${game.id}`} href={`/jogos/${game.slug}`} onClick={() => trackGameOpen(game, 'featured')}><OptimizedGameImage src={imageFor(game)} alt={`Capa de ${game.title}`} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = categoryArt(game.category) }} /><span>{game.title}</span></a>)}</div>
       </div>}
 
       <AdsenseSlot placement="homepage-catalog" />
@@ -256,7 +257,7 @@ export default function Page({ initialGames }: HomeClientProps) {
           {game.source === 'gamepix' && <b className="zg-gamepix-tag">Parceiro GamePix</b>}
           {game.source === 'gamemonetize' && <b className="zg-gamepix-tag">GameMonetize.com</b>}
           {game.source === 'gamezop' && <b className="zg-gamepix-tag">Parceiro Gamezop</b>}
-          <div className="zg-game-thumb"><img src={imageFor(game)} alt={`Capa de ${game.title}`} loading="lazy" onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = categoryArt(game.category) }} /><span className="zg-play-mark"><ArrowUpRight size={14} /></span></div>
+          <div className="zg-game-thumb"><OptimizedGameImage src={imageFor(game)} alt={`Capa de ${game.title}`} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = categoryArt(game.category) }} /><span className="zg-play-mark"><ArrowUpRight size={14} /></span></div>
           <div className="zg-game-info"><strong>{game.title}</strong><small>{names[game.category] ?? game.category}</small><span className="zg-card-cta">Ver ficha e jogar <span aria-hidden="true">↗</span></span></div>
         </a>)}</div>
         {visibleGames.length < filtered.length && <div className="zg-load-more"><button className="zg-load-more-btn" onClick={() => setVisibleCount((current) => Math.min(current + 24, filtered.length))}>Carregar mais jogos <span>({filtered.length - visibleGames.length} restantes)</span></button></div>}

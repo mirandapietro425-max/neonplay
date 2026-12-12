@@ -19,8 +19,10 @@ import { RecentGames } from '@/components/recent-games'
 import { FavoriteGameButton } from '@/components/favorite-game-button'
 import { AdsenseSlot } from '@/components/adsense-slot'
 import { ShareGameButtons } from '@/components/share-game-buttons'
+import { SEO_SITE_ORIGIN } from '@/lib/seo'
+import { OptimizedGameImage } from '@/components/optimized-game-image'
 
-const siteOrigin = 'https://www.zapgame.com.br'
+const siteOrigin = SEO_SITE_ORIGIN
 type Props = { params: Promise<{ slug: string }> }
 type DetailGame = CatalogGame | GamePixCatalogGame | GameMonetizeCatalogGame | GamezopCatalogGame
 
@@ -287,7 +289,7 @@ export default async function GamePage({ params }: Props) {
             <ShareGameButtons title={game.title} slug={game.slug} />
             <p className="zg-play-reassurance"><span aria-hidden="true">↗</span>{playHint}</p>
           </div>
-          <figure className="zg-detail-cover"><img src={image} alt={`Capa de ${game.title}`} width="640" height="432" fetchPriority="high" decoding="async" /><figcaption>Imagem de referência de {game.title}</figcaption></figure>
+          <figure className="zg-detail-cover"><OptimizedGameImage src={image} alt={`Capa de ${game.title}`} priority /><figcaption>Imagem de referência de {game.title}</figcaption></figure>
         </section>
 
         <section className="zg-detail-information">
@@ -336,7 +338,7 @@ export default async function GamePage({ params }: Props) {
 
         {relatedGames.length > 0 && <section className="zg-related-section">
           <div className="zg-section-head"><div><p className="zg-kicker">Continue explorando</p><h2>Jogos relacionados</h2></div><Link className="zg-related-all" href={`/jogos/categoria/${game.category}`}>Ver {category.toLocaleLowerCase('pt-BR')} <span aria-hidden="true">↗</span></Link></div>
-          <div className="zg-related-grid">{relatedGames.map((related) => <TrackedRelatedGameLink className="zg-related-card" key={related.id} href={`/jogos/${related.slug}`} gameSlug={related.slug} gameTitle={related.title} gameSource={related.source} gameCategory={related.category} sourceGameSlug={game.slug}><img src={gameImage(related)} alt={`Capa de ${related.title}`} loading="lazy" /><span>{related.title}</span><small>{categoryLabels[related.category] ?? related.category}</small></TrackedRelatedGameLink>)}</div>
+          <div className="zg-related-grid">{relatedGames.map((related) => <TrackedRelatedGameLink className="zg-related-card" key={related.id} href={`/jogos/${related.slug}`} gameSlug={related.slug} gameTitle={related.title} gameSource={related.source} gameCategory={related.category} sourceGameSlug={game.slug}><OptimizedGameImage src={gameImage(related)} alt={`Capa de ${related.title}`} /><span>{related.title}</span><small>{categoryLabels[related.category] ?? related.category}</small></TrackedRelatedGameLink>)}</div>
         </section>}
 
         <section className="zg-detail-information">

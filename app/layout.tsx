@@ -1,9 +1,14 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import { DM_Mono, Outfit } from 'next/font/google'
 import { GoogleAnalytics } from '@/components/google-analytics'
+import { WebVitals } from '@/components/web-vitals'
+import { SEO_SITE_ORIGIN } from '@/lib/seo'
 import './globals.css'
 
-const siteOrigin = 'https://www.zapgame.com.br'
+const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit', display: 'swap', preload: true })
+const dmMono = DM_Mono({ subsets: ['latin'], variable: '--font-dm-mono', display: 'swap', preload: true, weight: ['400', '500'] })
+const siteOrigin = SEO_SITE_ORIGIN
 const siteDescription = 'Encontre jogos de navegador para jogar online sem baixar no Neo Play. Explore arcade, ação, aventura, esporte e puzzles em um catálogo com curadoria editorial.'
 const adsenseEnabled = Boolean(
   process.env.NEXT_PUBLIC_ADSENSE_HOME_SLOT || process.env.NEXT_PUBLIC_ADSENSE_DETAIL_SLOT,
@@ -91,8 +96,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="pt-BR">
       <head>
         <link rel="preload" as="image" href="/brand/zapgame-hero-redesign.webp" type="image/webp" fetchPriority="high" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://games.assets.gamepix.com" />
         {adsenseEnabled && (
           <script
@@ -102,12 +105,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           />
         )}
       </head>
-      <body className="antialiased">
+      <body className={`${outfit.variable} ${dmMono.variable} antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         <GoogleAnalytics />
+        <WebVitals />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

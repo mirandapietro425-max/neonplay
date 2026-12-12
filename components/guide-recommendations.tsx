@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useEffect } from 'react'
 import { trackGameEvent } from '@/components/analytics-events'
+import { OptimizedGameImage } from '@/components/optimized-game-image'
 
 export type GuideRecommendationItem = {
   title: string
@@ -25,7 +26,7 @@ function GuideRecommendationCard({ guide, item, position }: { guide: string; ite
   }, [guide, item.title, position])
 
   return <Link className={`zg-cro-card${position === 1 ? ' zg-cro-card-primary' : ''}`} href={item.href} onClick={() => trackGameEvent('guide_recommendation_click', { guide, game_title: item.title, position })}>
-    <div className="zg-cro-card-media">{item.imageUrl ? <img src={item.imageUrl} alt={`Capa de ${item.title}`} loading="lazy" /> : <span aria-hidden="true">✦</span>}<span className="zg-cro-card-rank">0{position}</span></div>
+    <div className="zg-cro-card-media">{item.imageUrl ? <OptimizedGameImage src={item.imageUrl} alt={`Capa de ${item.title}`} /> : <span aria-hidden="true">✦</span>}<span className="zg-cro-card-rank">0{position}</span></div>
     <div className="zg-cro-card-body"><span className="zg-cro-card-label">{item.label ?? 'CURADORIA PRÓPRIA'}</span><h3>{item.title}</h3><p>{item.reason}</p><span className="zg-cro-card-cta">Ver ficha do jogo <b>↗</b></span></div>
   </Link>
 }

@@ -6,6 +6,7 @@ import { getGamePixGames } from '@/lib/gamepix-catalog'
 import { categoryLabels } from '@/lib/game-catalog'
 import { GuideRecommendationGrid } from '@/components/guide-recommendations'
 import { createPageMetadata } from '@/lib/seo'
+import { SEO_SITE_ORIGIN } from '@/lib/seo'
 
 type Props = { params: Promise<{ slug: string }> }
 const guideArt: Record<string, { label: string; image: string }> = {
@@ -49,11 +50,11 @@ export default async function IntentGuidePage({ params }: Props) {
     const label = categoryLabels[slug]
     return label ? [{ slug, label }] : []
   })
-  const canonical = `https://www.zapgame.com.br/guias/tema/${guide.slug}`
+  const canonical = `${SEO_SITE_ORIGIN}/guias/tema/${guide.slug}`
   const schema = [
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://www.zapgame.com.br/' },
-      { '@type': 'ListItem', position: 2, name: 'Guias', item: 'https://www.zapgame.com.br/guias' },
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${SEO_SITE_ORIGIN}/` },
+      { '@type': 'ListItem', position: 2, name: 'Guias', item: `${SEO_SITE_ORIGIN}/guias` },
       { '@type': 'ListItem', position: 3, name: guide.title, item: canonical },
     ] },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: guide.faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) },

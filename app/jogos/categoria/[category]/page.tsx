@@ -7,8 +7,10 @@ import { getGameMonetizeGames, type GameMonetizeCatalogGame } from '@/lib/gamemo
 import { getGamezopGames, type GamezopCatalogGame } from '@/lib/gamezop-catalog'
 import { hasDistinctiveGameSummary } from '@/lib/game-seo'
 import { TrackedGameLink } from '@/components/tracked-game-link'
+import { SEO_SITE_ORIGIN } from '@/lib/seo'
+import { OptimizedGameImage } from '@/components/optimized-game-image'
 
-const siteOrigin = 'https://www.zapgame.com.br'
+const siteOrigin = SEO_SITE_ORIGIN
 const categoryIds = Object.keys(categoryLabels)
 type Props = { params: Promise<{ category: string }> }
 type CategoryGame = (typeof catalogGames)[number] | GamePixCatalogGame | GameMonetizeCatalogGame | GamezopCatalogGame
@@ -230,7 +232,7 @@ export default async function CategoryPage({ params }: Props) {
             {game.source === 'gamepix' && <b className="zg-gamepix-tag">GamePix</b>}
             {game.source === 'gamemonetize' && <b className="zg-gamepix-tag">GameMonetize.com</b>}
             {game.source === 'gamezop' && <b className="zg-gamepix-tag">Gamezop</b>}
-            <div className="zg-game-thumb"><img src={imageFor(game)} alt={`Capa de ${game.title}`} loading="lazy" /><span className="zg-play-mark"><span aria-hidden="true">↗</span></span></div>
+            <div className="zg-game-thumb"><OptimizedGameImage src={imageFor(game)} alt={`Capa de ${game.title}`} /><span className="zg-play-mark"><span aria-hidden="true">↗</span></span></div>
             <div className="zg-game-info"><strong>{game.title}</strong><small>{label}</small></div>
           </TrackedGameLink>
         ))}</div>

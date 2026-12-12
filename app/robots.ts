@@ -1,6 +1,5 @@
 import type { MetadataRoute } from 'next'
-
-const siteOrigin = 'https://www.zapgame.com.br'
+import { SEO_SITE_ORIGIN } from '@/lib/seo'
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -9,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: '/api/',
     },
-    sitemap: `${siteOrigin}/sitemap.xml`,
+    sitemap: `${SEO_SITE_ORIGIN}/sitemap.xml`,
   }
 }

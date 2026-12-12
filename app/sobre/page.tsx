@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
+import { SEO_SITE_ORIGIN } from '@/lib/seo'
 
-const siteOrigin = 'https://www.zapgame.com.br'
+const siteOrigin = SEO_SITE_ORIGIN
 const description = 'Conheça o catálogo Neo Play, como as fichas de jogos são organizadas, quais serviços externos são usados e como os direitos dos jogos são atribuídos.'
 
 export const metadata: Metadata = {

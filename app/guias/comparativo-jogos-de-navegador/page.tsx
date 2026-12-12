@@ -2,8 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { comparisonGames } from '@/lib/comparison-games'
 import { createPageMetadata } from '@/lib/seo'
+import { SEO_SITE_ORIGIN } from '@/lib/seo'
 
-const canonical = 'https://www.zapgame.com.br/guias/comparativo-jogos-de-navegador'
+const canonical = `${SEO_SITE_ORIGIN}/guias/comparativo-jogos-de-navegador`
 const lastReviewed = '24 de outubro de 2026'
 
 export const metadata: Metadata = createPageMetadata({
@@ -18,11 +19,11 @@ export const metadata: Metadata = createPageMetadata({
 export default function ComparisonPage() {
   const schema = [
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://www.zapgame.com.br/' },
-      { '@type': 'ListItem', position: 2, name: 'Guias', item: 'https://www.zapgame.com.br/guias' },
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${SEO_SITE_ORIGIN}/` },
+      { '@type': 'ListItem', position: 2, name: 'Guias', item: `${SEO_SITE_ORIGIN}/guias` },
       { '@type': 'ListItem', position: 3, name: 'Comparativo de jogos de navegador', item: canonical },
     ] },
-    { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Comparativo de jogos de navegador', numberOfItems: comparisonGames.length, itemListElement: comparisonGames.map((game, index) => ({ '@type': 'ListItem', position: index + 1, name: game.title, url: `https://www.zapgame.com.br${game.href}` })) },
+    { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Comparativo de jogos de navegador', numberOfItems: comparisonGames.length, itemListElement: comparisonGames.map((game, index) => ({ '@type': 'ListItem', position: index + 1, name: game.title, url: `${SEO_SITE_ORIGIN}${game.href}` })) },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'Qual é o melhor jogo de navegador para celular?', acceptedAnswer: { '@type': 'Answer', text: 'Não existe um melhor título universal. O comparativo indica propostas e mantém a compatibilidade móvel como a confirmar até que exista teste documentado.' } },
       { '@type': 'Question', name: 'Quais jogos de navegador são bons para partidas rápidas?', acceptedAnswer: { '@type': 'Answer', text: 'Basketball Stars, Bomber Friends, Body Drop 3D e Baby Hazel Bed Time aparecem no comparativo com proposta de sessão curta.' } },

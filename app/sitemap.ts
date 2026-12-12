@@ -5,8 +5,9 @@ import { getGameMonetizeGames } from '@/lib/gamemonetize-catalog'
 import { getGamezopGames } from '@/lib/gamezop-catalog'
 import { hasDistinctiveGameSummary, isIndexableGame } from '@/lib/game-seo'
 import { intentGuides } from '@/lib/intent-guides'
+import { SEO_SITE_ORIGIN } from '@/lib/seo'
 
-const siteOrigin = 'https://www.zapgame.com.br'
+const siteOrigin = SEO_SITE_ORIGIN
 export const revalidate = 600
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
