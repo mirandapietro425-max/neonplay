@@ -33,10 +33,11 @@ function firstText(record: RawRecord, keys: string[]) {
   return ''
 }
 
-function validHttpUrl(value: string) {
+function validHttpsUrl(value: string) {
   try {
     const url = new URL(value)
-    return url.protocol === 'http:' || url.protocol === 'https:' ? url.toString() : ''
+    if (url.protocol !== 'https:' || url.username || url.password) return ''
+    return url.toString()
   } catch {
     return ''
   }
@@ -115,8 +116,8 @@ function recordsFromJson(payload: unknown): RawRecord[] {
 function normalizeRecord(record: RawRecord, index: number): GameMonetizeCatalogGame | null {
   const providerId = firstText(record, ['id', 'gameid', 'game_id', 'slug', 'guid']) || `record-${index + 1}`
   const title = firstText(record, ['title', 'name', 'game_title'])
-  const launchUrl = validHttpUrl(firstText(record, ['url', 'game_url', 'gameurl', 'play_url', 'playurl', 'link']))
-  const imageUrl = validHttpUrl(firstText(record, ['image', 'image_url', 'thumbnail', 'thumbnail_url', 'thumb', 'icon', 'banner']))
+  const launchUrl = validHttpsUrl(firstText(record, ['url', 'game_url', 'gameurl', 'play_url', 'playurl', 'link']))
+  const imageUrl = validHttpsUrl(firstText(record, ['image', 'image_url', 'thumbnail', 'thumbnail_url', 'thumb', 'icon', 'banner']))
   if (!title || !launchUrl || !imageUrl) return null
   const categoryValues = ['category', 'genre', 'type', 'tags']
     .flatMap((key) => categoryParts(record[key]))
@@ -141,7 +142,7 @@ function normalizeRecord(record: RawRecord, index: number): GameMonetizeCatalogG
 
 export const getGameMonetizeGames = cache(async function getGameMonetizeGames(): Promise<GameMonetizeCatalogGame[]> {
   const feedUrl = process.env.GAMEMONETIZE_FEED_URL?.trim()
-  if (!feedUrl || !validHttpUrl(feedUrl)) return []
+  if (!feedUrl || !validHttpsUrl(feedUrl)) return []
 
   try {
     const response = await fetch(feedUrl, { next: { revalidate: 3600 } })
