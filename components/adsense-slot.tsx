@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { trackGameEvent } from '@/components/analytics-events'
 
 declare global {
   interface Window {
@@ -12,6 +13,7 @@ type AdsenseSlotProps = { placement: string }
 
 export function AdsenseSlot({ placement }: AdsenseSlotProps) {
   const adLoaded = useRef(false)
+  const reportedStatus = useRef<string | null>(null)
   const adRef = useRef<HTMLModElement>(null)
   const [isFilled, setIsFilled] = useState(false)
   const slot = placement === 'game-detail'
@@ -25,7 +27,15 @@ export function AdsenseSlot({ placement }: AdsenseSlotProps) {
     const ad = adRef.current
     if (!ad) return
 
-    const updateStatus = () => setIsFilled(ad.getAttribute('data-ad-status') === 'filled')
+    const updateStatus = () => {
+      const status = ad.getAttribute('data-ad-status')
+      setIsFilled(status === 'filled')
+
+      if ((status === 'filled' || status === 'unfilled') && reportedStatus.current !== status) {
+        reportedStatus.current = status
+        trackGameEvent('adsense_status', { placement, status })
+      }
+    }
     const observer = new MutationObserver(updateStatus)
     observer.observe(ad, { attributes: true, attributeFilter: ['data-ad-status'] })
     updateStatus()
