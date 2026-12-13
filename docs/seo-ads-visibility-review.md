@@ -11,7 +11,7 @@ O próximo passo para melhorar a visibilidade é acompanhar no Search Console as
 
 Em uma consulta ao site publicado, a home, uma categoria, um guia e uma ficha de jogo retornaram HTTP 200, título, descrição e canonical coerentes. Uma rota inexistente retornou HTTP 404. O `robots.txt` publicado permite `/`, bloqueia `/api/` e aponta para o sitemap. O sitemap foi acessível e continha 1.726 URLs na verificação.
 
-A home e uma ficha de jogo continham o código de um bloco AdSense no HTML. O `ads.txt` também respondeu com HTTP 200. Isso confirma que a integração está publicada, mas a confirmação de impressões, preenchimento, visibilidade e RPM precisa ser feita nos relatórios do AdSense.
+A home e uma ficha de jogo continham o código de um bloco AdSense no HTML. O `ads.txt` respondeu com HTTP 200. Acompanhe impressões, preenchimento, visibilidade e RPM nos relatórios do AdSense.
 
 ## Alterações feitas nesta branch
 
