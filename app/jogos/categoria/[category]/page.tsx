@@ -77,9 +77,14 @@ function compareCategoryGames(a: CategoryGame, b: CategoryGame) {
 
 async function gamesForCategory(category: string): Promise<CategoryGame[]> {
   const staticGames = catalogGames.filter((game) => game.category === category)
-  const gamePixGames = (await getGamePixGames()).filter((game) => game.category === category)
-  const gameMonetizeGames = (await getGameMonetizeGames()).filter((game) => game.category === category)
-  const gamezopGames = (await getGamezopGames()).filter((game) => game.category === category)
+  const [allGamePixGames, allGameMonetizeGames, allGamezopGames] = await Promise.all([
+    getGamePixGames(),
+    getGameMonetizeGames(),
+    getGamezopGames(),
+  ])
+  const gamePixGames = allGamePixGames.filter((game) => game.category === category)
+  const gameMonetizeGames = allGameMonetizeGames.filter((game) => game.category === category)
+  const gamezopGames = allGamezopGames.filter((game) => game.category === category)
   return [...staticGames, ...gamePixGames, ...gameMonetizeGames, ...gamezopGames].sort(compareCategoryGames)
 }
 
@@ -152,9 +157,11 @@ export default async function CategoryPage({ params }: Props) {
   const { category } = await params
   const label = categoryLabels[category]
   if (!label) notFound()
-  const gamePixGames = await getGamePixGames()
-  const gameMonetizeGames = await getGameMonetizeGames()
-  const gamezopGames = await getGamezopGames()
+  const [gamePixGames, gameMonetizeGames, gamezopGames] = await Promise.all([
+    getGamePixGames(),
+    getGameMonetizeGames(),
+    getGamezopGames(),
+  ])
   const allGames: CategoryGame[] = [...catalogGames, ...gamePixGames, ...gameMonetizeGames, ...gamezopGames]
   const games = allGames.filter((game) => game.category === category).sort(compareCategoryGames)
   const description = categoryIntros[category]

@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: 'Favoritos | Zap Game',
   description: 'Reencontre os jogos salvos no Zap Game neste dispositivo, sem cadastro.',
   robots: { index: false, follow: true },
+  alternates: null,
+  openGraph: null,
+  twitter: null,
 }
 
 export default function FavoritesRoute() {

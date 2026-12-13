@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { ADSENSE_CLIENT } from '@/lib/adsense'
 
 declare global {
   interface Window {
@@ -17,7 +18,7 @@ export function AdsenseSlot({ placement }: AdsenseSlotProps) {
   const slot = placement === 'game-detail'
     ? process.env.NEXT_PUBLIC_ADSENSE_DETAIL_SLOT
     : process.env.NEXT_PUBLIC_ADSENSE_HOME_SLOT
-  const client = process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? 'ca-pub-9532843897939144'
+  const client = ADSENSE_CLIENT
 
   useEffect(() => {
     if (!slot || adLoaded.current) return

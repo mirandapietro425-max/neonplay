@@ -16,7 +16,7 @@ export default function NotFound() {
       <div className="zg-wrap">
         <section className="zg-category-hero" aria-labelledby="not-found-title">
           <p className="zg-kicker">Zap Game</p>
-          <h1 id="not-found-title">Jogo não encontrado</h1>
+          <h1 id="not-found-title">Página não encontrada</h1>
           <p>Esse endereço não corresponde a uma página publicada. Volte ao acervo para escolher outro jogo.</p>
           <Link className="zg-primary-btn zg-top-link" href="/">Voltar ao acervo</Link>
         </section>

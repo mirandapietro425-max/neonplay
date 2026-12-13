@@ -11,9 +11,11 @@ const siteOrigin = SEO_SITE_ORIGIN
 export const revalidate = 600
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const gamePixGames = await getGamePixGames()
-  const gameMonetizeGames = await getGameMonetizeGames()
-  const gamezopGames = await getGamezopGames()
+  const [gamePixGames, gameMonetizeGames, gamezopGames] = await Promise.all([
+    getGamePixGames(),
+    getGameMonetizeGames(),
+    getGamezopGames(),
+  ])
   const categoriesWithGames = new Set([...catalogGames, ...gamePixGames, ...gameMonetizeGames, ...gamezopGames].map((game) => game.category))
   const categoryPages: MetadataRoute.Sitemap = Object.keys(categoryLabels)
     .filter((category) => categoriesWithGames.has(category))
