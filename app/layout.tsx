@@ -9,17 +9,18 @@ import './globals.css'
 const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit', display: 'swap', preload: true })
 const dmMono = DM_Mono({ subsets: ['latin'], variable: '--font-dm-mono', display: 'swap', preload: true, weight: ['400', '500'] })
 const siteOrigin = SEO_SITE_ORIGIN
-const siteDescription = 'Encontre jogos de navegador para jogar online sem baixar no Zap Game. Explore arcade, ação, aventura, esporte e puzzles em um catálogo com curadoria editorial.'
+const siteDescription = 'Encontre jogos online grátis para jogar no navegador, no PC ou no celular, sem baixar nada. Explore arcade, ação, aventura, esporte e puzzles no Zap Game.'
 const adsenseEnabled = Boolean(
   process.env.NEXT_PUBLIC_ADSENSE_HOME_SLOT || process.env.NEXT_PUBLIC_ADSENSE_DETAIL_SLOT,
 )
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
-  title: 'Zap Game — jogos de navegador para jogar online',
+  title: 'Jogos online grátis no navegador | Zap Game',
   description: siteDescription,
   applicationName: 'Zap Game',
   keywords: [
+    'jogos online grátis',
     'jogos clássicos',
     'jogos para jogar online',
     'jogos de navegador',
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
     locale: 'pt_BR',
     siteName: 'Zap Game',
     url: siteOrigin,
-    title: 'Zap Game — jogos de navegador para jogar online',
+    title: 'Jogos online grátis no navegador | Zap Game',
     description: siteDescription,
     images: [{
       url: '/brand/zapgame-og.webp',
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Zap Game — jogos de navegador para jogar online',
+    title: 'Jogos online grátis no navegador | Zap Game',
     description: siteDescription,
     images: ['/brand/zapgame-og.webp'],
   },
