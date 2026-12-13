@@ -28,7 +28,11 @@ type GameMonetizeGame = Omit<GamePixGame, 'source'> & { source: 'gamemonetize' }
 type GamezopGame = Omit<GamePixGame, 'source'> & { source: 'gamezop' }
 type Game = CatalogGame | GamePixGame | GameMonetizeGame | GamezopGame
 type HomeClientProps = { initialGames: Game[] }
-const fetcher = (url: string) => fetch(url, { cache: 'no-store' }).then((r) => r.json())
+const fetcher = async (url: string) => {
+  const response = await fetch(url, { cache: 'no-store' })
+  if (!response.ok) throw new Error(`Falha ao carregar catálogo (HTTP ${response.status})`)
+  return response.json()
+}
 const names: Record<string, string> = { todos: 'Todos', gamepix: 'GamePix', gamemonetize: 'GameMonetize.com', gamezop: 'Gamezop', ...categoryLabels }
 
 function GameGridSkeleton({ count = 10 }: { count?: number }) {
@@ -126,9 +130,12 @@ export default function Page({ initialGames }: HomeClientProps) {
   const { data: gamezopData, isLoading: isGamezopLoading, error: gamezopError, mutate: mutateGamezop } = useSWR<{ games?: Game[] }>(shouldLoadProviders ? '/api/games?source=gamezop' : null, fetcher, { revalidateOnFocus: false })
   const providerLoading = shouldLoadProviders && (isLoading || isGameMonetizeLoading || isGamezopLoading)
 
-  const allGames = useMemo(() => data
-    ? [...catalogGames, ...(data.games ?? []).filter(isGamePix), ...(gameMonetizeData?.games ?? []).filter(isGameMonetize), ...(gamezopData?.games ?? []).filter(isGamezop)]
-    : initialGames, [data, gameMonetizeData, gamezopData, initialGames])
+  const allGames = useMemo(() => [
+    ...catalogGames,
+    ...(data?.games ?? initialGames.filter(isGamePix)).filter(isGamePix),
+    ...(gameMonetizeData?.games ?? initialGames.filter(isGameMonetize)).filter(isGameMonetize),
+    ...(gamezopData?.games ?? initialGames.filter(isGamezop)).filter(isGamezop),
+  ], [data, gameMonetizeData, gamezopData, initialGames])
   const categories = useMemo(() => Array.from(new Set(allGames.map((game) => game.category)))
     .filter((id) => id !== 'gamepix')
     .map((id) => ({ id, count: allGames.filter((game) => game.category === id).length })), [allGames])

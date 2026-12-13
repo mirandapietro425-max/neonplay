@@ -17,9 +17,24 @@ export async function GET(request: Request) {
     route: `/jogos/${game.slug}`,
     status: game.source === 'browser-games' ? 'online' : 'catalogado',
   }))
-  const gamePixGames = await getGamePixGames()
-  const gameMonetizeGames = await getGameMonetizeGames()
-  const gamezopGames = await getGamezopGames()
+  let gamePixGames: Awaited<ReturnType<typeof getGamePixGames>> = []
+  let gameMonetizeGames: Awaited<ReturnType<typeof getGameMonetizeGames>> = []
+  let gamezopGames: Awaited<ReturnType<typeof getGamezopGames>> = []
+
+  if (requestedSource === 'todos') {
+    [gamePixGames, gameMonetizeGames, gamezopGames] = await Promise.all([
+      getGamePixGames(),
+      getGameMonetizeGames(),
+      getGamezopGames(),
+    ])
+  } else if (requestedSource === 'gamepix') {
+    gamePixGames = await getGamePixGames()
+  } else if (requestedSource === 'gamemonetize') {
+    gameMonetizeGames = await getGameMonetizeGames()
+  } else if (requestedSource === 'gamezop') {
+    gamezopGames = await getGamezopGames()
+  }
+
   const allGames = [...archiveAndBrowserGames, ...gamePixGames, ...gameMonetizeGames, ...gamezopGames]
   const sourceGames = requestedSource === 'gamepix'
     ? gamePixGames
