@@ -93,6 +93,12 @@ Para solicitar o contato Gamezop, o formulário precisa de:
 
 O formulário não deve ser enviado sem confirmar esses dados. O próximo cadastro recomendado é Gamezop, porque o site já apresenta um caminho explícito de API/links e a exigência de dados está clara.
 
+## Status do cadastro Gamezop
+
+Em 13 de dezembro de 2026, o formulário foi preenchido com o domínio `https://www.zapgame.com.br`, a opção de DAU “I don’t know my DAU count” e autorização para contato por e-mail, telefone e SMS/WhatsApp. O navegador foi redirecionado para a página principal da Gamezop após o envio.
+
+Próximos passos: acompanhar a caixa de entrada de `mirandapietro425@gmail.com`, confirmar qualquer resposta da Gamezop e só ativar o adaptador depois de receber autorização, credenciais e as regras de integração do domínio.
+
 ## Fontes consultadas
 
 - [Google Trends Brasil](https://trends.google.com/trending?geo=BR&hl=pt-BR)
