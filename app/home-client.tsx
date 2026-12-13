@@ -31,6 +31,13 @@ type HomeClientProps = { initialGames: Game[] }
 const fetcher = (url: string) => fetch(url, { cache: 'no-store' }).then((r) => r.json())
 const names: Record<string, string> = { todos: 'Todos', gamepix: 'GamePix', gamemonetize: 'GameMonetize.com', gamezop: 'Gamezop', ...categoryLabels }
 
+function GameGridSkeleton({ count = 10 }: { count?: number }) {
+  return <div className="zg-skeleton-grid" role="status" aria-label="Carregando jogos">
+    {Array.from({ length: count }, (_, index) => <div className="zg-skeleton-card" key={index} aria-hidden="true"><div className="zg-skeleton-thumb" /><div className="zg-skeleton-line zg-skeleton-line-title" /><div className="zg-skeleton-line zg-skeleton-line-meta" /></div>)}
+    <span className="zg-sr-only">Carregando jogos…</span>
+  </div>
+}
+
 function categoryArt(category: string) {
   const artworkCategory = category === 'gamepix' || category === 'outros' ? 'arcade' : category
   return `/brand/category-${artworkCategory}.webp`
@@ -117,6 +124,7 @@ export default function Page({ initialGames }: HomeClientProps) {
   const { data, isLoading, error, mutate } = useSWR<{ games?: Game[] }>(shouldLoadProviders ? '/api/games?source=gamepix' : null, fetcher, { revalidateOnFocus: false })
   const { data: gameMonetizeData, isLoading: isGameMonetizeLoading, error: gameMonetizeError, mutate: mutateGameMonetize } = useSWR<{ games?: Game[] }>(shouldLoadProviders ? '/api/games?source=gamemonetize' : null, fetcher, { revalidateOnFocus: false })
   const { data: gamezopData, isLoading: isGamezopLoading, error: gamezopError, mutate: mutateGamezop } = useSWR<{ games?: Game[] }>(shouldLoadProviders ? '/api/games?source=gamezop' : null, fetcher, { revalidateOnFocus: false })
+  const providerLoading = shouldLoadProviders && (isLoading || isGameMonetizeLoading || isGamezopLoading)
 
   const allGames = useMemo(() => data
     ? [...catalogGames, ...(data.games ?? []).filter(isGamePix), ...(gameMonetizeData?.games ?? []).filter(isGameMonetize), ...(gamezopData?.games ?? []).filter(isGamezop)]
@@ -209,7 +217,7 @@ export default function Page({ initialGames }: HomeClientProps) {
       </div>
     </section>
 
-    <section className="zg-section" id="catalogo" ref={catalogRef}>
+    <section className="zg-section" id="catalogo" ref={catalogRef} aria-busy={providerLoading}>
       <div className="zg-section-head">
         <div><p className="zg-kicker">Comece por aqui</p><h2>Encontre seu próximo jogo.</h2></div>
         <label className="zg-searchbox"><Search size={17} /><input ref={searchRef} type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Busque por título ou categoria" aria-label="Buscar jogo pelo título ou categoria" /><kbd>/</kbd></label>
@@ -234,6 +242,7 @@ export default function Page({ initialGames }: HomeClientProps) {
       {isGamezopLoading && <div className="zg-source-status">Carregando o catálogo Gamezop…</div>}
       {gamezopError && <div className="zg-source-error">Não foi possível atualizar o Gamezop. <button onClick={() => void mutateGamezop()}>Tentar novamente</button></div>}
 
+      {!search && category === 'todos' && source === 'todos' && providerLoading && featuredGames.length === 0 && <GameGridSkeleton count={6} />}
       {!search && category === 'todos' && source === 'todos' && featuredGames.length > 0 && <div className="zg-discovery">
         <div className="zg-discovery-head"><div><p className="zg-kicker">Parceiros oficiais</p><h3>Escolhas para começar</h3></div><span>{Array.from(new Set(featuredGames.map((game) => names[game.source] ?? game.source))).join(' + ')}</span></div>
         <div className="zg-mini-grid">{featuredGames.map((game) => <a className="zg-mini-card" key={`featured-${game.id}`} href={`/jogos/${game.slug}`} onClick={() => trackGameOpen(game, 'featured')}><OptimizedGameImage src={imageFor(game)} alt={`Capa de ${game.title}`} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = categoryArt(game.category) }} /><span>{game.title}</span></a>)}</div>
@@ -261,7 +270,7 @@ export default function Page({ initialGames }: HomeClientProps) {
           <div className="zg-game-info"><strong>{game.title}</strong><small>{names[game.category] ?? game.category}</small><span className="zg-card-cta">Ver ficha e jogar <span aria-hidden="true">↗</span></span></div>
         </a>)}</div>
         {visibleGames.length < filtered.length && <div className="zg-load-more"><button className="zg-load-more-btn" onClick={() => setVisibleCount((current) => Math.min(current + 24, filtered.length))}>Carregar mais jogos <span>({filtered.length - visibleGames.length} restantes)</span></button></div>}
-      </> : <div className="zg-empty"><img src="/brand/brand-empty-library.svg" alt="" /><h3>Nenhum jogo por aqui.</h3><p>{search.trim() ? <>Não encontramos resultados para <strong>“{search.trim()}”</strong>.</> : 'Tente outra combinação de filtros.'}</p><button type="button" className="zg-reset" onClick={clearFilters}>Limpar filtros</button></div>}
+      </> : providerLoading && !hasActiveFilters ? <GameGridSkeleton /> : <div className="zg-empty"><img src="/brand/brand-empty-library.svg" alt="" /><h3>Nenhum jogo por aqui.</h3><p>{search.trim() ? <>Não encontramos resultados para <strong>“{search.trim()}”</strong>.</> : 'Tente outra combinação de filtros.'}</p><button type="button" className="zg-reset" onClick={clearFilters}>Limpar filtros</button></div>}
     </section>
 
     <MonetizePanel />
