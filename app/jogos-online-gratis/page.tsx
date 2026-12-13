@@ -3,8 +3,8 @@ import Link from 'next/link'
 import { createPageMetadata, SEO_SITE_ORIGIN } from '@/lib/seo'
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Jogos online grátis no navegador | Zap Game',
-  description: 'Encontre jogos online grátis para jogar no navegador, no PC ou no celular. Explore arcade, ação, esporte, puzzle e aventura sem instalar nada.',
+  title: 'Jogos grátis online para jogar agora | Zap Game',
+  description: 'Encontre jogos grátis online para jogar agora no navegador, no PC ou no celular. Explore arcade, ação, esporte e puzzle sem baixar nada.',
   path: '/jogos-online-gratis',
   image: '/brand/zapgame-og.webp',
   imageAlt: 'Jogos online grátis no navegador no Zap Game',
@@ -15,6 +15,13 @@ const categories = [
   { href: '/jogos/categoria/acao', label: 'Ação', text: 'Desafios de combate, fases e decisões para quem quer ritmo.' },
   { href: '/jogos/categoria/esporte', label: 'Esporte', text: 'Basquete, corrida e outras disputas para jogar em poucos cliques.' },
   { href: '/jogos/categoria/puzzle', label: 'Puzzle', text: 'Lógica, combinações e quebra-cabeças para jogar no seu tempo.' },
+]
+
+const discoveryLinks = [
+  { href: '/guias/tema/jogos-de-navegador-no-celular', title: 'Jogos para celular', text: 'Veja o que observar para jogar no navegador em uma tela sensível ao toque.' },
+  { href: '/guias/tema/jogos-leves-para-pc-fraco', title: 'Jogos para PC fraco', text: 'Encontre critérios para escolher jogos leves em computadores com recursos limitados.' },
+  { href: '/guias/jogos-para-partidas-curtas', title: 'Partidas rápidas', text: 'Opções para quem quer começar uma partida sem assumir uma campanha longa.' },
+  { href: '/guias/tema/jogos-multiplayer-para-amigos', title: 'Multiplayer para amigos', text: 'Aprenda a diferenciar jogos locais, online e experiências para jogar acompanhado.' },
 ]
 
 const faqs = [
@@ -49,9 +56,19 @@ export default function FreeBrowserGamesPage() {
         </Link>)}
       </div>
 
+      <section aria-labelledby="discovery-title">
+        <h2 id="discovery-title">Encontre um jogo pelo seu momento</h2>
+        <p>Além das categorias, você pode escolher jogos grátis online pelo dispositivo, pelo tempo disponível ou pela vontade de jogar com outras pessoas. Nossos guias ajudam a comparar a proposta antes de abrir o jogo.</p>
+        <div className="zg-category-discovery-grid">
+          {discoveryLinks.map((link) => <Link key={link.href} className="zg-category-discovery-card" href={link.href}>
+            <span>Guia Zap Game</span><strong>{link.title}</strong><p>{link.text}</p><small>Ver recomendações <span aria-hidden="true">→</span></small>
+          </Link>)}
+        </div>
+      </section>
+
       <h2>Como encontrar um jogo para agora</h2>
-      <p>Use o catálogo principal para buscar um título ou filtrar por categoria. Para uma pausa curta, comece por <Link href="/guias/jogos-para-partidas-curtas">jogos para partidas rápidas</Link>. Se você estiver no celular, veja o guia de <Link href="/guias/tema/jogos-de-navegador-no-celular">jogos de navegador no celular</Link>.</p>
-      <p>Quem quer jogar acompanhado pode conferir <Link href="/guias/jogos-para-jogar-com-amigos">jogos para jogar com amigos</Link>. A ficha de cada título informa o que a fonte descreve e abre o jogo em uma nova aba.</p>
+      <p>Use o catálogo principal para buscar um título ou filtrar por categoria. Você pode jogar no navegador sem baixar nada, conferir a ficha de cada título e abrir a versão disponível no serviço parceiro.</p>
+      <p>Para uma pausa curta, comece por <Link href="/guias/jogos-para-partidas-curtas">jogos para partidas rápidas</Link>. Quem quer jogar acompanhado pode conferir <Link href="/guias/jogos-para-jogar-com-amigos">jogos para jogar com amigos</Link>. A ficha informa o que a fonte descreve antes de você jogar agora.</p>
 
       <section aria-labelledby="faq-title"><h2 id="faq-title">Dúvidas sobre jogos online grátis</h2>{faqs.map((faq) => <div key={faq.question}><h3>{faq.question}</h3><p>{faq.answer}</p></div>)}</section>
 
