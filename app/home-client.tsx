@@ -155,6 +155,22 @@ export default function Page({ initialGames }: HomeClientProps) {
     })
   }, [allGames, category, search, sort, source])
 
+  useEffect(() => {
+    const normalizedQuery = normalizeSearchText(search.trim())
+    if (!normalizedQuery || providerLoading) return
+    const timeout = window.setTimeout(() => {
+      trackGameEvent('catalog_search', {
+        search_surface: 'homepage',
+        query_length_bucket: normalizedQuery.length < 3 ? 'short' : 'long',
+        results_count: filtered.length,
+        result_state: filtered.length > 0 ? 'results' : 'no_results',
+        category_filter: category,
+        source_filter: source,
+      })
+    }, 700)
+    return () => window.clearTimeout(timeout)
+  }, [search, filtered.length, providerLoading, category, source])
+
   const visibleGames = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount])
   const featuredGames = useMemo(() => [
     ...filtered.filter(isGamePix).slice(0, 3),

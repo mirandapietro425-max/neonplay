@@ -13,8 +13,14 @@ export const metadata: Metadata = createPageMetadata({
 const categories = [
   { href: '/jogos/categoria/arcade', label: 'Arcade', text: 'Partidas rápidas, reflexos e clássicos para começar sem preparação.' },
   { href: '/jogos/categoria/acao', label: 'Ação', text: 'Desafios de combate, fases e decisões para quem quer ritmo.' },
+  { href: '/jogos/categoria/aventura', label: 'Aventura', text: 'Histórias, escolhas e mundos para explorar direto no navegador.' },
+  { href: '/jogos/categoria/casual', label: 'Casual', text: 'Experiências simples para uma pausa e partidas fáceis de começar.' },
+  { href: '/jogos/categoria/corrida', label: 'Corrida', text: 'Pistas e desafios para acelerar em diferentes estilos de jogo.' },
   { href: '/jogos/categoria/esporte', label: 'Esporte', text: 'Basquete, corrida e outras disputas para jogar em poucos cliques.' },
+  { href: '/jogos/categoria/estrategia', label: 'Estratégia', text: 'Planeje movimentos, defenda posições e gerencie recursos.' },
+  { href: '/jogos/categoria/plataforma', label: 'Plataforma', text: 'Salte, desvie de obstáculos e avance por fases.' },
   { href: '/jogos/categoria/puzzle', label: 'Puzzle', text: 'Lógica, combinações e quebra-cabeças para jogar no seu tempo.' },
+  { href: '/jogos/categoria/quiz', label: 'Quiz', text: 'Teste conhecimentos, memória e raciocínio com perguntas.' },
 ]
 
 const discoveryLinks = [
