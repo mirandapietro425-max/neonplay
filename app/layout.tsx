@@ -25,7 +25,6 @@ export const metadata: Metadata = {
     'jogos para jogar online',
     'jogos de navegador',
     'jogos de arcade',
-    'jogos online',
     'jogos para jogar rápido',
     'jogos multiplayer no navegador',
     'Zap Game',
