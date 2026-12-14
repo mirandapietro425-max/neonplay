@@ -234,6 +234,11 @@ export default async function CategoryPage({ params }: Props) {
             source: game.source,
             category: game.category,
             imageUrl: imageFor(game),
+            searchText: [
+              hasDistinctiveGameSummary(game.summary) ? game.summary : '',
+              ...('editorial' in game && game.editorial ? [game.editorial.description, game.editorial.whyPlay, ...(game.editorial.tags ?? [])] : []),
+              ...('archiveSubjects' in game ? game.archiveSubjects : []),
+            ].filter(Boolean).join(' ').slice(0, 320),
           }))}
           category={category}
           categoryLabel={label}

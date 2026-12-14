@@ -1,9 +1,10 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Search } from 'lucide-react'
 import { OptimizedGameImage } from '@/components/optimized-game-image'
 import { TrackedGameLink } from '@/components/tracked-game-link'
+import { trackGameEvent } from '@/components/analytics-events'
 
 type CategoryGameCard = {
   id: string
@@ -12,6 +13,7 @@ type CategoryGameCard = {
   source: string
   category: string
   imageUrl: string
+  searchText: string
 }
 
 type CategoryGameFinderProps = {
@@ -36,8 +38,23 @@ export function CategoryGameFinder({ games, category, categoryLabel }: CategoryG
   const filteredGames = useMemo(() => {
     const normalizedQuery = normalize(query.trim())
     if (!normalizedQuery) return games
-    return games.filter((game) => normalize(game.title).includes(normalizedQuery))
+    return games.filter((game) => normalize(`${game.title} ${game.searchText}`).includes(normalizedQuery))
   }, [games, query])
+
+  useEffect(() => {
+    const normalizedQuery = normalize(query.trim())
+    if (!normalizedQuery) return
+    const timeout = window.setTimeout(() => {
+      trackGameEvent('catalog_search', {
+        search_surface: 'category',
+        category,
+        query_length_bucket: normalizedQuery.length < 3 ? 'short' : 'long',
+        results_count: filteredGames.length,
+        result_state: filteredGames.length > 0 ? 'results' : 'no_results',
+      })
+    }, 700)
+    return () => window.clearTimeout(timeout)
+  }, [query, category, filteredGames.length])
 
   return <>
     <div className="zg-category-search-row">
@@ -47,8 +64,8 @@ export function CategoryGameFinder({ games, category, categoryLabel }: CategoryG
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Buscar por nome do jogo"
-          aria-label={`Buscar jogos de ${categoryLabel} pelo nome`}
+          placeholder="Buscar por jogo, tema ou estilo"
+          aria-label={`Buscar jogos de ${categoryLabel} por nome, tema ou estilo`}
           aria-controls={`jogos-${category}`}
         />
       </label>
@@ -79,7 +96,7 @@ export function CategoryGameFinder({ games, category, categoryLabel }: CategoryG
       </TrackedGameLink>)}
     </div> : <div className="zg-category-search-empty" role="status">
       <h2>Nenhum jogo encontrado com “{query.trim()}”.</h2>
-      <p>Confira a grafia do título ou tente uma busca mais curta.</p>
+      <p>Tente outro nome, tema ou estilo de jogo.</p>
       <button type="button" className="zg-reset" onClick={() => setQuery('')}>Limpar busca</button>
     </div>}
   </>
