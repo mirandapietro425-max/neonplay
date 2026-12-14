@@ -7,8 +7,8 @@ import { getGameMonetizeGames, type GameMonetizeCatalogGame } from '@/lib/gamemo
 import { getGamezopGames, type GamezopCatalogGame } from '@/lib/gamezop-catalog'
 import { hasDistinctiveGameSummary } from '@/lib/game-seo'
 import { TrackedGameLink } from '@/components/tracked-game-link'
+import { CategoryGameFinder } from '@/components/category-game-finder'
 import { SEO_SITE_ORIGIN } from '@/lib/seo'
-import { OptimizedGameImage } from '@/components/optimized-game-image'
 
 const siteOrigin = SEO_SITE_ORIGIN
 const categoryIds = Object.keys(categoryLabels)
@@ -226,16 +226,18 @@ export default async function CategoryPage({ params }: Props) {
       </section>}
 
       {games.length > 0 ? (
-        <div className="zg-game-grid zg-category-grid">{games.map((game) => (
-          <TrackedGameLink key={game.id} className="zg-game-card" href={`/jogos/${game.slug}`} ariaLabel={`Ver ficha de ${game.title} e jogar agora`} gameSlug={game.slug} gameTitle={game.title} gameSource={game.source} gameCategory={game.category} sourceCategory={category} placement="category_grid">
-            {game.source === 'browser-games' && <b className="zg-browser-tag">Jogue agora</b>}
-            {game.source === 'gamepix' && <b className="zg-gamepix-tag">GamePix</b>}
-            {game.source === 'gamemonetize' && <b className="zg-gamepix-tag">GameMonetize.com</b>}
-            {game.source === 'gamezop' && <b className="zg-gamepix-tag">Gamezop</b>}
-            <div className="zg-game-thumb"><OptimizedGameImage src={imageFor(game)} alt={`Capa de ${game.title}`} /><span className="zg-play-mark"><span aria-hidden="true">↗</span></span></div>
-            <div className="zg-game-info"><strong>{game.title}</strong><small>{label}</small></div>
-          </TrackedGameLink>
-        ))}</div>
+        <CategoryGameFinder
+          games={games.map((game) => ({
+            id: game.id,
+            slug: game.slug,
+            title: game.title,
+            source: game.source,
+            category: game.category,
+            imageUrl: imageFor(game),
+          }))}
+          category={category}
+          categoryLabel={label}
+        />
       ) : <div className="zg-empty"><h2>Esta categoria ainda não tem jogos publicados.</h2><p>Volte ao catálogo para descobrir outros clássicos.</p></div>}
 
       {(contextualGuides.length > 0 || relatedCategoryLinks.length > 0) && <section className="zg-category-discovery" aria-labelledby="category-discovery-title">
