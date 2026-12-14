@@ -121,14 +121,12 @@ export default function Page({ initialGames }: HomeClientProps) {
     document.getElementById('catalogo')?.scrollIntoView({ behavior })
   }
   useEffect(() => { setVisibleCount(90) }, [search, category, source, sort])
-  const { data, isLoading, error, mutate } = useSWR<{ games?: Game[] }>(shouldLoadProviders ? '/api/games?source=gamepix' : null, fetcher, { revalidateOnFocus: false })
-  const { data: gameMonetizeData, isLoading: isGameMonetizeLoading, error: gameMonetizeError, mutate: mutateGameMonetize } = useSWR<{ games?: Game[] }>(shouldLoadProviders ? '/api/games?source=gamemonetize' : null, fetcher, { revalidateOnFocus: false })
-  const { data: gamezopData, isLoading: isGamezopLoading, error: gamezopError, mutate: mutateGamezop } = useSWR<{ games?: Game[] }>(shouldLoadProviders ? '/api/games?source=gamezop' : null, fetcher, { revalidateOnFocus: false })
-  const providerLoading = shouldLoadProviders && (isLoading || isGameMonetizeLoading || isGamezopLoading)
+  const { data, isLoading, error, mutate } = useSWR<{ games?: Game[] }>(shouldLoadProviders ? '/api/games?source=todos' : null, fetcher, { revalidateOnFocus: false })
+  const providerLoading = shouldLoadProviders && isLoading
 
   const allGames = useMemo(() => data
-    ? [...catalogGames, ...(data.games ?? []).filter(isGamePix), ...(gameMonetizeData?.games ?? []).filter(isGameMonetize), ...(gamezopData?.games ?? []).filter(isGamezop)]
-    : initialGames, [data, gameMonetizeData, gamezopData, initialGames])
+    ? [...catalogGames, ...(data.games ?? []).filter((game) => isGamePix(game) || isGameMonetize(game) || isGamezop(game))]
+    : initialGames, [data, initialGames])
   const categories = useMemo(() => Array.from(new Set(allGames.map((game) => game.category)))
     .filter((id) => id !== 'gamepix')
     .map((id) => ({ id, count: allGames.filter((game) => game.category === id).length })), [allGames])
@@ -235,12 +233,8 @@ export default function Page({ initialGames }: HomeClientProps) {
         {categories.map((item) => <a key={`seo-${item.id}`} href={`/jogos/categoria/${item.id}`}>{names[item.id] ?? item.id}</a>)}
       </nav>
 
-      {isLoading && <div className="zg-source-status">Carregando o catálogo GamePix…</div>}
-      {error && <div className="zg-source-error">Não foi possível atualizar o GamePix. <button onClick={() => void mutate()}>Tentar novamente</button></div>}
-      {isGameMonetizeLoading && <div className="zg-source-status">Carregando o catálogo GameMonetize.com…</div>}
-      {gameMonetizeError && <div className="zg-source-error">Não foi possível atualizar o GameMonetize.com. <button onClick={() => void mutateGameMonetize()}>Tentar novamente</button></div>}
-      {isGamezopLoading && <div className="zg-source-status">Carregando o catálogo Gamezop…</div>}
-      {gamezopError && <div className="zg-source-error">Não foi possível atualizar o Gamezop. <button onClick={() => void mutateGamezop()}>Tentar novamente</button></div>}
+      {isLoading && <div className="zg-source-status">Atualizando catálogos parceiros…</div>}
+      {error && <div className="zg-source-error">Não foi possível atualizar os catálogos parceiros. <button onClick={() => void mutate()}>Tentar novamente</button></div>}
 
       {!search && category === 'todos' && source === 'todos' && providerLoading && featuredGames.length === 0 && <GameGridSkeleton count={6} />}
       {!search && category === 'todos' && source === 'todos' && featuredGames.length > 0 && <div className="zg-discovery">
