@@ -28,7 +28,8 @@ type GameMonetizeGame = Omit<GamePixGame, 'source'> & { source: 'gamemonetize' }
 type GamezopGame = Omit<GamePixGame, 'source'> & { source: 'gamezop' }
 type Game = CatalogGame | GamePixGame | GameMonetizeGame | GamezopGame
 type HomeClientProps = { initialGames: Game[] }
-const fetcher = (url: string) => fetch(url, { cache: 'no-store' }).then((r) => r.json())
+const fetcher = (url: string) => fetch(url).then((r) => r.json())
+const catalogSwrOptions = { revalidateOnFocus: false, dedupingInterval: 300_000 }
 const names: Record<string, string> = { todos: 'Todos', gamepix: 'GamePix', gamemonetize: 'GameMonetize.com', gamezop: 'Gamezop', ...categoryLabels }
 
 function GameGridSkeleton({ count = 10 }: { count?: number }) {
@@ -121,7 +122,7 @@ export default function Page({ initialGames }: HomeClientProps) {
     document.getElementById('catalogo')?.scrollIntoView({ behavior })
   }
   useEffect(() => { setVisibleCount(90) }, [search, category, source, sort])
-  const { data, isLoading, error, mutate } = useSWR<{ games?: Game[] }>(shouldLoadProviders ? '/api/games?source=todos' : null, fetcher, { revalidateOnFocus: false })
+  const { data, isLoading, error, mutate } = useSWR<{ games?: Game[] }>(shouldLoadProviders ? '/api/games?source=todos' : null, fetcher, catalogSwrOptions)
   const providerLoading = shouldLoadProviders && isLoading
 
   const allGames = useMemo(() => data
