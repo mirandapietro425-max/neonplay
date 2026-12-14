@@ -191,7 +191,7 @@ export default function Page({ initialGames }: HomeClientProps) {
       <div className="zg-hero-copy">
         <div className="zg-eyebrow">Zap Game · jogos de navegador · sem instalação</div>
         <h1>Jogue agora.<br /><span>Descubra algo novo.</span></h1>
-        <p>Um catálogo curado para jogar online no PC ou celular. Encontre uma partida rápida, um arcade conhecido ou sua próxima obsessão.</p>
+        <p>Um catálogo curado de jogos online grátis para jogar no PC ou celular, sem baixar nada. Encontre uma partida rápida, um arcade conhecido ou sua próxima obsessão.</p>
         <div className="zg-hero-actions">
           <button className="zg-primary-btn" onClick={scrollToCatalog}>Jogar agora <ArrowDown size={16} /></button>
           <a className="zg-hero-secondary" href="#catalogo">Ver todo o catálogo <ArrowUpRight size={15} /></a>
@@ -219,7 +219,7 @@ export default function Page({ initialGames }: HomeClientProps) {
 
     <section className="zg-section" id="catalogo" ref={catalogRef} aria-busy={providerLoading}>
       <div className="zg-section-head">
-        <div><p className="zg-kicker">Comece por aqui</p><h2>Encontre seu próximo jogo.</h2></div>
+        <div><p className="zg-kicker">Comece por aqui</p><h2>Encontre seu próximo jogo online.</h2></div>
         <label className="zg-searchbox"><Search size={17} /><input ref={searchRef} type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Busque por título ou categoria" aria-label="Buscar jogo pelo título ou categoria" /><kbd>/</kbd></label>
       </div>
 

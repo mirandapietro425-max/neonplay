@@ -26,6 +26,8 @@ export const metadata: Metadata = {
     'jogos de navegador',
     'jogos de arcade',
     'jogos online',
+    'jogos para jogar rápido',
+    'jogos multiplayer no navegador',
     'Zap Game',
   ],
   alternates: { canonical: siteOrigin },
