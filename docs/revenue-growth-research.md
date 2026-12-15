@@ -137,3 +137,17 @@ Fontes oficiais consultadas:
 - https://support.google.com/adsense/answer/16737?hl=pt-BR — tráfego inválido.
 - https://support.google.com/analytics/answer/12925552?hl=pt-BR — relatório Anúncios do editor.
 - https://developers.google.com/analytics/devguides/collection/protocol/ga4/reference/events — referência de eventos do GA4.
+
+## Consulta ao Gemini sobre SEO — 15/12/2026
+
+O Gemini foi consultado pelo My Browser autenticado, usando o domínio público `https://zapgame.com.br`. A resposta reforçou que os dados reais de indexação, CTR, Core Web Vitals e retenção precisam ser confirmados no Search Console, GA4 e código; não devem ser inferidos apenas pela inspeção pública.
+
+As recomendações de maior impacto foram alinhar títulos e descrições às intenções brasileiras sem clickbait; criar clusters internos ligando guias, categorias e fichas; usar apenas dados estruturados honestos; evitar indexar combinações infinitas de busca e filtros; e manter sitemap apenas com URLs canônicas, úteis e indexáveis. O Gemini também destacou que uma grade de cards sem explicação pode ser conteúdo raso, e sugeriu nas fichas seções escaneáveis de controles, dicas rápidas, público indicado, compatibilidade e jogos semelhantes, sempre com revisão editorial humana e sem copiar descrições de parceiros.
+
+Para mobile, a recomendação foi reservar dimensões para capas, iframes e anúncios para evitar CLS; proteger LCP com imagem principal otimizada e não lazy acima da dobra; adiar scripts não críticos para reduzir INP; e manter o botão de jogar visível sem intersticiais invasivos. Os limites de referência citados foram LCP até 2,5 s, INP até 200 ms e CLS até 0,1 no percentil 75.
+
+Para medição, a resposta sugeriu acompanhar no Search Console consultas, páginas, impressões, CTR e posição por país/dispositivo; priorizar páginas com muitas impressões e CTR baixo e páginas entre as posições 4 e 15; observar “Rastreadas, mas não indexadas” e “Descobertas, mas não indexadas”; e no GA4 acompanhar o funil de descoberta, abertura de ficha, seleção de categoria, busca, clique em jogar, guias e recomendações, segmentando tráfego orgânico por dispositivo. A expansão do catálogo deve continuar limitada a feeds, embeds, APIs e licenças oficiais.
+
+Plano operacional priorizado: primeiro validar no Search Console as páginas com impressões/CTR e os problemas de indexação; depois melhorar as fichas que recebem impressões mas têm conteúdo curto; em seguida revisar categorias com poucos itens, links internos e desempenho mobile; por fim medir o impacto por coortes de tráfego orgânico. Enquanto o AdSense estiver em revisão, não inserir mais espaços agressivos, não recarregar anúncios, não incentivar cliques e não comprar tráfego.
+
+A consulta foi feita no Gemini em `gemini.google.com/app/7c2b970c409fc257`; a resposta visível foi salva pelo navegador em `/home/ubuntu/upload/gemini.google.com_app_7c2b970c409fc257_1797346774776.html` para auditoria local.
