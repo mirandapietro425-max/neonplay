@@ -28,8 +28,20 @@ O valor de `NEXT_PUBLIC_GA_MEASUREMENT_ID` deve ter o formato `G-XXXXXXXXXX`. El
 
 O código registra page views da entrada inicial e também das navegações internas do App Router. Eventos de descoberta e clique para jogar continuam sendo enviados pelos componentes existentes.
 
-## Favoritos locais
+## Vercel Analytics e validação de eventos
 
+O layout inclui `@vercel/analytics/next` em builds de produção. Para verificar a coleta:
+
+1. No painel da Vercel, abra o projeto e **Analytics**. Confirme que Web Analytics está habilitado; se acabou de ativar, faça um novo deploy.
+2. Selecione o período e o ambiente corretos (**Production** ou **Preview**).
+3. Abra uma ficha de jogo e clique em **Jogar agora**. Em **Events**, procure `game_play_click`; também confira page views e `game_detail_view`.
+4. Para diagnosticar, abra as ferramentas do navegador em **Network/Rede**, marque **Preserve log/Preservar registro**, filtre por `insights` e repita o clique. Procure requisições para `/_vercel/insights/` sem erro 4xx/5xx ou `ERR_BLOCKED_BY_CLIENT`. Em Preview, selecione Preview no painel; em produção, selecione Production.
+
+`game_play_click` inclui `game_slug`, `game_source`, `game_title` e `cta_position`. Eventos acionados em uma URL que contém UTMs também recebem `utm_source`, `utm_medium`, `utm_campaign` e `utm_content` da página atual; esses valores não são guardados em cookies, `localStorage` ou `sessionStorage`. Para que o clique carregue essas UTMs no Vercel, use no vídeo o link direto para a ficha do jogo com as UTMs na URL. O GA4 também usa UTMs para atribuição de sessão. Para relatórios personalizados de parâmetros de evento, cadastre no GA4 dimensões de escopo de evento com nomes idênticos aos parâmetros enviados.
+
+Se nenhuma página ou evento aparecer, confirme que Analytics está habilitado, que o deployment testado contém a implementação e que o painel está filtrado para o ambiente certo; pode ser necessário redeploy após ativar Analytics. A documentação atual da Vercel informa que eventos personalizados estão disponíveis em planos Pro e Enterprise; confirme a disponibilidade no plano do projeto. A integração não deve usar proxy para disfarçar analytics nem reenviar por outro caminho eventos bloqueados pelo visitante. Se o navegador bloquear a requisição, respeite essa escolha. Consulte também a [documentação de troubleshooting da Vercel](https://vercel.com/docs/analytics/troubleshooting) e a [documentação de eventos personalizados](https://vercel.com/docs/analytics/custom-events).
+
+## Favoritos locais
 As páginas de jogo permitem salvar até 30 favoritos no `localStorage` do navegador, sem cadastro, cookie novo ou sincronização com servidor. A lista fica em `/favoritos`, que usa `noindex` porque seu conteúdo depende do dispositivo do visitante e não é uma página editorial pública. Os eventos `favorite_add` e `favorite_remove` são enviados ao Vercel Analytics e ao GA4 quando disponíveis. Limpar o armazenamento do navegador remove a lista; isso é esperado e não deve ser tratado como dado de conta.
 
 A criação da propriedade, do fluxo e das definições no Google Analytics precisa ser feita no painel do Google. A conta conectada à sessão de desenvolvimento não expôs uma propriedade GA4 para configuração automática.
