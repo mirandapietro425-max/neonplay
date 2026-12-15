@@ -110,3 +110,30 @@ Próximos passos: acompanhar a caixa de entrada de `mirandapietro425@gmail.com`,
 - [GameFlare para publishers](https://distribution.gameflare.com/publishers/)
 - [GamePix para publishers](https://partners.gamepix.com/publishers)
 - [GameMonetize para publishers](https://gamemonetize.com/publishers)
+
+
+## Atualização de diagnóstico AdSense — 15/12/2026
+
+Verificado no painel oficial do Google AdSense com a conta que possui o publisher `pub-9532843897939144`:
+
+- O site `zapgame.com.br` estava como **Precisa de revisão**.
+- A propriedade do site estava verificada.
+- O painel mostrava **Status do ads.txt: Não encontrado**, com última atualização exibida em 14/12/2026 19:31 GMT-3.
+- O onboarding informava que o site precisava ser conectado ao AdSense.
+- Após a conexão/ação no painel, a revisão foi solicitada com sucesso. O site passou para **Preparando** e o painel exibiu: “Em breve, seu site estará pronto para exibir anúncios”. O Google informa que a verificação costuma levar alguns dias e pode demorar de duas a quatro semanas.
+
+Validação independente feita no domínio público:
+
+- `https://zapgame.com.br/ads.txt`: HTTP 200, redireciona para `https://www.zapgame.com.br/ads.txt`, `Content-Type: text/plain`.
+- `https://www.zapgame.com.br/ads.txt`: HTTP 200, `Content-Type: text/plain`.
+- Os quatro endereços HTTP/HTTPS com e sem `www` testados retornaram o arquivo correto.
+- Conteúdo inclui `google.com, pub-9532843897939144, DIRECT, f08c47fec0942fa0`.
+- O HTML público da home contém o script `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9532843897939144` e o slot `data-ad-slot="9319977770"`.
+- O deploy de produção do commit `73f8a85` está `READY` no Vercel.
+
+Interpretação: a ausência histórica de anúncios é explicada principalmente pela conta/site não aprovado ou não conectado ao AdSense. A implementação pública está presente; não forçar recargas nem cliques. A divergência temporária de ads.txt no painel pode ser atraso de rastreamento do Google, pois os endereços públicos retornam 200 e o conteúdo correto.
+
+Fontes oficiais consultadas:
+- https://support.google.com/adsense/answer/16737?hl=pt-BR — tráfego inválido.
+- https://support.google.com/analytics/answer/12925552?hl=pt-BR — relatório Anúncios do editor.
+- https://developers.google.com/analytics/devguides/collection/protocol/ga4/reference/events — referência de eventos do GA4.
