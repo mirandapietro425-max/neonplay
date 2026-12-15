@@ -31,6 +31,23 @@ type HomeClientProps = { initialGames: Game[] }
 const fetcher = (url: string) => fetch(url).then((r) => r.json())
 const catalogSwrOptions = { revalidateOnFocus: false, dedupingInterval: 300_000 }
 const names: Record<string, string> = { todos: 'Todos', gamepix: 'GamePix', gamemonetize: 'GameMonetize.com', gamezop: 'Gamezop', ...categoryLabels }
+const categoryDescriptions: Record<string, string> = {
+  acao: 'Reflexo, ritmo e ação',
+  arcade: 'Clássicos e partidas rápidas',
+  aventura: 'Explore fases e mundos',
+  casual: 'Diversão no seu ritmo',
+  corrida: 'Acelere e dispute',
+  esporte: 'Partidas e desafios',
+  estrategia: 'Pense alguns passos à frente',
+  plataforma: 'Salte, desvie e avance',
+  puzzle: 'Quebra-cabeças e lógica',
+  quiz: 'Perguntas e respostas',
+  outros: 'Mais jogos para descobrir',
+}
+const categoryOrder: Record<string, number> = {
+  arcade: 0, acao: 1, aventura: 2, casual: 3, corrida: 4, esporte: 5,
+  estrategia: 6, plataforma: 7, puzzle: 8, quiz: 9, outros: 10,
+}
 
 function GameGridSkeleton({ count = 10 }: { count?: number }) {
   return <div className="zg-skeleton-grid" role="status" aria-label="Carregando jogos">
@@ -190,7 +207,7 @@ export default function Page({ initialGames }: HomeClientProps) {
   return <main className="zg-shell"><div className="zg-wrap">
     <header className="zg-topbar">
       <a href="#top" aria-label="Zap Game início"><img className="zg-logo" src="/brand/zapgame-logo.svg" alt="Zap Game" /></a>
-      <nav className="zg-nav" aria-label="Navegação principal"><a href="#catalogo">Jogos</a><a href="#categorias">Categorias</a><a href="/guias">Guias</a><a href="/favoritos">Favoritos</a><a href="/monetize">Game Monetize</a><a href="#sobre">Sobre</a></nav>
+      <nav className="zg-nav" aria-label="Navegação principal"><a href="#catalogo">Jogos</a><a href="#categorias">Categorias</a><a href="/guias">Guias</a><a href="/favoritos">Favoritos</a><a href="/guias/tema/jogos-de-navegador-no-celular">No celular</a><a href="#sobre">Sobre</a></nav>
       <button className="zg-top-cta" onClick={() => searchRef.current?.focus()}><Search size={15} /> Buscar jogo</button>
     </header>
 
@@ -199,16 +216,17 @@ export default function Page({ initialGames }: HomeClientProps) {
       <a href="#categorias">Categorias</a>
       <a href="/guias">Guias</a>
       <a href="/favoritos">Favoritos</a>
+      <a href="/guias/tema/jogos-de-navegador-no-celular">No celular</a>
     </nav>
 
     <section id="top" className="zg-hero">
       <div className="zg-hero-art" aria-hidden="true" />
       <div className="zg-hero-copy">
         <div className="zg-eyebrow">Zap Game · jogos de navegador · sem instalação</div>
-        <h1>Jogue agora.<br /><span>Descubra algo novo.</span></h1>
+        <h1>Jogos online<br /><span>grátis.</span></h1>
         <p>Um catálogo curado de jogos online grátis para jogar no PC ou celular, sem baixar nada. Encontre uma partida rápida, um arcade conhecido ou sua próxima obsessão.</p>
         <div className="zg-hero-actions">
-          <button className="zg-primary-btn" onClick={scrollToCatalog}>Jogar agora <ArrowDown size={16} /></button>
+          <button className="zg-primary-btn" onClick={scrollToCatalog}>Explorar jogos <ArrowDown size={16} /></button>
           <a className="zg-hero-secondary" href="#catalogo">Ver todo o catálogo <ArrowUpRight size={15} /></a>
         </div>
         <ul className="zg-hero-trust" aria-label="Características do Zap Game"><li>Grátis</li><li>Sem instalação</li><li>PC e celular</li></ul>
@@ -232,13 +250,26 @@ export default function Page({ initialGames }: HomeClientProps) {
       </div>
     </section>
 
+    {categories.some((item) => Boolean(categoryLabels[item.id])) && <section className="zg-category-showcase" id="categorias" aria-labelledby="category-showcase-title">
+      <div className="zg-category-showcase-head"><div><p className="zg-kicker">Explore por categoria</p><h2 id="category-showcase-title">Qual é a sua próxima partida?</h2></div><a href="#catalogo">Ver catálogo completo <span aria-hidden="true">↗</span></a></div>
+      <div className="zg-category-showcase-grid">
+        {[...categories].filter((item) => Boolean(categoryLabels[item.id])).sort((a, b) => (categoryOrder[a.id] ?? 99) - (categoryOrder[b.id] ?? 99)).map((item) => <a className="zg-category-tile" href={`/jogos/categoria/${item.id}`} key={`category-${item.id}`} aria-label={`Explorar ${item.count} jogos de ${names[item.id] ?? item.id}`}>
+          <img src={categoryArt(item.id)} alt="" aria-hidden="true" loading="lazy" />
+          <span className="zg-category-tile-count">{item.count} {item.count === 1 ? 'jogo' : 'jogos'}</span>
+          <strong>{names[item.id] ?? item.id}</strong>
+          <small>{categoryDescriptions[item.id] ?? 'Encontre uma partida para você'}</small>
+          <span className="zg-category-tile-link">Explorar <span aria-hidden="true">↗</span></span>
+        </a>)}
+      </div>
+    </section>}
+
     <section className="zg-section" id="catalogo" ref={catalogRef} aria-busy={providerLoading}>
       <div className="zg-section-head">
         <div><p className="zg-kicker">Comece por aqui</p><h2>Encontre seu próximo jogo online.</h2></div>
         <label className="zg-searchbox"><Search size={17} /><input ref={searchRef} type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Busque por título ou categoria" aria-label="Buscar jogo pelo título ou categoria" /><kbd>/</kbd></label>
       </div>
 
-      <div className="zg-category-row" id="categorias" role="group" aria-label="Filtrar jogos por categoria ou parceiro">
+      <div className="zg-category-row" role="group" aria-label="Filtrar jogos por categoria ou parceiro">
         <button aria-pressed={category === 'todos' && source === 'todos'} className={`zg-filter ${category === 'todos' && source === 'todos' ? 'active' : ''}`} onClick={() => { setCategory('todos'); setSource('todos') }}>Todos <span>{allGames.length}</span></button>
         <button aria-pressed={source === 'gamepix'} className={`zg-filter ${source === 'gamepix' ? 'active' : ''}`} onClick={() => { setSource('gamepix'); setCategory('todos') }}>GamePix <span>{allGames.filter((game) => game.source === 'gamepix').length}</span></button>
         <button aria-pressed={source === 'gamemonetize'} className={`zg-filter ${source === 'gamemonetize' ? 'active' : ''}`} onClick={() => { setSource('gamemonetize'); setCategory('todos') }}>GameMonetize.com <span>{allGames.filter((game) => game.source === 'gamemonetize').length}</span></button>
