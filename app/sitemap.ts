@@ -16,9 +16,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getGameMonetizeGames(),
     getGamezopGames(),
   ])
-  const categoriesWithGames = new Set([...catalogGames, ...gamePixGames, ...gameMonetizeGames, ...gamezopGames].map((game) => game.category))
+  const categoriesWithIndexableGames = new Set(
+    [...catalogGames, ...gamePixGames, ...gameMonetizeGames, ...gamezopGames]
+      .filter(isIndexableGame)
+      .map((game) => game.category),
+  )
   const categoryPages: MetadataRoute.Sitemap = Object.keys(categoryLabels)
-    .filter((category) => categoriesWithGames.has(category))
+    .filter((category) => categoriesWithIndexableGames.has(category))
     .map((category) => ({
       url: `${siteOrigin}/jogos/categoria/${category}`,
       changeFrequency: 'weekly',
@@ -55,6 +59,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteOrigin}/privacidade`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${siteOrigin}/contato`, changeFrequency: 'yearly', priority: 0.4 },
     { url: `${siteOrigin}/monetize`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${siteOrigin}/jogos-online-gratis`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${siteOrigin}/guias`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${siteOrigin}/guias/comparativo-jogos-de-navegador`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteOrigin}/guias/qual-jogo-escolher`, changeFrequency: 'monthly', priority: 0.8 },

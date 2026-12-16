@@ -29,10 +29,11 @@ type GamezopGame = Omit<GamePixGame, 'source'> & { source: 'gamezop' }
 type Game = CatalogGame | GamePixGame | GameMonetizeGame | GamezopGame
 type HomeClientProps = { initialGames: Game[] }
 const fetcher = async (url: string) => {
-  const response = await fetch(url, { cache: 'no-store' })
+  const response = await fetch(url)
   if (!response.ok) throw new Error(`Falha ao carregar catálogo (HTTP ${response.status})`)
   return response.json()
 }
+const catalogSwrOptions = { revalidateOnFocus: false, dedupingInterval: 300_000 }
 const names: Record<string, string> = { todos: 'Todos', gamepix: 'GamePix', gamemonetize: 'GameMonetize.com', gamezop: 'Gamezop', ...categoryLabels }
 
 function GameGridSkeleton({ count = 10 }: { count?: number }) {
@@ -79,7 +80,7 @@ export default function Page({ initialGames }: HomeClientProps) {
   const [category, setCategory] = useState('todos')
   const [source, setSource] = useState<'todos' | 'gamepix' | 'gamemonetize' | 'gamezop'>('todos')
   const [sort, setSort] = useState<'featured' | 'az'>('featured')
-  const [visibleCount, setVisibleCount] = useState(90)
+  const [visibleCount, setVisibleCount] = useState(120)
   const searchRef = useRef<HTMLInputElement>(null)
   const catalogRef = useRef<HTMLElement>(null)
   const [shouldLoadProviders, setShouldLoadProviders] = useState(false)
@@ -124,22 +125,22 @@ export default function Page({ initialGames }: HomeClientProps) {
     const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
     document.getElementById('catalogo')?.scrollIntoView({ behavior })
   }
-  useEffect(() => { setVisibleCount(90) }, [search, category, source, sort])
-  const { data, isLoading, error, mutate } = useSWR<{ games?: Game[] }>(shouldLoadProviders ? '/api/games?source=gamepix' : null, fetcher, { revalidateOnFocus: false })
-  const { data: gameMonetizeData, isLoading: isGameMonetizeLoading, error: gameMonetizeError, mutate: mutateGameMonetize } = useSWR<{ games?: Game[] }>(shouldLoadProviders ? '/api/games?source=gamemonetize' : null, fetcher, { revalidateOnFocus: false })
-  const { data: gamezopData, isLoading: isGamezopLoading, error: gamezopError, mutate: mutateGamezop } = useSWR<{ games?: Game[] }>(shouldLoadProviders ? '/api/games?source=gamezop' : null, fetcher, { revalidateOnFocus: false })
-  const providerLoading = shouldLoadProviders && (isLoading || isGameMonetizeLoading || isGamezopLoading)
+  useEffect(() => { setVisibleCount(120) }, [search, category, source, sort])
+  const { data, isLoading, error, mutate } = useSWR<{ games?: Game[] }>(shouldLoadProviders ? '/api/games?source=todos' : null, fetcher, catalogSwrOptions)
+  const providerLoading = shouldLoadProviders && isLoading
 
-  const allGames = useMemo(() => [
-    ...catalogGames,
-    ...(data?.games ?? initialGames.filter(isGamePix)).filter(isGamePix),
-    ...(gameMonetizeData?.games ?? initialGames.filter(isGameMonetize)).filter(isGameMonetize),
-    ...(gamezopData?.games ?? initialGames.filter(isGamezop)).filter(isGamezop),
-  ], [data, gameMonetizeData, gamezopData, initialGames])
+  const allGames = useMemo(() => data
+    ? [...catalogGames, ...(data.games ?? []).filter((game) => isGamePix(game) || isGameMonetize(game) || isGamezop(game))]
+    : initialGames, [data, initialGames])
   const categories = useMemo(() => Array.from(new Set(allGames.map((game) => game.category)))
     .filter((id) => id !== 'gamepix')
     .map((id) => ({ id, count: allGames.filter((game) => game.category === id).length })), [allGames])
   const editorialCount = Object.keys(gamePixEditorial).length
+  const catalogCount = !shouldLoadProviders || providerLoading
+    ? '…'
+    : error
+      ? '—'
+      : allGames.length.toLocaleString('pt-BR')
 
   const filtered = useMemo(() => {
     const query = normalizeSearchText(search.trim())
@@ -162,6 +163,22 @@ export default function Page({ initialGames }: HomeClientProps) {
       return compareCatalogPopularity(a, b)
     })
   }, [allGames, category, search, sort, source])
+
+  useEffect(() => {
+    const normalizedQuery = normalizeSearchText(search.trim())
+    if (!normalizedQuery || providerLoading) return
+    const timeout = window.setTimeout(() => {
+      trackGameEvent('catalog_search', {
+        search_surface: 'homepage',
+        query_length_bucket: normalizedQuery.length < 3 ? 'short' : 'long',
+        results_count: filtered.length,
+        result_state: filtered.length > 0 ? 'results' : 'no_results',
+        category_filter: category,
+        source_filter: source,
+      })
+    }, 700)
+    return () => window.clearTimeout(timeout)
+  }, [search, filtered.length, providerLoading, category, source])
 
   const visibleGames = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount])
   const featuredGames = useMemo(() => [
@@ -198,7 +215,7 @@ export default function Page({ initialGames }: HomeClientProps) {
       <div className="zg-hero-copy">
         <div className="zg-eyebrow">Zap Game · jogos de navegador · sem instalação</div>
         <h1>Jogue agora.<br /><span>Descubra algo novo.</span></h1>
-        <p>Um catálogo curado para jogar online no PC ou celular. Encontre uma partida rápida, um arcade conhecido ou sua próxima obsessão.</p>
+        <p>Um catálogo curado de jogos online grátis para jogar no PC ou celular, sem baixar nada. Encontre uma partida rápida, um arcade conhecido ou sua próxima obsessão.</p>
         <div className="zg-hero-actions">
           <button className="zg-primary-btn" onClick={scrollToCatalog}>Jogar agora <ArrowDown size={16} /></button>
           <a className="zg-hero-secondary" href="#catalogo">Ver todo o catálogo <ArrowUpRight size={15} /></a>
@@ -209,7 +226,7 @@ export default function Page({ initialGames }: HomeClientProps) {
     </section>
 
     <section className="zg-proof-strip" aria-label="Resumo do acervo Zap Game">
-      <div><strong>{allGames.length || '300+'}</strong><span>jogos disponíveis</span></div>
+      <div><strong>{catalogCount}</strong><span>jogos disponíveis</span></div>
       <div><strong>{categories.length || 6}</strong><span>categorias para explorar</span></div>
       <div><strong>{editorialCount}</strong><span>fichas com curadoria</span></div>
       <div className="zg-proof-note"><i /> Catálogo atualizado por parceiros</div>
@@ -218,7 +235,7 @@ export default function Page({ initialGames }: HomeClientProps) {
     <section className="zg-quick-paths" aria-labelledby="quick-paths-title">
       <div className="zg-quick-paths-head"><div><p className="zg-kicker">Escolha pela situação</p><h2 id="quick-paths-title">Encontre um jogo do seu jeito.</h2></div><a href="/guias">Ver todos os guias <span aria-hidden="true">↗</span></a></div>
       <div className="zg-quick-paths-grid">
-        {[['No celular', 'Jogos de navegador que cabem na pausa.', '/guias/tema/jogos-de-navegador-no-celular'], ['PC fraco', 'Opções leves para jogar sem instalar.', '/guias/tema/jogos-leves-para-pc-fraco'], ['Partida curta', 'Comece rápido e jogue por alguns minutos.', '/guias/jogos-para-partidas-curtas'], ['Com amigos', 'Desafios para competir ou jogar junto.', '/guias/jogos-para-jogar-com-amigos']].map(([title, description, href]) => <a className="zg-quick-path" key={href} href={href} onClick={() => trackGameEvent('home_intent_click', { intent: title })}>
+        {[['No celular', 'Jogos de navegador que cabem na pausa.', '/guias/tema/jogos-de-navegador-no-celular'], ['PC fraco', 'Opções leves para jogar sem instalar.', '/guias/tema/jogos-leves-para-pc-fraco'], ['Partida curta', 'Comece rápido e jogue por alguns minutos.', '/guias/jogos-para-partidas-curtas'], ['Com amigos', 'Veja 3 opções e confirme se o modo é online, local ou individual.', '/guias/jogos-para-jogar-com-amigos']].map(([title, description, href]) => <a className="zg-quick-path" key={href} href={href} onClick={() => trackGameEvent('home_intent_click', { intent: title })}>
           <span className="zg-quick-path-index" aria-hidden="true">↗</span><strong>{title}</strong><p>{description}</p><small>Explorar seleção</small>
         </a>)}
       </div>
@@ -226,7 +243,7 @@ export default function Page({ initialGames }: HomeClientProps) {
 
     <section className="zg-section" id="catalogo" ref={catalogRef} tabIndex={-1} aria-busy={providerLoading}>
       <div className="zg-section-head">
-        <div><p className="zg-kicker">Comece por aqui</p><h2>Encontre seu próximo jogo.</h2></div>
+        <div><p className="zg-kicker">Comece por aqui</p><h2>Encontre seu próximo jogo online.</h2></div>
         <label className="zg-searchbox"><Search size={17} /><input ref={searchRef} type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Busque por título ou categoria" aria-label="Buscar jogo pelo título ou categoria" /><kbd>/</kbd></label>
       </div>
 
@@ -243,12 +260,8 @@ export default function Page({ initialGames }: HomeClientProps) {
         {categories.map((item) => <a key={`seo-${item.id}`} href={`/jogos/categoria/${item.id}`}>{names[item.id] ?? item.id}</a>)}
       </nav>
 
-      {isLoading && <div className="zg-source-status" role="status">Carregando o catálogo GamePix…</div>}
-      {error && <div className="zg-source-error" role="alert">Não foi possível atualizar o GamePix. <button onClick={() => void mutate()}>Tentar novamente</button></div>}
-      {isGameMonetizeLoading && <div className="zg-source-status" role="status">Carregando o catálogo GameMonetize.com…</div>}
-      {gameMonetizeError && <div className="zg-source-error" role="alert">Não foi possível atualizar o GameMonetize.com. <button onClick={() => void mutateGameMonetize()}>Tentar novamente</button></div>}
-      {isGamezopLoading && <div className="zg-source-status" role="status">Carregando o catálogo Gamezop…</div>}
-      {gamezopError && <div className="zg-source-error" role="alert">Não foi possível atualizar o Gamezop. <button onClick={() => void mutateGamezop()}>Tentar novamente</button></div>}
+      {isLoading && <div className="zg-source-status" role="status">Atualizando catálogos parceiros…</div>}
+      {error && <div className="zg-source-error" role="alert">Não foi possível atualizar os catálogos parceiros. <button onClick={() => void mutate()}>Tentar novamente</button></div>}
 
       {!search && category === 'todos' && source === 'todos' && providerLoading && featuredGames.length === 0 && <GameGridSkeleton count={6} />}
       {!search && category === 'todos' && source === 'todos' && featuredGames.length > 0 && <div className="zg-discovery">
@@ -260,7 +273,7 @@ export default function Page({ initialGames }: HomeClientProps) {
 
       {!search && category === 'todos' && source === 'todos' && <div className="zg-discovery zg-discovery-secondary">
         <div className="zg-discovery-head"><div><p className="zg-kicker">Escolha melhor</p><h3>Guias para encontrar seu próximo jogo</h3></div><a href="/guias">Ver todos os guias ↗</a></div>
-        <div className="zg-mini-grid"><a className="zg-mini-card" href="/guias/qual-jogo-escolher"><span>Qual jogo combina com você?</span><small>Quiz em 3 perguntas</small></a><a className="zg-mini-card" href="/guias/jogos-para-partidas-curtas"><span>Jogos para partidas curtas</span><small>Para pausas rápidas</small></a><a className="zg-mini-card" href="/guias/jogos-para-jogar-com-amigos"><span>Jogos para jogar com amigos</span><small>Competição e cooperação</small></a><a className="zg-mini-card" href="/guias/como-escolher-jogos-de-navegador"><span>Como escolher um jogo</span><small>Critérios da curadoria</small></a></div>
+        <div className="zg-mini-grid"><a className="zg-mini-card" href="/jogos-online-gratis"><span>Jogos online grátis</span><small>Jogue sem instalar</small></a><a className="zg-mini-card" href="/guias/qual-jogo-escolher"><span>Qual jogo combina com você?</span><small>Quiz em 3 perguntas</small></a><a className="zg-mini-card" href="/guias/jogos-para-partidas-curtas"><span>Jogos para partidas curtas</span><small>Para pausas rápidas</small></a><a className="zg-mini-card" href="/guias/jogos-para-jogar-com-amigos"><span>Jogos para jogar com amigos</span><small>Competição e cooperação</small></a><a className="zg-mini-card" href="/guias/como-escolher-jogos-de-navegador"><span>Como escolher um jogo</span><small>Critérios da curadoria</small></a></div>
       </div>}
 
       <div className="zg-catalog-toolbar">

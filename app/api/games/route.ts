@@ -57,9 +57,17 @@ export async function GET(request: Request) {
     source: game.source,
     providerRank: 'providerRank' in game ? game.providerRank : undefined,
   }))
+  const sourceCounts = {
+    gamepix: gamePixGames.length,
+    gamemonetize: gameMonetizeGames.length,
+    gamezop: gamezopGames.length,
+  }
+  const activeSources = Object.entries(sourceCounts)
+    .filter(([, count]) => count > 0)
+    .map(([source]) => source)
 
   return NextResponse.json(
-    { games: compactGames, total: compactGames.length, sources: ['GamePix', 'GameMonetize.com', 'Gamezop'] },
+    { games: compactGames, total: compactGames.length, sources: activeSources, sourceCounts },
     { headers: { 'Cache-Control': 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400' } },
   )
 }
