@@ -179,7 +179,7 @@ export default function Page({ initialGames }: HomeClientProps) {
     })
   }
 
-  return <main className="zg-shell"><div className="zg-wrap">
+  return <main className="zg-shell"><a className="zg-skip-link" href="#catalogo">Pular para o catálogo</a><div className="zg-wrap">
     <header className="zg-topbar">
       <a href="#top" aria-label="Zap Game início"><img className="zg-logo" src="/brand/zapgame-logo.svg" alt="Zap Game" /></a>
       <nav className="zg-nav" aria-label="Navegação principal"><a href="#catalogo">Jogos</a><a href="#categorias">Categorias</a><a href="/guias">Guias</a><a href="/favoritos">Favoritos</a><a href="/monetize">Game Monetize</a><a href="#sobre">Sobre</a></nav>
@@ -224,7 +224,7 @@ export default function Page({ initialGames }: HomeClientProps) {
       </div>
     </section>
 
-    <section className="zg-section" id="catalogo" ref={catalogRef} aria-busy={providerLoading}>
+    <section className="zg-section" id="catalogo" ref={catalogRef} tabIndex={-1} aria-busy={providerLoading}>
       <div className="zg-section-head">
         <div><p className="zg-kicker">Comece por aqui</p><h2>Encontre seu próximo jogo.</h2></div>
         <label className="zg-searchbox"><Search size={17} /><input ref={searchRef} type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Busque por título ou categoria" aria-label="Buscar jogo pelo título ou categoria" /><kbd>/</kbd></label>
@@ -237,17 +237,18 @@ export default function Page({ initialGames }: HomeClientProps) {
         {allGames.some((game) => game.source === 'gamezop') && <button aria-pressed={source === 'gamezop'} className={`zg-filter ${source === 'gamezop' ? 'active' : ''}`} onClick={() => { setSource('gamezop'); setCategory('todos') }}>Gamezop <span>{allGames.filter((game) => game.source === 'gamezop').length}</span></button>}
         {categories.map((item) => <button key={item.id} aria-pressed={category === item.id && source === 'todos'} className={`zg-filter ${category === item.id && source === 'todos' ? 'active' : ''}`} onClick={() => { setCategory(item.id); setSource('todos') }}>{names[item.id] ?? item.id} <span>{item.count}</span></button>)}
       </div>
+      <p className="zg-category-scroll-hint">Deslize para ver mais filtros</p>
 
       <nav className="zg-category-links" aria-label="Páginas de categorias de jogos">
         {categories.map((item) => <a key={`seo-${item.id}`} href={`/jogos/categoria/${item.id}`}>{names[item.id] ?? item.id}</a>)}
       </nav>
 
-      {isLoading && <div className="zg-source-status">Carregando o catálogo GamePix…</div>}
-      {error && <div className="zg-source-error">Não foi possível atualizar o GamePix. <button onClick={() => void mutate()}>Tentar novamente</button></div>}
-      {isGameMonetizeLoading && <div className="zg-source-status">Carregando o catálogo GameMonetize.com…</div>}
-      {gameMonetizeError && <div className="zg-source-error">Não foi possível atualizar o GameMonetize.com. <button onClick={() => void mutateGameMonetize()}>Tentar novamente</button></div>}
-      {isGamezopLoading && <div className="zg-source-status">Carregando o catálogo Gamezop…</div>}
-      {gamezopError && <div className="zg-source-error">Não foi possível atualizar o Gamezop. <button onClick={() => void mutateGamezop()}>Tentar novamente</button></div>}
+      {isLoading && <div className="zg-source-status" role="status">Carregando o catálogo GamePix…</div>}
+      {error && <div className="zg-source-error" role="alert">Não foi possível atualizar o GamePix. <button onClick={() => void mutate()}>Tentar novamente</button></div>}
+      {isGameMonetizeLoading && <div className="zg-source-status" role="status">Carregando o catálogo GameMonetize.com…</div>}
+      {gameMonetizeError && <div className="zg-source-error" role="alert">Não foi possível atualizar o GameMonetize.com. <button onClick={() => void mutateGameMonetize()}>Tentar novamente</button></div>}
+      {isGamezopLoading && <div className="zg-source-status" role="status">Carregando o catálogo Gamezop…</div>}
+      {gamezopError && <div className="zg-source-error" role="alert">Não foi possível atualizar o Gamezop. <button onClick={() => void mutateGamezop()}>Tentar novamente</button></div>}
 
       {!search && category === 'todos' && source === 'todos' && providerLoading && featuredGames.length === 0 && <GameGridSkeleton count={6} />}
       {!search && category === 'todos' && source === 'todos' && featuredGames.length > 0 && <div className="zg-discovery">
