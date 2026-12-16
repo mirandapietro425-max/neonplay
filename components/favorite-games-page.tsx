@@ -22,9 +22,11 @@ function readFavorites() {
 
 export function FavoriteGamesPage() {
   const [favorites, setFavorites] = useState<FavoriteGame[]>([])
+  const [hasLoaded, setHasLoaded] = useState(false)
 
   useEffect(() => {
     setFavorites(readFavorites())
+    setHasLoaded(true)
   }, [])
 
   function clearFavorites() {
@@ -52,7 +54,7 @@ export function FavoriteGamesPage() {
           <p>Salve uma ficha para reencontrá-la depois neste dispositivo. A lista fica no navegador e não exige conta.</p>
         </section>
 
-        {favorites.length > 0 ? <>
+        {!hasLoaded ? <div className="zg-empty" role="status"><p>Carregando seus favoritos salvos neste dispositivo…</p></div> : favorites.length > 0 ? <>
           <div className="zg-catalog-toolbar"><span className="zg-result-line"><span>{favorites.length} {favorites.length === 1 ? 'jogo salvo' : 'jogos salvos'}</span></span><button type="button" className="zg-reset" onClick={clearFavorites}>Limpar favoritos</button></div>
           <div className="zg-related-grid zg-favorites-grid">{favorites.map((game) => <Link className="zg-related-card" key={game.slug} href={`/jogos/${game.slug}`}><img src={game.image} alt={`Capa de ${game.title}`} loading="lazy" /><span>{game.title}</span><small>{game.category}</small></Link>)}</div>
         </> : <div className="zg-empty"><h2>Nenhum favorito salvo.</h2><p>Abra uma ficha e use “Salvar nos favoritos” para montar sua lista.</p><Link className="zg-primary-btn zg-top-link" href="/#catalogo">Explorar catálogo <span aria-hidden="true">↗</span></Link></div>}

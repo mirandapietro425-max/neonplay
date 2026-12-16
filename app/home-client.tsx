@@ -28,7 +28,11 @@ type GameMonetizeGame = Omit<GamePixGame, 'source'> & { source: 'gamemonetize' }
 type GamezopGame = Omit<GamePixGame, 'source'> & { source: 'gamezop' }
 type Game = CatalogGame | GamePixGame | GameMonetizeGame | GamezopGame
 type HomeClientProps = { initialGames: Game[] }
-const fetcher = (url: string) => fetch(url).then((r) => r.json())
+const fetcher = async (url: string) => {
+  const response = await fetch(url)
+  if (!response.ok) throw new Error(`Falha ao carregar catálogo (HTTP ${response.status})`)
+  return response.json()
+}
 const catalogSwrOptions = { revalidateOnFocus: false, dedupingInterval: 300_000 }
 const names: Record<string, string> = { todos: 'Todos', gamepix: 'GamePix', gamemonetize: 'GameMonetize.com', gamezop: 'Gamezop', ...categoryLabels }
 
@@ -192,7 +196,7 @@ export default function Page({ initialGames }: HomeClientProps) {
     })
   }
 
-  return <main className="zg-shell"><div className="zg-wrap">
+  return <main className="zg-shell"><a className="zg-skip-link" href="#catalogo">Pular para o catálogo</a><div className="zg-wrap">
     <header className="zg-topbar">
       <a href="#top" aria-label="Zap Game início"><img className="zg-logo" src="/brand/zapgame-logo.svg" alt="Zap Game" /></a>
       <nav className="zg-nav" aria-label="Navegação principal"><a href="#catalogo">Jogos</a><a href="#categorias">Categorias</a><a href="/guias">Guias</a><a href="/favoritos">Favoritos</a><a href="/monetize">Game Monetize</a><a href="#sobre">Sobre</a></nav>
@@ -231,13 +235,13 @@ export default function Page({ initialGames }: HomeClientProps) {
     <section className="zg-quick-paths" aria-labelledby="quick-paths-title">
       <div className="zg-quick-paths-head"><div><p className="zg-kicker">Escolha pela situação</p><h2 id="quick-paths-title">Encontre um jogo do seu jeito.</h2></div><a href="/guias">Ver todos os guias <span aria-hidden="true">↗</span></a></div>
       <div className="zg-quick-paths-grid">
-        {[['No celular', 'Jogos de navegador que cabem na pausa.', '/guias/tema/jogos-de-navegador-no-celular'], ['PC fraco', 'Opções leves para jogar sem instalar.', '/guias/tema/jogos-leves-para-pc-fraco'], ['Partida curta', 'Comece rápido e jogue por alguns minutos.', '/guias/jogos-para-partidas-curtas'], ['Com amigos', 'Desafios para competir ou jogar junto.', '/guias/jogos-para-jogar-com-amigos']].map(([title, description, href]) => <a className="zg-quick-path" key={href} href={href} onClick={() => trackGameEvent('home_intent_click', { intent: title })}>
+        {[['No celular', 'Jogos de navegador que cabem na pausa.', '/guias/tema/jogos-de-navegador-no-celular'], ['PC fraco', 'Opções leves para jogar sem instalar.', '/guias/tema/jogos-leves-para-pc-fraco'], ['Partida curta', 'Comece rápido e jogue por alguns minutos.', '/guias/jogos-para-partidas-curtas'], ['Com amigos', 'Veja 3 opções e confirme se o modo é online, local ou individual.', '/guias/jogos-para-jogar-com-amigos']].map(([title, description, href]) => <a className="zg-quick-path" key={href} href={href} onClick={() => trackGameEvent('home_intent_click', { intent: title })}>
           <span className="zg-quick-path-index" aria-hidden="true">↗</span><strong>{title}</strong><p>{description}</p><small>Explorar seleção</small>
         </a>)}
       </div>
     </section>
 
-    <section className="zg-section" id="catalogo" ref={catalogRef} aria-busy={providerLoading}>
+    <section className="zg-section" id="catalogo" ref={catalogRef} tabIndex={-1} aria-busy={providerLoading}>
       <div className="zg-section-head">
         <div><p className="zg-kicker">Comece por aqui</p><h2>Encontre seu próximo jogo online.</h2></div>
         <label className="zg-searchbox"><Search size={17} /><input ref={searchRef} type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Busque por título ou categoria" aria-label="Buscar jogo pelo título ou categoria" /><kbd>/</kbd></label>
@@ -250,13 +254,14 @@ export default function Page({ initialGames }: HomeClientProps) {
         {allGames.some((game) => game.source === 'gamezop') && <button aria-pressed={source === 'gamezop'} className={`zg-filter ${source === 'gamezop' ? 'active' : ''}`} onClick={() => { setSource('gamezop'); setCategory('todos') }}>Gamezop <span>{allGames.filter((game) => game.source === 'gamezop').length}</span></button>}
         {categories.map((item) => <button key={item.id} aria-pressed={category === item.id && source === 'todos'} className={`zg-filter ${category === item.id && source === 'todos' ? 'active' : ''}`} onClick={() => { setCategory(item.id); setSource('todos') }}>{names[item.id] ?? item.id} <span>{item.count}</span></button>)}
       </div>
+      <p className="zg-category-scroll-hint">Deslize para ver mais filtros</p>
 
       <nav className="zg-category-links" aria-label="Páginas de categorias de jogos">
         {categories.map((item) => <a key={`seo-${item.id}`} href={`/jogos/categoria/${item.id}`}>{names[item.id] ?? item.id}</a>)}
       </nav>
 
-      {isLoading && <div className="zg-source-status">Atualizando catálogos parceiros…</div>}
-      {error && <div className="zg-source-error">Não foi possível atualizar os catálogos parceiros. <button onClick={() => void mutate()}>Tentar novamente</button></div>}
+      {isLoading && <div className="zg-source-status" role="status">Atualizando catálogos parceiros…</div>}
+      {error && <div className="zg-source-error" role="alert">Não foi possível atualizar os catálogos parceiros. <button onClick={() => void mutate()}>Tentar novamente</button></div>}
 
       {!search && category === 'todos' && source === 'todos' && providerLoading && featuredGames.length === 0 && <GameGridSkeleton count={6} />}
       {!search && category === 'todos' && source === 'todos' && featuredGames.length > 0 && <div className="zg-discovery">

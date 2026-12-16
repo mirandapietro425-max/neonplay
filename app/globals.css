@@ -31,6 +31,9 @@ button, input, select { font: inherit; }
 button { cursor: pointer; }
 a { color: inherit; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.zg-skip-link { position: absolute; top: 8px; left: 16px; z-index: 120; padding: 11px 15px; border: 1px solid var(--green); border-radius: 999px; background: var(--bg-soft); color: var(--fg); font-size: 13px; font-weight: 700; text-decoration: none; transform: translateY(calc(-100% - 14px)); }
+.zg-skip-link:focus-visible { transform: translateY(0); }
+.zg-section:focus { outline: 2px solid var(--green); outline-offset: 6px; border-radius: 10px; }
 ::selection { background: #65f0b455; color: var(--fg); }
 
 .zg-shell { min-height: 100dvh; position: relative; overflow: clip; background: transparent; }
@@ -128,6 +131,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .zg-searchbox kbd { flex: 0 0 auto; padding: 3px 6px; border: 1px solid rgba(176,190,255,.2); border-radius: 6px; color: #858ca4; background: rgba(255,255,255,.04); font: 10px var(--mono); }
 .zg-category-row { display: flex; gap: 9px; overflow-x: auto; scrollbar-width: none; padding: 3px 2px 18px; }
 .zg-category-row::-webkit-scrollbar { display: none; }
+.zg-category-scroll-hint { display: none; }
 .zg-filter { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border: 1px solid rgba(176,190,255,.12); border-radius: 999px; background: rgba(20,24,42,.8); color: #bbc1d4; font-size: 12px; transition: color .18s, border .18s, background .18s, transform .18s; }
 .zg-filter:hover { color: var(--fg); border-color: rgba(101,240,180,.4); transform: translateY(-1px); }
 .zg-filter.active { background: var(--green); border-color: var(--green); color: #10151a; font-weight: 800; box-shadow: 0 4px 15px rgba(101,240,180,.12); }
@@ -240,6 +244,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .zg-hero-trust li { padding: 6px 7px; }
   .zg-hero-aside { position: absolute; top: 15px; right: 14px; margin: 0; font-size: 8px; padding: 8px 10px; }
   .zg-section { padding-top: 49px; }
+  .zg-category-scroll-hint { display: block; margin: -10px 2px 14px; color: var(--muted); font-size: 11px; }
   .zg-section-head { align-items: flex-start; flex-direction: column; gap: 16px; }
   .zg-searchbox { width: 100%; }
   .zg-searchbox kbd { display: none; }

@@ -78,17 +78,18 @@ function editorialDeviceLabel(device: 'desktop' | 'mobile' | 'tablet') {
 async function getGame(slug: string): Promise<DetailGame | null> {
   const localGame = catalogGameBySlug.get(slug)
   if (localGame) return localGame
-  const gamePixGame = await getGamePixGameBySlug(slug)
-  if (gamePixGame) return gamePixGame
-  const gameMonetizeGame = await getGameMonetizeGameBySlug(slug)
-  if (gameMonetizeGame) return gameMonetizeGame
-  return getGamezopGameBySlug(slug)
+  if (slug.startsWith('gamepix-')) return getGamePixGameBySlug(slug)
+  if (slug.startsWith('gamemonetize-')) return getGameMonetizeGameBySlug(slug)
+  if (slug.startsWith('gamezop-')) return getGamezopGameBySlug(slug)
+  return null
 }
 
 export async function generateStaticParams() {
-  const gamePixGames = await getGamePixGames()
-  const gameMonetizeGames = await getGameMonetizeGames()
-  const gamezopGames = await getGamezopGames()
+  const [gamePixGames, gameMonetizeGames, gamezopGames] = await Promise.all([
+    getGamePixGames(),
+    getGameMonetizeGames(),
+    getGamezopGames(),
+  ])
   return [
     ...catalogGames.map((game) => ({ slug: game.slug })),
     ...gamePixGames.map((game) => ({ slug: game.slug })),
