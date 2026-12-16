@@ -5,7 +5,7 @@ import { catalogGames, categoryLabels, compareCatalogPopularity } from '@/lib/ga
 import { getGamePixGames, type GamePixCatalogGame } from '@/lib/gamepix-catalog'
 import { getGameMonetizeGames, type GameMonetizeCatalogGame } from '@/lib/gamemonetize-catalog'
 import { getGamezopGames, type GamezopCatalogGame } from '@/lib/gamezop-catalog'
-import { hasDistinctiveGameSummary } from '@/lib/game-seo'
+import { hasDistinctiveGameSummary, isIndexableGame } from '@/lib/game-seo'
 import { TrackedGameLink } from '@/components/tracked-game-link'
 import { CategoryGameFinder } from '@/components/category-game-finder'
 import { SEO_SITE_ORIGIN } from '@/lib/seo'
@@ -131,6 +131,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const label = categoryLabels[category]
   if (!label) return { title: 'Categoria não encontrada | Zap Game', robots: { index: false, follow: true } }
   const games = await gamesForCategory(category)
+  const indexableGames = games.filter(isIndexableGame)
   const title = `Jogos de ${label} online | Zap Game`
   const description = games.length > 0
     ? `${categoryIntros[category]} Explore ${games.length} ${games.length === 1 ? 'jogo' : 'jogos'} de ${label.toLocaleLowerCase('pt-BR')} no Zap Game.`
@@ -142,7 +143,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description: description.length > 158 ? `${description.slice(0, 155).trimEnd()}…` : description,
     alternates: { canonical },
-    robots: { index: games.length > 0, follow: true },
+    robots: { index: indexableGames.length > 0, follow: true },
     openGraph: { type: 'website', locale: 'pt_BR', siteName: 'Zap Game', url: canonical, title, description, images: [{ url: image, alt: `Jogos de ${label} no Zap Game` }] },
     twitter: { card: 'summary_large_image', title, description, images: [image] },
   }
@@ -157,6 +158,7 @@ export default async function CategoryPage({ params }: Props) {
   const gamezopGames = await getGamezopGames()
   const allGames: CategoryGame[] = [...catalogGames, ...gamePixGames, ...gameMonetizeGames, ...gamezopGames]
   const games = allGames.filter((game) => game.category === category).sort(compareCategoryGames)
+  const indexableGames = games.filter(isIndexableGame)
   const description = categoryIntros[category]
   const editorialGames = games.filter(isIndexableEditorialGame)
     .sort((a, b) => editorialCompletenessScore(b) - editorialCompletenessScore(a) || compareCategoryGames(a, b))
@@ -180,7 +182,7 @@ export default async function CategoryPage({ params }: Props) {
       inLanguage: 'pt-BR',
       mainEntity: {
         '@type': 'ItemList',
-        itemListElement: games.map((game, index) => ({
+        itemListElement: indexableGames.map((game, index) => ({
           '@type': 'ListItem',
           position: index + 1,
           name: game.title,

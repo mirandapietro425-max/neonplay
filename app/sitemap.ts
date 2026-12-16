@@ -14,9 +14,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const gamePixGames = await getGamePixGames()
   const gameMonetizeGames = await getGameMonetizeGames()
   const gamezopGames = await getGamezopGames()
-  const categoriesWithGames = new Set([...catalogGames, ...gamePixGames, ...gameMonetizeGames, ...gamezopGames].map((game) => game.category))
+  const categoriesWithIndexableGames = new Set(
+    [...catalogGames, ...gamePixGames, ...gameMonetizeGames, ...gamezopGames]
+      .filter(isIndexableGame)
+      .map((game) => game.category),
+  )
   const categoryPages: MetadataRoute.Sitemap = Object.keys(categoryLabels)
-    .filter((category) => categoriesWithGames.has(category))
+    .filter((category) => categoriesWithIndexableGames.has(category))
     .map((category) => ({
       url: `${siteOrigin}/jogos/categoria/${category}`,
       changeFrequency: 'weekly',
