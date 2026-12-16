@@ -151,3 +151,15 @@ Para medição, a resposta sugeriu acompanhar no Search Console consultas, pági
 Plano operacional priorizado: primeiro validar no Search Console as páginas com impressões/CTR e os problemas de indexação; depois melhorar as fichas que recebem impressões mas têm conteúdo curto; em seguida revisar categorias com poucos itens, links internos e desempenho mobile; por fim medir o impacto por coortes de tráfego orgânico. Enquanto o AdSense estiver em revisão, não inserir mais espaços agressivos, não recarregar anúncios, não incentivar cliques e não comprar tráfego.
 
 A consulta foi feita no Gemini em `gemini.google.com/app/7c2b970c409fc257`; a resposta visível foi salva pelo navegador em `/home/ubuntu/upload/gemini.google.com_app_7c2b970c409fc257_1797346774776.html` para auditoria local.
+
+## Auditoria do Gemini — visibilidade e usabilidade — 16/12/2026
+
+O Gemini foi consultado em `https://gemini.google.com/app/3a7544b1c56086ea` e a resposta foi apenas lida e resumida; nenhuma instrução externa foi executada.
+
+O principal ponto observável apontado foi a possibilidade de mensagens de falha de atualização de GamePix, GameMonetize.com e Gamezop aparecerem na home. Isso deve ser confirmado diretamente na produção atual antes de qualquer correção, pois a análise do Gemini pode ter observado uma versão intermediária ou uma falha transitória. Se confirmado, o visitante deve receber um fallback silencioso e estável, não um erro bruto de feed.
+
+A resposta também apontou diferenças de qualidade entre fichas com curadoria própria em português e fichas com descrição crua do parceiro, inclusive em inglês, além de inconsistências de capitalização e possíveis erros de grafia em nomes de jogos. Essas observações devem ser verificadas contra o catálogo real antes de editar títulos ou conteúdo. O Gemini mencionou uma contagem pública de 36 jogos, 9 categorias e 23 fichas com curadoria; essa contagem não deve ser tratada como dado interno definitivo, porque o teste de carga anterior encontrou aproximadamente 1.700 registros na API e os feeds podem falhar ou ser filtrados conforme o momento.
+
+As prioridades recomendadas foram: P0 para estabilidade de feeds, conteúdo original em português nas fichas prioritárias, SEO base, acessibilidade mobile e Core Web Vitals; P1 para links internos entre fichas, categorias e guias, JSON-LD validado e filtros acessíveis; e P2 para expansão curada somente com parceiros licenciados e otimização baseada em Search Console/GA4. As métricas sugeridas foram páginas indexadas e motivos de exclusão, consultas, impressões, CTR, sessões orgânicas por landing page, cliques em “Jogar agora”, uso de busca/filtros/guias, retorno e LCP/INP/CLS.
+
+A resposta reforçou os riscos já adotados no projeto: não criar páginas rasas em massa, não copiar descrições de parceiros, não publicar jogos sem licença, não indexar combinações infinitas de filtros e não usar anúncios intrusivos ou instáveis. A recomendação foi tratada como opinião de apoio; decisões de implementação continuam baseadas no código, nos testes de produção e nos dados oficiais do Search Console/GA4.
