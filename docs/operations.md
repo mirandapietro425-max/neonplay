@@ -28,6 +28,18 @@ O valor de `NEXT_PUBLIC_GA_MEASUREMENT_ID` deve ter o formato `G-XXXXXXXXXX`. El
 
 O código registra page views da entrada inicial e também das navegações internas do App Router. Eventos de descoberta e clique para jogar continuam sendo enviados pelos componentes existentes.
 
+### Search Console + GA4: conversão por página de entrada
+
+O evento `game_play_click` já é enviado quando a pessoa clica em **Jogar agora**. Ele mede a intenção de abrir o jogo, não confirma que o jogo carregou ou começou. Para comparar tráfego orgânico e cliques em jogos por página:
+
+1. No GA4, confirme que o fluxo Web correto está recebendo dados e que `game_play_click` aparece em **Administrador > Exibição de dados > Eventos**. Marque-o como **evento principal** para disponibilizar métricas de taxa por sessão.
+2. Vincule a propriedade verificada do Search Console: **Administrador > Vínculos de produtos > Vínculos do Search Console**. Escolha a propriedade de `zapgame.com.br` e o mesmo fluxo Web usado pelo GA4. A vinculação exige permissões no Google e não pode ser concluída pelo código do site.
+3. Se os relatórios ainda não estiverem no menu do GA4, publique a coleção do Search Console em **Biblioteca**. Use **Search Console > Tráfego de pesquisa orgânica do Google** para comparar, por página de destino, cliques, impressões, CTR e posição com métricas do Analytics. A integração é compatível com dimensões de página de destino, país e dispositivo; os dados podem levar cerca de 48 horas para aparecer.
+4. Para uma análise específica do botão, filtre o relatório/Exploração do GA4 para `Session source / medium = google / organic` e selecione `game_play_click` como evento principal. Compare sessões orgânicas e **Session key event rate** por página de destino. Se exportar a contagem de eventos, trate `game_play_click / sessões` como eventos por sessão — não como taxa de conversão, pois uma sessão pode ter vários cliques.
+5. Exporte o Search Console por página e o GA4 por página de destino no mesmo período. Una os dados pelo caminho canônico, removendo domínio e parâmetros UTM e uniformizando barra final. Use o mesmo país e dispositivo em ambos quando fizer esse recorte. O modelo vazio está em `docs/templates/analise-paginas-gsc-ga4-zapgame.xlsx`.
+
+Use CTR junto com posição, impressões e intenção da busca; não há benchmark universal. Cliques do Search Console e sessões do GA4 não devem coincidir exatamente por diferenças de atribuição, consentimento, bloqueadores, processamento e consultas anonimizadas. A integração não associa cada consulta de busca a um evento individual. Os dados do Search Console no GA4 começam a partir da configuração/verificação do vínculo e ficam disponíveis por até 16 meses; valide a janela escolhida antes de comparar períodos.
+
 ## Vercel Analytics e validação de eventos
 
 O layout inclui `@vercel/analytics/next` em builds de produção. Para verificar a coleta:
