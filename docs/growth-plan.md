@@ -33,7 +33,7 @@ Não ativar fornecedor novo, alterar `ads.txt`, alterar AdSense, comprar tráfeg
 
 ## Campanhas sociais e padrão UTM
 
-Use o mesmo nome de campanha nas três redes, mas diferencie a plataforma em `utm_source` e o vídeo/gancho em `utm_content`. Para publicações orgânicas, use `utm_medium=organic_social`; para anúncios pagos, use `utm_medium=paid_social`. Escreva valores em minúsculas, sem acentos nem espaços, usando `_` para separar palavras. Não use UTMs para incluir nomes, e-mails ou outros dados pessoais.
+Use o mesmo nome de campanha nas três redes, mas diferencie a plataforma em `utm_source` e o vídeo/gancho em `utm_content`. Para publicações orgânicas, use `utm_medium=organic_social`; para anúncios pagos, use `utm_medium=paid_social` (ou `cpc` para busca paga, se adotado em todo o plano). Escreva valores em minúsculas, sem acentos nem espaços, usando `_` para separar palavras. Não use UTMs para incluir nomes, e-mails ou outros dados pessoais.
 
 Padrão para cada vídeo:
 
@@ -42,6 +42,12 @@ https://www.zapgame.com.br/jogos/<slug-do-jogo>?utm_source=<plataforma>&utm_medi
 ```
 
 Exemplos de `utm_source`: `tiktok`, `instagram` e `youtube`. Mantenha `utm_campaign` igual para a mesma iniciativa nas três redes; altere `utm_content` para cada vídeo, gancho ou versão. Para uma nova semana, crie um valor de campanha novo, como `desafio_da_semana_2026w52`. Não preencha `utm_term` em posts orgânicos sem um uso definido.
+
+Para mídia paga, use a mesma estrutura, alterando a mídia e identificando o anúncio em `utm_content`, por exemplo:
+
+```text
+https://www.zapgame.com.br/jogos/<slug-do-jogo>?utm_source=tiktok&utm_medium=paid_social&utm_campaign=desafio_da_semana_2026w51&utm_content=video_01_hook_pontuacao
+```
 
 Use links diretos para a ficha do jogo que aparece no vídeo, em vez de apontar para a home. Assim, GA4 recebe a origem da sessão e o evento `game_play_click` pode carregar os mesmos parâmetros UTM visíveis na URL. O site inclui UTMs atuais nos eventos de produto sem guardá-las em cookies ou armazenamento do navegador; depois que a navegação sai da URL marcada, os eventos seguintes não recebem UTMs adicionais da página, embora a atribuição de sessão do GA4 continue disponível.
 
@@ -58,6 +64,8 @@ Leia os dados por etapas, sem confundir audiência do vídeo com visitas efetiva
 Métrica principal para comparar criativos: **cliques em Jogar por mil visualizações do vídeo**, calculada como `game_play_click / visualizações do vídeo × 1.000`. Acompanhe junto a retenção inicial, a proporção de sessões engajadas e a taxa de fichas que geram um clique em Jogar. Compare versões dentro da mesma plataforma, pois cada rede define visualizações de forma diferente.
 
 GA4 é a fonte principal para atribuição UTM e conversões do site; use **Aquisição de tráfego** e cruze campanha com página de destino e eventos. Vercel Analytics complementa a análise de páginas e eventos. A documentação atual da Vercel indica que eventos personalizados estão disponíveis em planos Pro e Enterprise; valide disponibilidade e ambiente no painel do projeto. Os totais podem divergir por bloqueadores, consentimento, filtros e diferenças de processamento, e não devem ser somados entre plataformas. Looker Studio é opcional para consolidar relatórios. Search Console serve para busca orgânica e indexação, não para atribuir visualizações ou sessões de vídeos sociais.
+
+As receitas de **Aquisição de tráfego**, campanhas manuais por `utm_content`, campanha × página de entrada e análise de `game_slug`/`cta_position` estão em `docs/ga4-paid-campaign-reports.md`. Use dimensões de campanha no escopo da sessão; os parâmetros do clique em jogo são dimensões de evento e servem para analisar jogo/CTA, não para substituir a atribuição da sessão.
 
 Para a configuração de propriedades, teste técnico, parâmetros enviados e diagnóstico do Vercel Analytics, siga `docs/operations.md`. Nunca esconda analytics em proxy nem tente reenviar por outro caminho os eventos que um navegador bloqueou.
 
