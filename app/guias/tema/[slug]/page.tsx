@@ -42,9 +42,16 @@ export default async function IntentGuidePage({ params }: Props) {
   if (!guide) notFound()
   const art = guideArt[guide.slug]
   const gamePixGames = guide.games.length > 0 ? await getGamePixGames() : []
-  const recommendations = guide.games.map((item) => {
+  const recommendations = guide.games.flatMap((item) => {
     const game = gamePixGames.find((candidate) => candidate.slug === item.href.split('/').pop())
-    return { ...item, imageUrl: game?.imageUrl, label: game?.editorial ? 'CURADORIA PRÓPRIA' : 'INDICAÇÃO DO CATÁLOGO' }
+    if (!game) return []
+    return [{
+      ...item,
+      title: game.title,
+      href: '/jogos/' + game.slug,
+      imageUrl: game.imageUrl,
+      label: game.editorial ? 'CURADORIA PRÓPRIA' : 'INDICAÇÃO DO CATÁLOGO',
+    }]
   })
   const relatedCategories = (guide.categories ?? []).flatMap((slug) => {
     const label = categoryLabels[slug]
@@ -68,8 +75,8 @@ export default async function IntentGuidePage({ params }: Props) {
       <p style={{ fontSize: '1.12rem', maxWidth: 760 }}>{guide.intro}</p>
       {recommendations.length > 0 && <GuideRecommendationGrid guide={guide.slug} items={recommendations} />}
       {guide.sections.map((section) => <section key={section.heading}><h2>{section.heading}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>)}
-      {guide.games.length > 0 && <><h2>Jogos relacionados no Zap Game</h2>
-      <div className="zg-related-grid">{guide.games.map((game) => <Link className="zg-related-card" key={game.href} href={game.href}><span>{game.title}</span><small>{game.reason}</small></Link>)}</div></>}
+      {recommendations.length > 0 && <><h2>Jogos relacionados no Zap Game</h2>
+      <div className="zg-related-grid">{recommendations.map((game) => <Link className="zg-related-card" key={game.href} href={game.href}><span>{game.title}</span><small>{game.reason}</small></Link>)}</div></>}
       {guide.slug === 'jogos-multiplayer-para-amigos' && <section><h2>Procura opções para jogar lado a lado?</h2><p>Veja o <Link href="/guias/jogos-para-jogar-com-amigos">guia de jogos para jogar com amigos</Link>, com opções locais documentadas e a diferença entre dividir o teclado e jogar pela internet.</p></section>}
       {relatedCategories.length > 0 && <section className="zg-guide-category-links">
         <h2>Explore o acervo por categoria</h2>
