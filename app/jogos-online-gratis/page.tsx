@@ -3,11 +3,11 @@ import Link from 'next/link'
 import { createPageMetadata, SEO_SITE_ORIGIN } from '@/lib/seo'
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Jogos grátis online para jogar agora | Zap Game',
-  description: 'Encontre jogos grátis online para jogar agora no navegador, no PC ou no celular. Explore arcade, ação, esporte e puzzle sem baixar nada.',
+  title: 'Jogos no navegador para PC e celular | Zap Game',
+  description: 'Encontre jogos de navegador para PC, notebook, tablet e celular. Veja o que conferir sobre compatibilidade, controles e desempenho antes de abrir cada título.',
   path: '/jogos-online-gratis',
   image: '/brand/zapgame-og.webp',
-  imageAlt: 'Jogos online grátis no navegador no Zap Game',
+  imageAlt: 'Jogos de navegador para PC e celular no Zap Game',
 })
 
 const categories = [
@@ -32,9 +32,9 @@ const discoveryLinks = [
 ]
 
 const faqs = [
-  { question: 'O Zap Game oferece jogos online grátis?', answer: 'Sim. O Zap Game reúne jogos que podem ser abertos pelo navegador sem cobrança para começar, conforme a disponibilidade e as regras do serviço parceiro de cada título.' },
-  { question: 'Preciso baixar alguma coisa para jogar?', answer: 'Em geral, não. As fichas indicam a versão disponível e abrem o jogo no navegador; compatibilidade e recursos podem variar entre PC, celular e parceiro.' },
-  { question: 'Posso jogar no celular?', answer: 'Alguns jogos funcionam melhor em telas sensíveis ao toque. Consulte a ficha e o guia de jogos de navegador no celular antes de começar.' },
+  { question: 'Como escolher jogos para celular ou computador?', answer: 'Comece pela categoria e leia a ficha do título. Confira os controles, a compatibilidade e as informações do serviço parceiro antes de abrir a versão disponível.' },
+  { question: 'Todos os jogos funcionam em qualquer tela?', answer: 'Não. A compatibilidade varia conforme o título, o navegador, o aparelho e a versão entregue pelo parceiro. Verifique as informações da ficha antes de jogar.' },
+  { question: 'Preciso instalar um aplicativo para jogar?', answer: 'O catálogo pode ser navegado pelo site e as fichas encaminham para a versão do parceiro. Alguns títulos podem ter requisitos próprios, então confira a origem e as instruções apresentadas.' },
 ]
 
 export default function FreeBrowserGamesPage() {
@@ -51,10 +51,10 @@ export default function FreeBrowserGamesPage() {
     </header>
 
     <article className="zg-guide-article">
-      <p className="zg-kicker">JOGOS SEM INSTALAÇÃO</p>
-      <h1>Jogos online grátis para jogar no navegador</h1>
-      <p className="zg-detail-summary">O Zap Game reúne jogos online grátis para jogar no PC ou no celular. Você pode escolher uma categoria, ler a ficha do jogo e abrir a versão disponível no serviço parceiro sem baixar um programa.</p>
-      <p>O catálogo combina jogos de navegador com páginas editoriais que ajudam a escolher uma experiência. A disponibilidade pode mudar conforme o parceiro, por isso cada ficha informa a fonte e apresenta o caminho para jogar.</p>
+      <p className="zg-kicker">GUIA POR DISPOSITIVO</p>
+      <h1>Jogos no navegador para PC e celular</h1>
+      <p className="zg-detail-summary">O Zap Game reúne experiências de navegador para diferentes telas. Antes de abrir um título, confira a ficha e as informações do serviço parceiro: controles, requisitos e compatibilidade podem variar entre computador, tablet e celular.</p>
+      <p>Escolha primeiro o tipo de partida que procura e depois confira como a versão disponível se comporta no seu aparelho. Uma categoria ajuda a descobrir o estilo do jogo, mas não garante que todos os títulos funcionem da mesma forma em qualquer tela.</p>
 
       <h2>Escolha um estilo de jogo</h2>
       <div className="zg-category-discovery-grid">
@@ -73,11 +73,11 @@ export default function FreeBrowserGamesPage() {
         </div>
       </section>
 
-      <h2>Como encontrar um jogo para agora</h2>
-      <p>Use o catálogo principal para buscar um título ou filtrar por categoria. Você pode jogar no navegador sem baixar nada, conferir a ficha de cada título e abrir a versão disponível no serviço parceiro.</p>
+      <h2>O que conferir antes de abrir um jogo</h2>
+      <p>Use o catálogo principal para buscar um título e abra a ficha antes de começar. Confira a origem, a descrição, os controles e as informações de compatibilidade fornecidas para a versão disponível no serviço parceiro.</p>
       <p>Para uma pausa curta, comece por <Link href="/guias/jogos-para-partidas-curtas">jogos para partidas rápidas</Link>. Quem quer jogar acompanhado pode conferir <Link href="/guias/jogos-para-jogar-com-amigos">jogos para jogar com amigos</Link>. A ficha informa o que a fonte descreve antes de você jogar agora.</p>
 
-      <section aria-labelledby="faq-title"><h2 id="faq-title">Dúvidas sobre jogos online grátis</h2>{faqs.map((faq) => <div key={faq.question}><h3>{faq.question}</h3><p>{faq.answer}</p></div>)}</section>
+      <section aria-labelledby="faq-title"><h2 id="faq-title">Dúvidas sobre jogos de navegador em diferentes dispositivos</h2>{faqs.map((faq) => <div key={faq.question}><h3>{faq.question}</h3><p>{faq.answer}</p></div>)}</section>
 
       <div className="zg-guide-cta"><div><p className="zg-kicker">PRONTO PARA JOGAR?</p><h2>Explore o catálogo do Zap Game</h2><p>Escolha um jogo grátis, conheça a proposta e comece sem instalar nada.</p></div><Link className="zg-primary-btn" href="/#catalogo">Ver jogos agora <span aria-hidden="true">↗</span></Link></div>
     </article>
