@@ -5,7 +5,7 @@ import { categoryLabels } from '@/lib/game-catalog'
 import { categoryIntros, compareCategoryGames, getCategoryCatalog, imageForCategoryGame } from '@/lib/category-catalog'
 import { CategoryPagination, CATEGORY_PAGE_SIZE, categoryPageHref } from '@/components/category-pagination'
 import { CategoryGameFinder } from '@/components/category-game-finder'
-import { hasDistinctiveGameSummary, isIndexableGame } from '@/lib/game-seo'
+import { hasDistinctiveGameSummary, hasEnoughIndexableGames, isIndexableGame } from '@/lib/game-seo'
 import { SEO_SITE_ORIGIN } from '@/lib/seo'
 
 type Props = { params: Promise<{ category: string; page: string }> }
@@ -59,7 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description: pageDescription,
     alternates: { canonical },
-    robots: { index: pageIndexableGames.length > 0, follow: true },
+    robots: { index: hasEnoughIndexableGames(pageGames), follow: true },
     openGraph: { type: 'website', locale: 'pt_BR', siteName: 'Zap Game', url: canonical, title, description: pageDescription, images: [{ url: image, alt: `Jogos de ${label} no Zap Game` }] },
     twitter: { card: 'summary_large_image', title, description: pageDescription, images: [image] },
   }
