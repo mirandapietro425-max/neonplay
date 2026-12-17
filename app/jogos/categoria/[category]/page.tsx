@@ -30,6 +30,21 @@ const categoryGuideLinks: Partial<Record<string, CategoryGuideLink[]>> = {
   puzzle: [{ href: '/guias/jogos-para-partidas-curtas', title: 'Jogos de navegador para partidas curtas', description: 'Veja como escolher desafios de lógica para uma pausa rápida, sem presumir a duração pela categoria.' }],
 }
 
+const racingPartnerPicks = [
+  {
+    slug: 'gamemonetize-drift-rush-97644',
+    summary: 'Desafio de direção visto de cima, com curvas apertadas, missões de drift, combustível limitado e personalização do carro.',
+  },
+  {
+    slug: 'gamemonetize-apex-velocity-3d-racing-championship-97525',
+    summary: 'Corridas em circuitos com curvas, drift, nitro, diferentes câmeras, modos de disputa e veículos para desbloquear.',
+  },
+  {
+    slug: 'gamemonetize-rickshaw-rumble-3d-97530',
+    summary: 'Sete modos, incluindo corridas e eliminação; o parceiro informa salas privadas por código para competir online com até cinco amigos.',
+  },
+] as const
+
 const relatedCategorySlugs: Record<string, string[]> = {
   acao: ['arcade', 'aventura', 'esporte'],
   arcade: ['acao', 'casual', 'corrida'],
@@ -123,6 +138,13 @@ export default async function CategoryPage({ params }: Props) {
   const editorialGames = games.filter(isIndexableEditorialGame)
     .sort((a, b) => editorialCompletenessScore(b) - editorialCompletenessScore(a) || compareCategoryGames(a, b))
     .slice(0, 3)
+  const racingPartnerGames = category === 'corrida'
+    ? racingPartnerPicks.flatMap((pick) => {
+      const game = games.find((candidate) => candidate.source === 'gamemonetize' && candidate.slug === pick.slug)
+      if (!game || game.source !== 'gamemonetize' || !hasDistinctiveGameSummary(game.summary)) return []
+      return [{ game, summary: pick.summary }]
+    })
+    : []
   const categoryCounts = new Map<string, number>()
   for (const game of allGames) categoryCounts.set(game.category, (categoryCounts.get(game.category) ?? 0) + 1)
   const relatedCategoryLinks = (relatedCategorySlugs[category] ?? []).flatMap((slug) => {
@@ -185,6 +207,16 @@ export default async function CategoryPage({ params }: Props) {
         <div className="zg-category-editorial-grid">{editorialGames.map((game) => (
           <TrackedGameLink key={`editorial-${game.id}`} href={`/jogos/${game.slug}`} className="zg-category-editorial-card" gameSlug={game.slug} gameTitle={game.title} gameSource={game.source} gameCategory={game.category} sourceCategory={category} placement="category_featured">
             <div><b>{game.title}</b><p>{game.editorial.description}</p></div><span aria-hidden="true">↗</span>
+          </TrackedGameLink>
+        ))}</div>
+      </section>}
+
+      {racingPartnerGames.length > 0 && <section className="zg-category-editorial" aria-labelledby="racing-partner-title">
+        <div className="zg-category-editorial-head"><div><p className="zg-kicker">DESCRIÇÕES DO PARCEIRO</p><h2 id="racing-partner-title">Três estilos para explorar</h2></div><span>GameMonetize.com</span></div>
+        <p>Os destaques só aparecem quando as fichas correspondentes estão no feed atual e têm uma descrição específica. Os detalhes abaixo são informações fornecidas pelo parceiro.</p>
+        <div className="zg-category-editorial-grid">{racingPartnerGames.map(({ game, summary }) => (
+          <TrackedGameLink key={game.id} href={`/jogos/${game.slug}`} className="zg-category-editorial-card" gameSlug={game.slug} gameTitle={game.title} gameSource={game.source} gameCategory={game.category} sourceCategory={category} placement="category_featured">
+            <div><b>{game.title}</b><p>{summary}</p><small>Descrição fornecida pelo GameMonetize.com</small></div><span aria-hidden="true">↗</span>
           </TrackedGameLink>
         ))}</div>
       </section>}
