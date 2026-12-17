@@ -298,3 +298,23 @@ Na página de categoria de esporte, o link para `/guias/jogos-para-jogar-com-ami
 **Implementação:** o cartão foi renomeado para “Jogos para jogar com amigos lado a lado” e sua descrição agora diz que o guia apresenta opções locais documentadas e explica o compartilhamento do teclado. O destino e a URL foram mantidos; somente o texto do link foi corrigido.
 
 **Decisão:** manter a separação entre a experiência local e multiplayer remoto nos guias, categorias e comparativos. Não criar uma página concorrente para a mesma intenção.
+
+
+## 11. Auditoria técnica do domínio e correções de conteúdo — 17/12/2026
+
+Uma varredura automática de 50 URLs públicas em `https://www.zapgame.com.br` foi concluída em 17/12/2026. A amostra retornou HTTP 200 para todas as páginas listadas, uma H1 por página e nenhuma imagem sem texto alternativo. O rastreador atingiu o limite configurado de 50 páginas; outras 1.517 URLs não foram verificadas, portanto a amostra não representa o domínio inteiro.
+
+### Achados e decisões
+
+| Achado observado | Decisão implementada |
+|---|---|
+| `/jogos/categoria/arcade/pagina/15` tinha 7 jogos e 139 palavras. | Páginas numeradas agora só são indexáveis e incluídas no sitemap quando têm ao menos 12 jogos indexáveis (25% de uma página cheia de 48). As páginas menores continuam acessíveis a visitantes. Esse é um critério editorial interno, não um requisito do Google. |
+| `/guias/qual-jogo-escolher` tinha 144 palavras e conteúdo interativo. | Mantido o quiz; texto ampliado para explicar o cruzamento das respostas e deixar claro que escolher dividir o computador só recomenda um modo local documentado. |
+| O quiz sugeria Bomber Friends e Among at Easter para jogar com amigos, apesar de as fichas não confirmarem conexão entre jogadores humanos. | Removidas as sugestões sociais desses títulos. A pergunta agora especifica dividir o mesmo computador, e o resultado filtra títulos conforme a modalidade documentada. |
+| O guia de amigos apontava para Fireboy & Watergirl, mas esse registro não está no catálogo público enquanto as entradas Flash permanecem desativadas. | Removida a recomendação e a seção descritiva do título não publicado. O guia agora apresenta somente Basketball Stars, cujo modo local tem documentação do parceiro. |
+| Os títulos dos guias de amigos e multiplayer online excediam os 60 caracteres na captura. | Encurtados, preservando a intenção de cada página: jogos lado a lado no guia local e confirmação de salas remotas no guia multiplayer. |
+| A página de contato tinha 147 palavras; os Termos tinham meta description de 59 caracteres. | Acrescentadas instruções para reportar falhas e correções sem pedir dados sigilosos; ampliada a descrição dos Termos. |
+
+**Proteção do acervo:** os jogos históricos do Internet Archive permanecem fora do catálogo público até que a autorização de distribuição e uso comercial esteja documentada. Guias não devem apontar para fichas de títulos que não estão publicadas.
+
+**Limites:** a auditoria cobriu 50 de pelo menos 1.567 URLs descobertas e não executou Lighthouse. Portanto, não é uma auditoria de Core Web Vitals ou desempenho visual. O rastreamento não prova impacto em visitas, posicionamento ou conversão.
