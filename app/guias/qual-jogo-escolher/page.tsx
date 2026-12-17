@@ -31,6 +31,8 @@ const curatedCandidates: Array<{ slug: string; reason: string; tags: QuizRecomme
 const localModeCandidates: Array<{ title: string; reason: string; tags: QuizRecommendation['tags'] }> = [
   { title: 'Ragdoll Archers', reason: 'Duelo local de arco e flecha para duas pessoas no mesmo teclado.', tags: ['amigos', 'acao'] },
   { title: 'Basket Slam Dunk 2', reason: 'Basquete local para duas pessoas no mesmo teclado ou na mesma tela sensível ao toque.', tags: ['amigos', 'esporte'] },
+  { title: 'Clash Of Empires', reason: 'Estratégia de confronto com modo local para duas pessoas no mesmo computador.', tags: ['amigos', 'estrategia'] },
+  { title: 'Block Head Soccer', reason: 'Futebol local para duas pessoas com controles separados no teclado.', tags: ['amigos', 'esporte'] },
 ]
 
 function normalizeTitle(value: string) {
