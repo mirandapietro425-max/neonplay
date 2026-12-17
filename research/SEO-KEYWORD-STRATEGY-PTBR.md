@@ -1,0 +1,51 @@
+# Mapa de palavras-chave — Zap Game
+
+**Gerado em:** 17/12/2026  
+**Mercado principal:** Brasil, idioma pt-BR  
+**Total:** 3.428 consultas candidatas únicas.
+
+## Como interpretar
+
+O CSV reúne consultas candidatas agrupadas por tema, intenção e página sugerida. É um universo de pesquisa para priorização, não uma declaração de volume de busca. As expansões semânticas precisam ser validadas no Google Search Console, Keyword Planner ou outra ferramenta que forneça volume, concorrência e tendências.
+
+Os títulos dos jogos foram extraídos do catálogo estático atual. Quando a ficha não possui descrição específica suficiente para ser indexada, o CSV marca a palavra-chave como **não promover** até que a ficha seja melhorada. Assim, não recomendamos apontar tráfego de pesquisa para páginas sem conteúdo útil.
+
+A amostra de autocomplete anterior, recolhida em 24/10/2026 para títulos individuais, é um sinal qualitativo e não volume mensal. Ela destacou, entre outros, Super Smash Flash, Bubble Shooter, Age of War, 2048, Wordle, Campo Minado, Bloons TD, Tetris, Jacksmith e Breakout. Alguns desses títulos não possuem atualmente uma ficha indexável no catálogo público, por isso o CSV separa a presença do termo de sua prioridade prática.
+
+## Mapa de páginas
+
+| Grupo | Página sugerida | Exemplos |
+|---|---|---|
+| Busca principal | `/` | jogos online grátis, jogos para jogar agora, jogos no navegador |
+| Jogos clássicos | `/jogos-classicos-online` | jogos clássicos online, jogos antigos de navegador, jogos em Flash |
+| Catálogo grátis | `/jogos-online-gratis` | jogos grátis online, jogos sem baixar, jogos para PC e celular |
+| Categorias | `/jogos/categoria/{categoria}` | jogos de arcade, jogos de ação, jogos de puzzle, jogos de estratégia |
+| Fichas de jogos | `/jogos/{slug}` | título + jogo, jogar, online, navegador; somente quando a ficha é indexável |
+| Guias | `/guias` e subpáginas | jogos para PC fraco, jogos para celular, jogos para jogar com amigos |
+
+## Prioridades
+
+1. **Alta:** buscas centrais da página inicial e títulos com sinal qualitativo de autocomplete que tenham ficha indexável.
+2. **Média:** categorias, dispositivo, contexto de uso e perguntas com conteúdo útil correspondente.
+3. **Baixa:** caudas longas ainda não validadas e títulos cujas fichas precisam de conteúdo original.
+4. **Não promover:** fichas sem descrição específica/indexável. Melhorar o conteúdo antes de tentar posicioná-las.
+
+## O que não fazer
+
+- Não copiar todas as palavras do CSV para uma meta tag, rodapé ou bloco invisível.
+- Não criar uma página para cada variação mínima da mesma consulta.
+- Não afirmar volumes mensais, CPC ou dificuldade sem dados de ferramenta.
+- Não prometer compatibilidade com dispositivos quando isso depende do parceiro externo.
+- Não promover fichas com descrição genérica ou que estão marcadas como noindex.
+
+O Google informa que a metatag `keywords` não é usada na classificação e alerta que repetição artificial de termos pode ser considerada keyword stuffing. Use as consultas naturalmente nos títulos, cabeçalhos, textos descritivos e links relevantes.
+
+## Fontes
+
+- Google Search Central — [práticas essenciais](https://developers.google.com/search/docs/essentials).
+- Google Search Central — [metatags compatíveis](https://developers.google.com/search/docs/crawling-indexing/special-tags).
+- Google Search Central — [políticas de spam e keyword stuffing](https://developers.google.com/search/docs/essentials/spam-policies).
+- Pesquisa de autocomplete guardada em `research/google-autocomplete-br-2026-10-24.csv`.
+- Pesquisa anterior e limites do método em `SEO-MARKET-RESEARCH.md`.
+
+**Limitação:** este mapa não contém volumes mensais, CPC nem dificuldade medidos. Use Search Console, depois de verificar o domínio, para substituir hipóteses por impressões, cliques, CTR e posições reais.
