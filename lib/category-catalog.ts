@@ -6,17 +6,17 @@ import { getGamezopGames, type GamezopCatalogGame } from '@/lib/gamezop-catalog'
 export type CategoryGame = (typeof catalogGames)[number] | GamePixCatalogGame | GameMonetizeCatalogGame | GamezopCatalogGame
 
 export const categoryIntros: Record<string, string> = {
-  acao: 'Reviva combates, desafios e aventuras de ação preservados em diferentes gerações de jogos de navegador.',
-  arcade: 'Partidas rápidas, reflexos e clássicos de arcade para explorar direto pelo navegador.',
-  aventura: 'Explore histórias, escolhas e mundos de aventura que marcaram a memória dos jogos online.',
-  casual: 'Jogos casuais para uma pausa rápida, com experiências simples e partidas fáceis de começar no navegador.',
-  corrida: 'Acelere por pistas e desafios de corrida preservados no acervo de jogos de navegador.',
-  esporte: 'Reviva jogos de esporte e partidas clássicas disponíveis no acervo do Zap Game.',
-  estrategia: 'Planeje cada movimento em jogos de estratégia, defesa e gestão de recursos.',
-  plataforma: 'Salte, desvie de obstáculos e explore aventuras de plataforma do acervo histórico.',
-  puzzle: 'Quebra-cabeças, lógica e desafios para resolver jogada por jogada.',
-  quiz: 'Teste sua memória e conhecimento com jogos de perguntas e desafios de quiz.',
-  outros: 'Jogos cujo feed não informa uma categoria reconhecida. Explore títulos variados do catálogo de parceiros.',
+  acao: 'Encontre jogos de ação online grátis no navegador, com combates, fases e desafios de reflexo. Confira a ficha e a origem de cada título antes de jogar.',
+  arcade: 'Explore jogos arcade online grátis, com partidas de reflexo, pontuação e desafios rápidos direto no navegador.',
+  aventura: 'Descubra jogos de aventura online grátis no navegador, com exploração, fases e histórias em diferentes estilos.',
+  casual: 'Jogue jogos casuais grátis no navegador e encontre experiências simples para uma pausa. Consulte a ficha para conferir a proposta de cada título.',
+  corrida: 'Encontre jogos de corrida grátis online no navegador, com pistas, direção e desafios de velocidade em diferentes estilos.',
+  esporte: 'Explore jogos de esporte online grátis, com modalidades e disputas variadas. Consulte cada ficha para conferir os controles e o modo de jogo informado.',
+  estrategia: 'Jogue jogos de estratégia grátis no navegador e explore desafios de planejamento, defesa e gestão de recursos.',
+  plataforma: 'Encontre jogos de plataforma online grátis, com saltos, obstáculos e fases para avançar no navegador.',
+  puzzle: 'Explore jogos de puzzle grátis no navegador, com quebra-cabeças, lógica, combinações e desafios de raciocínio.',
+  quiz: 'Teste seus conhecimentos com jogos de quiz online grátis, perguntas e desafios de memória para jogar no navegador.',
+  outros: 'Explore jogos online variados do catálogo de parceiros. A categoria depende das informações fornecidas pela fonte de cada título.',
 }
 
 export function compareCategoryGames(a: CategoryGame, b: CategoryGame) {
