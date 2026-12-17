@@ -1,0 +1,34 @@
+name: Chrome extension checks
+
+on:
+  push:
+    branches:
+      - feature/zapgame-chrome-arcade
+    paths:
+      - "chrome-extension/**"
+      - "scripts/validate-chrome-extension.mjs"
+      - ".github/workflows/chrome-extension-checks.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "chrome-extension/**"
+      - "scripts/validate-chrome-extension.mjs"
+      - ".github/workflows/chrome-extension-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Zap Game Chrome extension
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate Manifest V3 package
+        run: node scripts/validate-chrome-extension.mjs
