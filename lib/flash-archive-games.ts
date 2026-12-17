@@ -34,7 +34,7 @@ const archivedFlashCandidates: FlashArchiveEntry[] = [
   { id: "ageofwar2_202401", title: "Age of War 2", category: "estrategia", kind: "game" },
   { id: "age-of-war-3", title: "Age of War 3", category: "estrategia", kind: "game" },
   { id: "bubble-shooter_", title: "Bubble Shooter", category: "puzzle", kind: "game" },
-  { id: "bubble_shooter", title: "Bubble Shooter #2", category: "puzzle", kind: "game" },
+  { id: "bubble_shooter", title: "Bubble Shooter: versão Ilion Dynamics", category: "puzzle", kind: "game" },
   { id: "fireboy_and_watergirl-in-the-forest-temple", title: "Fireboy & Watergirl: Forest Temple", category: "puzzle", kind: "game" },
   { id: "fireboy-and-watergirl-in-the-forest-temple", title: "Fireboy & Watergirl (alt)", category: "puzzle", kind: "game" },
   { id: "doodle_jump_2_flash", title: "Doodle Jump (Flash Remake)", category: "arcade", kind: "game" },
