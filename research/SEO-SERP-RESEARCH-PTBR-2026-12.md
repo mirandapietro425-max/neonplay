@@ -217,3 +217,45 @@ A descrição de Bloons TD 5 também substituiu um relato pessoal de gameplay. A
 - [Bloons TD 5 — Ninja Kiwi no Steam](https://store.steampowered.com/app/306020/Bloons_TD_5/) e [descrição da App Store](https://apps.apple.com/us/app/bloons-td-5/id563718995), fontes oficiais sobre torres, melhorias, mapas e missões.
 
 **Critério de prudência:** Retro Bowl permanece fora do índice enquanto não houver prova de que o registro arquivado corresponde ao jogo oficial. A entrada Bubble Shooter sem descrição também fica de fora até que seja possível distinguir as duas versões do arquivo, em vez de criar duas páginas quase duplicadas.
+
+
+## 7. Separação editorial entre multiplayer local e online — 17/12/2026
+
+A captura adicional de SERPs reforçou que a intenção por jogos no mesmo computador é diferente da busca por multiplayer remoto:
+
+| Consulta testada | SERP observada | Resultado útil para a estratégia |
+|---|---|---|
+| jogos de dois jogadores no mesmo teclado | CrazyGames #1; 1001Jogos #4; uma lista editorial específica aparece em #6 | Há páginas dedicadas a dois jogadores compartilhando computador/teclado. |
+| jogos para duas pessoas no mesmo computador | 1001Jogos #1; CrazyGames #4 | O Google entende essa busca como multiplayer local, não como salas online. |
+| jogos cooperativos de navegador | Poki #1; CrazyGames #2; TechTudo #4 | A intenção cobre cooperação online e local; cada página precisa indicar qual modo o título oferece. |
+| jogos multiplayer local navegador | CrazyGames #1; Poki #3; 1001Jogos #4 | Há sobreposição entre local e cooperativo, mas as páginas líderes explicam os formatos. |
+| basketball stars jogo | Poki #1; CrazyGames #5 | A ficha individual do título disputa com páginas de jogo e portais, não apenas páginas de categoria. |
+
+A ferramenta retornou volumes estimados de 20 buscas/mês para “jogos multiplayer local navegador” e 10 para “basketball stars jogo”; não retornou volume ou KD para “jogos de dois jogadores no mesmo teclado” ou “jogos para duas pessoas no mesmo computador”. Não preencher lacunas com estimativas inventadas.
+
+### Evidência revisada por título
+
+1. **Basketball Stars:** a página GamePix marca o jogo como “Two Player” e descreve explicitamente partidas locais 1v1 ou 2v2 no mesmo teclado, com grupos de teclas separados por jogador. A página não confirma uma sala remota para dois dispositivos. A ficha Zap Game agora apresenta o modo como “Dois jogadores locais no mesmo teclado (1 contra 1 ou 2 contra 2)”, fonte “informado pelo parceiro”, e inclui os controles descritos pela GamePix.
+2. **Fireboy & Watergirl: Forest Temple:** o registro de referência descreve o jogo como cooperação para duas pessoas usando um teclado no PC; também é possível uma pessoa controlar os dois personagens alternadamente. A FAQ consultada indica que a experiência em celular é individual. O guia de amigos agora inclui a versão arquivada com a ressalva de que a disponibilidade/compatibilidade da cópia hospedada pelo Internet Archive deve ser conferida na ficha.
+3. **Bomber Friends:** a página em português do GamePix o coloca na categoria “Dois Jogadores”, mas a descrição e instruções consultadas não explicam se a modalidade é local ou online. O comparativo agora registra a categoria do parceiro e deixa o formato de conexão como não detalhado.
+4. **Among at Easter:** a página GamePix descreve o jogador como impostor e os tripulantes realizando tarefas, mas não documenta sala, convite nem conexão entre jogadores humanos. A ficha e os guias deixaram de sugerir que se trata de um multiplayer confirmado para jogar remotamente com amigos.
+
+### Mudanças aplicadas na main
+
+- A página `/guias/jogos-para-jogar-com-amigos` agora foca em opções locais documentadas e explica o uso do mesmo teclado.
+- A página `/guias/tema/jogos-multiplayer-para-amigos` agora explica como verificar salas, convites, códigos e dispositivos separados. Não recomenda títulos sem evidência de multiplayer online.
+- O segundo guia não renderiza uma caixa de recomendações vazia; faz link direto para o guia social local.
+- O cartão na central de guias e as linhas de multiplayer no comparativo foram alinhados às fontes consultadas.
+- A ficha GamePix de Basketball Stars inclui modo local e controles informados pelo parceiro.
+- As descrições editoriais de Among at Easter e Bomber Friends agora evitam prometer conexão entre participantes sem documentação.
+
+### Fontes consultadas
+
+- [GamePix — Basketball Stars](https://www.gamepix.com/play/basketball-stars), modo local 1v1/2v2, controles do jogador 1 e do jogador 2, categoria “Two Player” e plataforma de navegador (desktop/mobile).
+- [MobyGames — The Forest Temple](https://www.mobygames.com/game/144769/the-forest-temple/), descrição do jogo original, cooperação para duas pessoas em um teclado e possibilidade de jogar alternando personagens.
+- [Fireboy and Watergirl — FAQ](https://www.fireboynwatergirl.com/?id=3&p=page), controles e distinção entre computador e celular.
+- [GamePix — Bomber Friends](https://www.gamepix.com/pt/play/bomber-friends), categoria “Dois Jogadores” e instruções públicas, sem detalhamento do tipo de conexão.
+- [GamePix — Among at Easter](https://www.gamepix.com/play/among-at-easter), descrição e instruções que não documentam sala ou ligação a outros jogadores humanos.
+- Pesquisa de SERP para Brasil/português em desktop, capturada em 17/12/2026.
+
+**Decisão:** manter duas páginas. A primeira atende pessoas que querem jogar lado a lado; a segunda explica como confirmar multiplayer online entre dispositivos. Reunir tudo em uma única página ou chamar os modos locais de “jogos online com amigos” apagaria uma distinção importante para o usuário e criaria descrições contraditórias com as fichas.
