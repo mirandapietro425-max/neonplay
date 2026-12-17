@@ -9,8 +9,8 @@ type Recommendation = { title: string; href: string; reason: string; tags: Choic
 
 const recommendations: Recommendation[] = [
   { title: 'Basketball Stars', href: '/jogos/gamepix-basketball-stars-35lbe', reason: 'Uma opção esportiva para quem quer competição direta.', tags: ['curta', 'amigos', 'esporte'] },
-  { title: 'Bomber Friends', href: '/jogos/gamepix-bomber-friends-40344', reason: 'Uma arena de decisões rápidas e disputa com amigos.', tags: ['curta', 'amigos', 'acao'] },
-  { title: 'Among at Easter', href: '/jogos/gamepix-among-at-easter-ng7tt', reason: 'Uma proposta de tarefas e dedução social para grupos.', tags: ['progressiva', 'amigos', 'estrategia'] },
+  { title: 'Bomber Friends', href: '/jogos/gamepix-bomber-friends-40344', reason: 'Jogo de labirinto com bombas e obstáculos; a modalidade para duas pessoas não está detalhada pelo parceiro.', tags: ['curta', 'acao'] },
+  { title: 'Among at Easter', href: '/jogos/gamepix-among-at-easter-ng7tt', reason: 'Uma experiência de ação e dedução com impostor e tripulação; a página não confirma outros jogadores humanos.', tags: ['progressiva', 'estrategia'] },
   { title: 'Babel Tower', href: '/jogos/gamepix-babel-tower-45tbr', reason: 'Construção e gerenciamento para acompanhar com mais calma.', tags: ['progressiva', 'sozinho', 'estrategia'] },
   { title: 'Amaze Escape', href: '/jogos/gamepix-amaze-escape-am511', reason: 'Um desafio de lógica para resolver no seu ritmo.', tags: ['curta', 'sozinho', 'puzzle'] },
   { title: 'Alpha Guns', href: '/jogos/gamepix-alpha-guns-40450', reason: 'Ação lateral com fases e ritmo arcade.', tags: ['progressiva', 'sozinho', 'acao'] },
@@ -18,7 +18,7 @@ const recommendations: Recommendation[] = [
 
 const questions: Array<{ key: 'time' | 'social' | 'style'; title: string; hint: string; icon: string; options: Array<{ label: string; sublabel: string; value: Choice }> }> = [
   { key: 'time', title: 'Quanto tempo você tem agora?', hint: 'Escolha o ritmo da sua próxima partida.', icon: '/brand/quiz-icon-time.webp', options: [{ label: 'Só alguns minutos', sublabel: 'Quero jogar e voltar rápido', value: 'curta' }, { label: 'Quero acompanhar uma progressão', sublabel: 'Tenho tempo para entrar no clima', value: 'progressiva' }] },
-  { key: 'social', title: 'Você quer jogar...', hint: 'A experiência fica melhor quando combina com o seu momento.', icon: '/brand/quiz-icon-social.webp', options: [{ label: 'Sozinho', sublabel: 'Meu ritmo, minhas decisões', value: 'sozinho' }, { label: 'Com amigos ou outras pessoas', sublabel: 'Competição ou diversão em grupo', value: 'amigos' }] },
+  { key: 'social', title: 'Você quer jogar...', hint: 'A experiência fica melhor quando combina com o seu momento.', icon: '/brand/quiz-icon-social.webp', options: [{ label: 'Sozinho', sublabel: 'Meu ritmo, minhas decisões', value: 'sozinho' }, { label: 'Com alguém no mesmo computador', sublabel: 'Quero dividir o teclado com outra pessoa', value: 'amigos' }] },
   { key: 'style', title: 'Qual proposta combina mais?', hint: 'Última escolha. Depois vem a sua combinação.', icon: '/brand/quiz-icon-action.webp', options: [{ label: 'Esporte', sublabel: 'Disputa e placar', value: 'esporte' }, { label: 'Ação', sublabel: 'Ritmo e reflexo', value: 'acao' }, { label: 'Puzzle e lógica', sublabel: 'Resolver no seu ritmo', value: 'puzzle' }, { label: 'Estratégia', sublabel: 'Pensar antes de agir', value: 'estrategia' }] },
 ]
 
@@ -28,7 +28,12 @@ export default function QuizPage() {
   const [started, setStarted] = useState(false)
   const result = useMemo(() => {
     if (answers.length < questions.length) return []
-    return [...recommendations].sort((a, b) => {
+    const eligibleRecommendations = answers.includes('amigos')
+      ? recommendations.filter((game) => game.tags.includes('amigos'))
+      : answers.includes('sozinho')
+        ? recommendations.filter((game) => !game.tags.includes('amigos'))
+        : recommendations
+    return [...eligibleRecommendations].sort((a, b) => {
       const score = (game: Recommendation) => answers.reduce((total, answer) => total + (game.tags.includes(answer) ? 1 : 0), 0)
       return score(b) - score(a)
     }).slice(0, 3)
@@ -56,13 +61,14 @@ export default function QuizPage() {
         <div className="zg-quiz-progress"><span style={{ width: `${((step + 1) / questions.length) * 100}%` }} /></div>
         <div className="zg-quiz-question"><div className="zg-quiz-question-art"><img src={current.icon} alt="" /></div><div className="zg-quiz-question-copy"><p className="zg-kicker">{current.key === 'time' ? 'RITMO' : current.key === 'social' ? 'COMPANHIA' : 'ESTILO'}</p><h2>{current.title}</h2><p>{current.hint}</p></div></div>
         <div className={`zg-quiz-options ${current.options.length === 4 ? 'zg-quiz-options-four' : ''}`}>{current.options.map((option, index) => <button className="zg-quiz-option" key={option.value} onClick={() => choose(option.value)}><span className="zg-quiz-option-number">0{index + 1}</span><span><strong>{option.label}</strong><small>{option.sublabel}</small></span><i aria-hidden="true">↗</i></button>)}</div>
-      </> : <section className="zg-quiz-result" aria-live="polite"><div className="zg-quiz-result-top"><div><p className="zg-kicker">COMBINAÇÃO ENCONTRADA</p><h2>Seu próximo jogo está aqui.</h2><p>Comece pela primeira opção e explore as outras se quiser comparar estilos.</p></div><img src="/brand/quiz-icon-strategy.webp" alt="" /></div><div className="zg-quiz-result-grid">{result.map((game, index) => <Link className="zg-quiz-result-card" key={game.href} href={game.href} onClick={() => trackGameEvent('quiz_recommendation_click', { quiz: 'qual_jogo_escolher', game_title: game.title, position: index + 1 })}><span className="zg-quiz-rank">0{index + 1}</span><span className="zg-quiz-result-title">{game.title}</span><small>{game.reason}</small><b>Ver ficha <span>↗</span></b></Link>)}</div><button className="zg-reset" onClick={restart}>↺ Refazer o quiz</button></section>}
+      </> : <section className="zg-quiz-result" aria-live="polite"><div className="zg-quiz-result-top"><div><p className="zg-kicker">COMBINAÇÃO ENCONTRADA</p><h2>Seu próximo jogo está aqui.</h2><p>Confira as opções que correspondem às suas escolhas e abra a ficha para conferir a modalidade descrita.</p></div><img src="/brand/quiz-icon-strategy.webp" alt="" /></div><div className="zg-quiz-result-grid">{result.map((game, index) => <Link className="zg-quiz-result-card" key={game.href} href={game.href} onClick={() => trackGameEvent('quiz_recommendation_click', { quiz: 'qual_jogo_escolher', game_title: game.title, position: index + 1 })}><span className="zg-quiz-rank">0{index + 1}</span><span className="zg-quiz-result-title">{game.title}</span><small>{game.reason}</small><b>Ver ficha <span>↗</span></b></Link>)}</div><button className="zg-reset" onClick={restart}>↺ Refazer o quiz</button></section>}
     </section>
     <section className="zg-quiz-footer-cta"><div><p className="zg-kicker">AINDA EXPLORANDO?</p><h2>Compare antes de jogar.</h2></div><Link className="zg-primary-btn" href="/guias/comparativo-jogos-de-navegador">Abrir comparativo <span>↗</span></Link></section>
     <section className="zg-guide-category-links" aria-labelledby="quiz-context-title">
       <p className="zg-kicker">COMO ESCOLHER</p>
       <h2 id="quiz-context-title">O que o quiz leva em conta</h2>
-      <p>As recomendações cruzam seu tempo disponível, se você quer jogar sozinho ou acompanhado e o estilo de partida que prefere. O resultado organiza seis títulos selecionados pela curadoria; consulte cada ficha para conferir a descrição, a fonte e os recursos informados para a versão disponível.</p>
+      <p>As recomendações cruzam seu tempo disponível, se você quer jogar sozinho ou dividir o teclado com alguém e o estilo de partida que prefere. O resultado organiza seis títulos selecionados pela curadoria; consulte cada ficha para conferir a descrição, a fonte e os recursos informados para a versão disponível.</p>
+      <p>Quando você escolhe dividir o computador, o quiz limita a indicação a jogos com modo local documentado. Ele não trata uma etiqueta genérica de “dois jogadores” como prova de conexão entre dispositivos. Para entender como reconhecer salas remotas, consulte o <Link href="/guias/tema/jogos-multiplayer-para-amigos">guia de multiplayer online</Link>.</p>
       <div className="zg-guide-category-link-list">
         <Link href="/guias/jogos-para-partidas-curtas">Jogos para partidas curtas</Link>
         <Link href="/guias/jogos-para-jogar-com-amigos">Jogos para jogar com amigos</Link>
