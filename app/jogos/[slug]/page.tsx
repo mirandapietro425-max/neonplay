@@ -44,9 +44,46 @@ function gameSummary(game: DetailGame) {
   return summary || `${game.title} é um jogo de ${gameCategory(game).toLocaleLowerCase('pt-BR')}. Consulte a ficha, explore jogos relacionados e abra a versão disponível no acervo do Zap Game.`
 }
 
-function metaDescription(game: DetailGame) {
+function metaDescription(game: DetailGame, label = game.title) {
   const summary = gameSummary(game).replace(/\s+/g, ' ').trim()
-  return summary.length > 158 ? `${summary.slice(0, 155).trimEnd()}…` : summary
+  const prefix = `${label}: `
+  const available = Math.max(24, 158 - prefix.length)
+  const excerpt = summary.length > available
+    ? `${summary.slice(0, available - 1).trimEnd()}…`
+    : summary
+  return `${prefix}${excerpt}`
+}
+
+function normalizeGameTitle(value: string) {
+  return value.normalize('NFKC').replace(/\s+/g, ' ').trim().toLocaleLowerCase('pt-BR')
+}
+
+async function hasDuplicateProviderTitle(game: DetailGame) {
+  let candidates: Array<{ slug: string; title: string }> = []
+  if (game.source === 'gamepix') candidates = await getGamePixGames()
+  else if (game.source === 'gamemonetize') candidates = await getGameMonetizeGames()
+  else if (game.source === 'gamezop') candidates = await getGamezopGames()
+  else return false
+
+  const normalizedTitle = normalizeGameTitle(game.title)
+  return candidates.some((candidate) =>
+    candidate.slug !== game.slug && normalizeGameTitle(candidate.title) === normalizedTitle,
+  )
+}
+
+function providerShortCode(game: DetailGame) {
+  if (!('providerId' in game)) return null
+  const normalized = game.providerId.replace(/[^a-z0-9]/gi, '').toLocaleUpperCase('en-US')
+  return normalized ? normalized.slice(-6) : null
+}
+
+function disambiguatePageTitle(title: string, code: string | null) {
+  if (!code) return title
+  const brand = ' | Zap Game'
+  const withoutBrand = title.endsWith(brand) ? title.slice(0, -brand.length) : title
+  const suffix = ` (${code})`
+  const maxNameLength = 60 - brand.length - suffix.length
+  return `${withoutBrand.slice(0, maxNameLength).trimEnd()}${suffix}${brand}`
 }
 
 function confirmedEditorialText(value?: string) {
@@ -113,8 +150,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const baseTitle = `${game.title} | Zap Game`
   const descriptiveTitle = `${game.title}: jogo de ${gameCategory(game)} | Zap Game`
-  const title = baseTitle.length < 30 && descriptiveTitle.length <= 60 ? descriptiveTitle : baseTitle
-  const description = metaDescription(game)
+  const preferredTitle = baseTitle.length < 30 && descriptiveTitle.length <= 60 ? descriptiveTitle : baseTitle
+  const titleCollision = await hasDuplicateProviderTitle(game)
+  const providerCode = titleCollision ? providerShortCode(game) : null
+  const title = disambiguatePageTitle(preferredTitle, providerCode)
+  const descriptionLabel = providerCode ? `${game.title} (${providerCode})` : game.title
+  const description = metaDescription(game, descriptionLabel)
   const canonical = `/jogos/${game.slug}`
   const image = gameImage(game)
   const indexable = isIndexableGame(game)
