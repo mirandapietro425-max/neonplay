@@ -23,3 +23,14 @@ export function isIndexableGame(game: IndexableGame): boolean {
   }
   return hasDistinctiveGameSummary(game.summary)
 }
+
+/**
+ * Project editorial rule: a numbered category page should have at least one
+ * quarter of a full 48-game page represented by indexable games. This avoids
+ * promoting very sparse tail pages; it does not change visitor access.
+ */
+export const MIN_INDEXABLE_GAMES_PER_CATEGORY_PAGE = 12
+
+export function hasEnoughIndexableGames(games: readonly IndexableGame[]): boolean {
+  return games.filter(isIndexableGame).length >= MIN_INDEXABLE_GAMES_PER_CATEGORY_PAGE
+}
