@@ -5,8 +5,8 @@ import { GuideRecommendationGrid } from '@/components/guide-recommendations'
 import { createPageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Jogos para jogar com amigos: opções locais e online | Zap Game',
-  description: 'Encontre jogos de navegador para duas pessoas no mesmo teclado e aprenda a diferenciar partidas locais de multiplayer pela internet.',
+  title: 'Jogos para jogar com amigos lado a lado | Zap Game',
+  description: 'Veja uma opção com modo local documentado para duas pessoas no mesmo teclado e saiba diferenciar essa experiência do multiplayer remoto.',
   path: '/guias/jogos-para-jogar-com-amigos',
   image: '/brand/guide-friends.webp',
   imageAlt: 'Guia de jogos de navegador para jogar com amigos',
@@ -24,17 +24,10 @@ export default async function FriendsGuide() {
       imageUrl: basketball?.imageUrl,
       label: 'DOIS JOGADORES LOCAIS',
     },
-    {
-      title: 'Fireboy & Watergirl: Forest Temple',
-      href: '/jogos/fireboy-watergirl-forest-temple',
-      reason: 'Puzzle cooperativo concebido para duas pessoas compartilharem um teclado; também pode ser jogado individualmente alternando personagens.',
-      imageUrl: '/brand/games/archive/fireboy_and_watergirl-in-the-forest-temple.webp',
-      label: 'COOPERAÇÃO LOCAL — ARQUIVO',
-    },
   ]
   return <main className="zg-shell"><div className="zg-wrap" style={{ maxWidth: 860, paddingBlock: '3rem' }}>
     <Link href="/guias">← Voltar aos guias</Link>
-    <section className="zg-guide-article-hero" style={{ backgroundImage: "url('/brand/guide-friends.webp')" }}><div><p className="zg-eyebrow">GUIA SOCIAL</p><h1>Jogos para jogar com amigos: opções locais e online</h1><p>Veja duas opções documentadas para jogar lado a lado e aprenda a reconhecer quando uma partida realmente acontece pela internet.</p></div></section>
+    <section className="zg-guide-article-hero" style={{ backgroundImage: "url('/brand/guide-friends.webp')" }}><div><p className="zg-eyebrow">GUIA SOCIAL</p><h1>Jogos para jogar com amigos lado a lado</h1><p>Veja uma opção com modo local documentado para duas pessoas e aprenda a reconhecer quando uma partida realmente acontece pela internet.</p></div></section>
     <article className="zg-guide-article" style={{ lineHeight: 1.8 }}>
       <p className="zg-kicker">GUIA DE CURADORIA</p>
       <p>Antes de combinar uma partida, descubra se cada pessoa vai usar o próprio aparelho ou se vocês precisam estar diante do mesmo computador. Alguns jogos permitem dividir o teclado; outros oferecem salas online; e há títulos que parecem multiplayer, mas descrevem apenas uma pessoa jogando contra personagens do próprio jogo.</p>
