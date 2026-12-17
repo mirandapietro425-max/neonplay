@@ -92,9 +92,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!label) return { title: 'Categoria não encontrada | Zap Game', robots: { index: false, follow: true } }
   const games = (await getCategoryCatalog()).filter((game) => game.category === category).sort(compareCategoryGames)
   const indexableGames = games.filter(isIndexableGame)
-  const title = `Jogos de ${label} online | Zap Game`
+  const title = `Jogos de ${label} online grátis | Zap Game`
   const description = games.length > 0
-    ? `${categoryIntros[category]} Explore ${games.length} ${games.length === 1 ? 'jogo' : 'jogos'} de ${label.toLocaleLowerCase('pt-BR')} no Zap Game.`
+    ? `${categoryIntros[category]} Explore ${games.length} ${games.length === 1 ? 'jogo' : 'jogos'} de ${label.toLocaleLowerCase('pt-BR')} grátis para jogar no navegador no Zap Game.`
     : 'Esta categoria ainda não tem jogos publicados no Zap Game. Explore as opções disponíveis no catálogo de jogos de navegador.'
   const canonical = categoryPageHref(category, 1)
   const imageCategory = category === 'outros' ? 'arcade' : category
@@ -136,7 +136,7 @@ export default async function CategoryPage({ params }: Props) {
     {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: `Jogos de ${label} online | Zap Game`,
+      name: `Jogos de ${label} online grátis | Zap Game`,
       description,
       url: canonical,
       inLanguage: 'pt-BR',
@@ -174,7 +174,7 @@ export default async function CategoryPage({ params }: Props) {
       <section className="zg-category-hero">
         <nav className="zg-breadcrumbs" aria-label="Navegação estrutural"><Link href="/">Início</Link><span aria-hidden="true">/</span><span aria-current="page">{label}</span></nav>
         <p className="zg-kicker">Explore por estilo</p>
-        <h1>Jogos de {label}</h1>
+        <h1>Jogos de {label} online</h1>
         <p>{description}</p>
         <span className="zg-category-count">{games.length} {games.length === 1 ? 'jogo nesta categoria' : 'jogos nesta categoria'}</span>
         {totalPages > 1 && <span className="zg-category-count">Página 1 de {totalPages}</span>}
