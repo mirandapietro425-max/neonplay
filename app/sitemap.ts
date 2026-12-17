@@ -5,7 +5,7 @@ import { CATEGORY_PAGE_SIZE } from '@/components/category-pagination'
 import { getGamePixGames } from '@/lib/gamepix-catalog'
 import { getGameMonetizeGames } from '@/lib/gamemonetize-catalog'
 import { getGamezopGames } from '@/lib/gamezop-catalog'
-import { hasDistinctiveGameSummary, isIndexableGame } from '@/lib/game-seo'
+import { hasDistinctiveGameSummary, hasEnoughIndexableGames, isIndexableGame } from '@/lib/game-seo'
 import { intentGuides } from '@/lib/intent-guides'
 import { SEO_SITE_ORIGIN } from '@/lib/seo'
 
@@ -39,7 +39,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (let page = 2; page <= totalPages; page += 1) {
       const startIndex = (page - 1) * CATEGORY_PAGE_SIZE
       const pageGames = games.slice(startIndex, startIndex + CATEGORY_PAGE_SIZE)
-      if (!pageGames.some(isIndexableGame)) continue
+      if (!hasEnoughIndexableGames(pageGames)) continue
       paginatedCategoryPages.push({
         url: `${siteOrigin}/jogos/categoria/${category}/pagina/${page}`,
         changeFrequency: 'weekly',
