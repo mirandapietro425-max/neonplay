@@ -1,6 +1,6 @@
 # Zap Game – Arcade (Chrome Extension)
 
-Esta pasta documenta a primeira versão da extensão Manifest V3 do Zap Game. O pacote de instalação completo foi gerado separadamente como `zap-game-arcade-chrome.zip`.
+Esta pasta contém a documentação e o manifesto inicial da extensão Manifest V3 do Zap Game. O pacote de instalação completo (`zap-game-arcade-chrome.zip`) é entregue separadamente nesta conversa; o manifesto isolado desta pasta ainda não é suficiente para carregar a extensão. Para testar, extraia o ZIP entregue e carregue a pasta que contém o manifesto completo e os arquivos HTML/CSS/JS.
 
 ## O que faz
 
