@@ -27,7 +27,6 @@ const featuredSlugs = [
   'doodle-jump-flash-remake',
   'bubble-shooter-2',
   'fireboy-watergirl-alt',
-  'doodle-jump-flash-remake',
   'run-3',
   'ben-10-savage-pursuit',
   'sonic-speedway',
