@@ -88,7 +88,7 @@ export default async function CategoryPageNumbered({ params }: Props) {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
       name: title,
-      description: pageDescription,
+      description,
       url: canonical,
       inLanguage: 'pt-BR',
       mainEntity: {
