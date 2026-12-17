@@ -303,6 +303,7 @@ export default async function GamePage({ params }: Props) {
             <h2>{game.title} no acervo Zap Game</h2>
             <p>Esta ficha reúne a descrição e os dados que estão disponíveis na fonte indicada. Crédito, data e assuntos abaixo reproduzem o que informa o serviço de origem; não confirmam, por si só, autoria ou data de lançamento.</p>
             <p>O botão abre a versão disponível em {sourceName}. A disponibilidade e a compatibilidade dependem do serviço externo.</p>
+            {game.source === 'internet-archive' && <p>Este título faz parte do acervo histórico do Zap Game. <Link href="/jogos-classicos-online">Explore outros jogos clássicos e antigos de navegador</Link>.</p>}
           </div>
           <dl className="zg-game-facts">
             <div><dt>Categoria</dt><dd>{categoryHref ? <Link href={categoryHref}>{category}</Link> : category}</dd></div>
