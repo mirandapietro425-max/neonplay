@@ -2,16 +2,14 @@
 
 import Script from 'next/script'
 import { usePathname } from 'next/navigation'
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 
 const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
 
 export function GoogleAnalytics() {
   const pathname = usePathname()
-  const initialPathname = useRef(pathname)
-
   useEffect(() => {
-    if (!measurementId || initialPathname.current === pathname) return
+    if (!measurementId || !pathname) return
     if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
       window.gtag('event', 'page_view', {
         page_path: pathname,
@@ -32,7 +30,7 @@ export function GoogleAnalytics() {
           function gtag(){window.dataLayer.push(arguments);}
           window.gtag = gtag;
           gtag('js', new Date());
-          gtag('config', '${measurementId}', { anonymize_ip: true });
+          gtag('config', '${measurementId}', { anonymize_ip: true, send_page_view: false });
         `}
       </Script>
     </>

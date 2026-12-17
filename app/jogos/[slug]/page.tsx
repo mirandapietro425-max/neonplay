@@ -19,6 +19,7 @@ import { RecentGames } from '@/components/recent-games'
 import { FavoriteGameButton } from '@/components/favorite-game-button'
 import { AdsenseSlot } from '@/components/adsense-slot'
 import { ShareGameButtons } from '@/components/share-game-buttons'
+import { GameDetailAnalytics } from '@/components/game-detail-analytics'
 
 const siteOrigin = 'https://www.zapgame.com.br'
 type Props = { params: Promise<{ slug: string }> }
@@ -256,6 +257,7 @@ export default async function GamePage({ params }: Props) {
   const safeJsonLd = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c')
 
   return <main className="zg-shell zg-detail-shell">
+    <GameDetailAnalytics gameSlug={game.slug} gameTitle={game.title} gameCategory={game.category} gameSource={game.source} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(structuredData) }} />
     <div className="zg-wrap">
       <header className="zg-topbar">
@@ -280,11 +282,11 @@ export default async function GamePage({ params }: Props) {
             <p className="zg-kicker">{summaryAttribution}</p>
             <div className="zg-detail-tags">{categoryHref ? <Link href={categoryHref}>{category}</Link> : <span>{category}</span>}<span>Fonte: {sourceName}</span></div>
             <div className="zg-detail-actions">
-              <TrackedPlayLink className="zg-primary-btn zg-detail-primary" href={game.launchUrl} target="_blank" rel="noopener noreferrer" aria-label={`Jogar agora: ${game.title}. Abre em uma nova aba no ${sourceName}.`} gameSlug={game.slug} gameSource={game.source} gameTitle={game.title}>Jogar agora<span aria-hidden="true">↗</span></TrackedPlayLink>
+              <TrackedPlayLink className="zg-primary-btn zg-detail-primary" href={game.launchUrl} target="_blank" rel="noopener noreferrer" aria-label={`Jogar agora: ${game.title}. Abre em uma nova aba no ${sourceName}.`} gameSlug={game.slug} gameSource={game.source} gameTitle={game.title} gameCategory={game.category}>Jogar agora<span aria-hidden="true">↗</span></TrackedPlayLink>
               {hasDistinctSource ? <a className="zg-secondary-btn" href={game.sourceUrl} target="_blank" rel="noopener noreferrer">Ver registro da fonte</a> : <span className="zg-secondary-btn" aria-label={`Fonte: ${sourceName}`}>Fonte: {sourceName}</span>}
             </div>
             <FavoriteGameButton slug={game.slug} title={game.title} category={category} image={image} gameSource={game.source} />
-            <ShareGameButtons title={game.title} slug={game.slug} />
+            <ShareGameButtons title={game.title} slug={game.slug} category={game.category} source={game.source} />
             <p className="zg-play-reassurance"><span aria-hidden="true">↗</span>{playHint}</p>
           </div>
           <figure className="zg-detail-cover"><img src={image} alt={`Capa de ${game.title}`} width="640" height="432" fetchPriority="high" decoding="async" /><figcaption>Imagem de referência de {game.title}</figcaption></figure>
@@ -346,7 +348,7 @@ export default async function GamePage({ params }: Props) {
 
         <div className="zg-mobile-playbar" aria-label="Ação principal do jogo">
           <div><strong>Pronto para jogar?</strong><small>{game.title}</small></div>
-          <TrackedPlayLink className="zg-primary-btn" href={game.launchUrl} target="_blank" rel="noopener noreferrer" aria-label={`Jogar agora: ${game.title}. Abre em uma nova aba no ${sourceName}.`} gameSlug={game.slug} gameSource={game.source} gameTitle={game.title} ctaPosition="mobile_sticky">Jogar agora<span aria-hidden="true">↗</span></TrackedPlayLink>
+          <TrackedPlayLink className="zg-primary-btn" href={game.launchUrl} target="_blank" rel="noopener noreferrer" aria-label={`Jogar agora: ${game.title}. Abre em uma nova aba no ${sourceName}.`} gameSlug={game.slug} gameSource={game.source} gameTitle={game.title} gameCategory={game.category} ctaPosition="mobile_sticky">Jogar agora<span aria-hidden="true">↗</span></TrackedPlayLink>
         </div>
 
         <div className="zg-detail-back"><Link href="/">← Voltar para todos os jogos</Link>{categoryHref && <Link href={categoryHref}>Explorar categoria {category} →</Link>}</div>

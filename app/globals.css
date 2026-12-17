@@ -126,6 +126,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .zg-searchbox:focus-within { border-color: rgba(101,240,180,.65); box-shadow: 0 0 0 4px rgba(101,240,180,.08); }
 .zg-searchbox input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--fg); font-size: 13px; }
 .zg-searchbox input::placeholder { color: #858ca4; }
+.zg-catalog-actions { display: flex; align-items: center; gap: 9px; }
+.zg-surprise-button { min-height: 48px; padding: 0 14px; border: 1px solid rgba(255,111,186,.35); border-radius: 14px; background: rgba(255,111,186,.08); color: #ffd9ea; font-size: 12px; font-weight: 800; white-space: nowrap; transition: transform .2s, border-color .2s, background .2s; }
+.zg-surprise-button:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--pink); background: rgba(255,111,186,.16); }
+.zg-surprise-button:disabled { cursor: not-allowed; opacity: .45; }
 .zg-category-row { display: flex; gap: 9px; overflow-x: auto; scrollbar-width: none; padding: 3px 2px 18px; }
 .zg-category-row::-webkit-scrollbar { display: none; }
 .zg-filter { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border: 1px solid rgba(176,190,255,.12); border-radius: 999px; background: rgba(20,24,42,.8); color: #bbc1d4; font-size: 12px; transition: color .18s, border .18s, background .18s, transform .18s; }
@@ -155,6 +159,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .zg-discovery-secondary .zg-mini-card { min-height: 92px; padding: 14px; border: 1px solid rgba(176,190,255,.12); border-radius: 14px; background: linear-gradient(145deg, rgba(30,36,61,.82), rgba(16,20,36,.72)); transition: transform .2s, border-color .2s, background .2s; }
 .zg-discovery-secondary .zg-mini-card:hover { transform: translateY(-3px); border-color: rgba(255,111,186,.45); background: linear-gradient(145deg, rgba(45,37,68,.9), rgba(18,22,40,.82)); }
 .zg-discovery-secondary .zg-mini-card small { color: #969db3; font: 10px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+.zg-recent-shelf { margin: 48px 0 -20px; padding: 21px 23px 23px; border: 1px solid rgba(101,240,180,.18); border-radius: 22px; background: linear-gradient(115deg, rgba(19,35,40,.9), rgba(20,23,40,.92)); }
+.zg-recent-shelf .zg-section-head { margin-bottom: 16px; }
+.zg-shelf-actions { display: flex; align-items: center; gap: 12px; }
+.zg-shelf-note { color: #8e9dff; font: 10px var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+.zg-shelf-actions button { border: 0; padding: 4px 0; background: transparent; color: #aeb6c9; font: 10px var(--mono); text-decoration: underline; text-underline-offset: 3px; }
+.zg-shelf-actions button:hover { color: var(--green); }
+.zg-recent-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.zg-recent-card { min-width: 0; display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; gap: 11px; padding: 9px; border: 1px solid rgba(176,190,255,.13); border-radius: 14px; background: rgba(8,12,25,.36); text-decoration: none; transition: transform .2s, border-color .2s, background .2s; }
+.zg-recent-card:hover { transform: translateY(-2px); border-color: rgba(101,240,180,.5); background: rgba(8,12,25,.62); }
+.zg-recent-card img { width: 58px; height: 48px; border-radius: 9px; object-fit: cover; background: #252a40; }
+.zg-recent-card span { min-width: 0; display: grid; gap: 4px; }
+.zg-recent-card strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.zg-recent-card small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #929bb3; font: 9px var(--mono); text-transform: uppercase; }
+.zg-recent-card b { color: var(--green); font-size: 16px; }
 .zg-ad-slot { min-height: 280px; margin: 26px 0 25px; padding: 11px 14px 9px; border-top: 1px solid rgba(176,190,255,.12); border-bottom: 1px solid rgba(176,190,255,.12); color: #7f879c; }
 .zg-ad-slot > span { display: block; margin-bottom: 8px; font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
 
@@ -181,6 +199,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .zg-empty img { width: 160px; margin-bottom: 12px; }
 .zg-empty h3 { font-size: 21px; margin: 0 0 6px; }
 .zg-empty p { color: var(--muted); margin: 0 0 18px; font-size: 13px; }
+.zg-empty-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.zg-empty-category { padding: 8px 11px; border: 1px solid rgba(101,240,180,.25); border-radius: 999px; background: rgba(101,240,180,.06); color: var(--green); font: 10px var(--mono); text-transform: uppercase; }
+.zg-empty-category:hover { border-color: var(--green); background: rgba(101,240,180,.14); }
 
 .zg-promo { margin: 72px 0 58px; display: grid; grid-template-columns: 1fr .8fr; align-items: center; min-height: 270px; position: relative; background: linear-gradient(100deg, rgba(22,25,43,.98), rgba(27,21,44,.8)), url('/brand/brand-promo-banner.svg') center / cover; border: 1px solid rgba(255,255,255,.11); border-radius: 24px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,.2); }
 .zg-promo > div:first-child { padding: 38px 46px; position: relative; z-index: 1; }
@@ -230,7 +251,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .zg-hero-aside { position: absolute; top: 15px; right: 14px; margin: 0; font-size: 8px; padding: 8px 10px; }
   .zg-section { padding-top: 49px; }
   .zg-section-head { align-items: flex-start; flex-direction: column; gap: 16px; }
+  .zg-catalog-actions { width: 100%; align-items: stretch; flex-direction: column; }
   .zg-searchbox { width: 100%; }
+  .zg-surprise-button { width: 100%; }
   .zg-category-row { margin-right: -17px; padding-right: 17px; }
   .zg-game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .zg-game-thumb { aspect-ratio: 1.28; }
@@ -238,6 +261,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .zg-game-info strong { font-size: 13px; }
   .zg-play-mark { width: 31px; height: 31px; }
   .zg-discovery { padding: 16px; border-radius: 18px; }
+  .zg-recent-shelf { margin: 36px 0 -20px; padding: 16px; border-radius: 18px; }
+  .zg-recent-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+  .zg-recent-card { grid-template-columns: 46px minmax(0, 1fr); gap: 8px; }
+  .zg-recent-card img { width: 46px; height: 42px; }
+  .zg-recent-card b { display: none; }
   .zg-discovery-head { align-items: flex-start; }
   .zg-discovery-head h3 { font-size: 20px; }
   .zg-discovery-head > span { font-size: 8px; text-align: right; }

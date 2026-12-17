@@ -34,11 +34,14 @@ export function TrackedGameLink({
       href={href}
       className={className}
       aria-label={ariaLabel}
-      onClick={() => trackGameEvent('game_open', {
+      onClick={() => trackGameEvent('select_content', {
+        content_type: 'game',
+        content_id: gameSlug,
         game_slug: gameSlug,
         game_title: gameTitle,
         game_source: gameSource,
         game_category: gameCategory,
+        page_type: 'category',
         source_page_type: 'category',
         source_category: sourceCategory,
         placement,

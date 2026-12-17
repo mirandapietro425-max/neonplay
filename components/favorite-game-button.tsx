@@ -55,10 +55,12 @@ export function FavoriteGameButton({ slug, title, category, image, gameSource }:
       : [{ slug, title, category, image }, ...favorites.filter((game) => game.slug !== slug)]
     writeFavorites(nextFavorites)
     setIsFavorite(!isFavorite)
-    trackGameEvent(isFavorite ? 'favorite_remove' : 'favorite_add', {
+    trackGameEvent(isFavorite ? 'remove_from_favorites' : 'add_to_favorites', {
+      game_id: slug,
       game_slug: slug,
       game_source: gameSource,
       game_title: title,
+      game_category: category,
     })
   }
 

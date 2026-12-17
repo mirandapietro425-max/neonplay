@@ -2,6 +2,7 @@
 
 import useSWR from 'swr'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { ArrowDown, ArrowUpRight, Search } from 'lucide-react'
 import { trackGameEvent } from '@/components/analytics-events'
 import {
@@ -13,6 +14,7 @@ import {
 import { gamePixEditorial } from '@/lib/gamepix-editorial'
 import { MonetizePanel } from '@/components/monetize-panel'
 import { AdsenseSlot } from '@/components/adsense-slot'
+import { RecentGamesShelf } from '@/components/recent-games-shelf'
 
 type GamePixGame = {
   id: string
@@ -63,6 +65,7 @@ function searchableGameText(game: Game) {
 }
 
 export default function Page({ initialGames }: HomeClientProps) {
+  const router = useRouter()
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('todos')
   const [source, setSource] = useState<'todos' | 'gamepix' | 'gamemonetize' | 'gamezop'>('todos')
@@ -122,11 +125,47 @@ export default function Page({ initialGames }: HomeClientProps) {
     ...filtered.filter(isGamezop).slice(0, 3),
   ], [filtered])
 
+  const surpriseGame = useMemo(() => {
+    const candidates = filtered.length ? filtered : allGames
+    return candidates.length ? candidates[Math.floor(Math.random() * candidates.length)] : null
+  }, [allGames, filtered])
+
+  useEffect(() => {
+    const query = search.trim()
+    if (query.length < 2) return
+    const timer = window.setTimeout(() => {
+      trackGameEvent('search', {
+        search_term: query,
+        result_count: filtered.length,
+        category_filter: category,
+        source_filter: source,
+      })
+    }, 700)
+    return () => window.clearTimeout(timer)
+  }, [category, filtered.length, search, source])
+
+  const openSurpriseGame = () => {
+    if (!surpriseGame) return
+    trackGameEvent('surprise_game_click', {
+      content_type: 'game',
+      content_id: surpriseGame.slug,
+      game_slug: surpriseGame.slug,
+      game_source: surpriseGame.source,
+      game_category: surpriseGame.category,
+      placement: 'home_surprise_button',
+    })
+    router.push(`/jogos/${surpriseGame.slug}`)
+  }
+
   const trackGameOpen = (game: Game, placement: string) => {
-    trackGameEvent('game_open', {
+    trackGameEvent('select_content', {
+      content_type: 'game',
+      content_id: game.slug,
       game_slug: game.slug,
       game_source: game.source,
       game_title: game.title,
+      game_category: game.category,
+      source_page_type: 'home_catalog',
       placement,
     })
   }
@@ -150,7 +189,7 @@ export default function Page({ initialGames }: HomeClientProps) {
       <div className="zg-hero-copy">
         <div className="zg-eyebrow">Jogos de navegador · sem instalação</div>
         <h1>Clássicos direto no navegador.<br /><span>Sem baixar nada.</span></h1>
-        <p>Jogos para jogar online no PC ou celular. Encontre uma partida rápida, um arcade conhecido ou uma nova obsessão.</p>
+        <p>Escolha uma partida rápida, um arcade conhecido ou uma nova obsessão. Jogue no PC ou celular, sem instalar nada.</p>
         <div className="zg-hero-actions">
           <button className="zg-primary-btn" onClick={scrollToCatalog}>Jogar agora <ArrowDown size={16} /></button>
           <a className="zg-hero-secondary" href="#catalogo">Ver todo o catálogo <ArrowUpRight size={15} /></a>
@@ -176,10 +215,12 @@ export default function Page({ initialGames }: HomeClientProps) {
       </div>
     </section>
 
+    <RecentGamesShelf />
+
     <section className="zg-section" id="catalogo">
       <div className="zg-section-head">
         <div><p className="zg-kicker">Comece por aqui</p><h2>Encontre seu próximo jogo.</h2></div>
-        <label className="zg-searchbox"><Search size={17} /><input ref={searchRef} type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Busque por título ou categoria" aria-label="Buscar jogo pelo título ou categoria" /></label>
+        <div className="zg-catalog-actions"><label className="zg-searchbox"><Search size={17} /><input ref={searchRef} type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Busque por título ou categoria" aria-label="Buscar jogo pelo título ou categoria" /></label><button type="button" className="zg-surprise-button" onClick={openSurpriseGame} disabled={!surpriseGame}>Surpreenda-me <span aria-hidden="true">↗</span></button></div>
       </div>
 
       <div className="zg-category-row" id="categorias" role="group" aria-label="Filtrar jogos por categoria ou parceiro">
@@ -228,7 +269,7 @@ export default function Page({ initialGames }: HomeClientProps) {
           <div className="zg-game-info"><strong>{game.title}</strong><small>{names[game.category] ?? game.category}</small><span className="zg-card-cta">Ver ficha e jogar <span aria-hidden="true">↗</span></span></div>
         </a>)}</div>
         {visibleGames.length < filtered.length && <div className="zg-load-more"><button className="zg-load-more-btn" onClick={() => setVisibleCount((current) => Math.min(current + 24, filtered.length))}>Carregar mais jogos <span>({filtered.length - visibleGames.length} restantes)</span></button></div>}
-      </> : <div className="zg-empty"><img src="/brand/brand-empty-library.svg" alt="" /><h3>Nenhum jogo por aqui.</h3><p>Tente outro título ou limpe os filtros.</p><button type="button" className="zg-reset" onClick={clearFilters}>Limpar filtros</button></div>}
+      </> : <div className="zg-empty"><img src="/brand/brand-empty-library.svg" alt="" /><h3>Nenhum jogo por aqui.</h3><p>Tente outro título ou explore uma categoria.</p><div className="zg-empty-actions"><button type="button" className="zg-reset" onClick={clearFilters}>Limpar filtros</button>{categories.slice(0, 4).map((item) => <button key={`empty-${item.id}`} type="button" className="zg-empty-category" onClick={() => { setSearch(''); setSource('todos'); setCategory(item.id) }}>{names[item.id] ?? item.id}</button>)}</div></div>}
     </section>
 
     <MonetizePanel />
