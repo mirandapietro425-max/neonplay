@@ -203,7 +203,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .zg-play-mark { position: absolute; right: 11px; bottom: 11px; z-index: 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: #10151a; background: var(--green); opacity: .95; box-shadow: 0 4px 16px rgba(0,0,0,.25), 0 0 20px rgba(101,240,180,.18); transition: transform .2s, box-shadow .2s; }
 .zg-game-card:hover .zg-play-mark { transform: scale(1.08); box-shadow: 0 0 0 5px rgba(101,240,180,.16); }
 .zg-game-info { min-height: 72px; padding: 13px 14px 14px; display: flex; flex-direction: column; gap: 5px; background: linear-gradient(180deg, rgba(255,255,255,.018), transparent); }
-.zg-game-info strong { font-size: 14px; letter-spacing: -.015em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zg-game-info h3 { margin: 0; font-weight: 700; line-height: inherit; font-size: 14px; letter-spacing: -.015em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .zg-game-info small { color: #979db2; font: 10px var(--mono); text-transform: uppercase; letter-spacing: .09em; }
 .zg-card-cta { display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; color: var(--green); font: 600 10px var(--mono); letter-spacing: .02em; }
 .zg-card-cta span { font-size: 13px; transition: transform .2s; }
@@ -277,7 +277,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .zg-game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .zg-game-thumb { aspect-ratio: 1.28; }
   .zg-game-info { min-height: 64px; padding: 10px 11px 12px; }
-  .zg-game-info strong { font-size: 13px; }
+  .zg-game-info h3 { font-size: 13px; }
   .zg-play-mark { width: 31px; height: 31px; }
   .zg-discovery { padding: 16px; border-radius: 18px; }
   .zg-recent-shelf { margin: 36px 0 -20px; padding: 16px; border-radius: 18px; }
