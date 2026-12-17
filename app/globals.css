@@ -144,7 +144,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .zg-source-status, .zg-catalog-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 15px 0 14px; }
 .zg-sort { display: flex; align-items: center; gap: 9px; color: var(--muted); font: 500 11px var(--mono); white-space: nowrap; }
 .zg-sort select { appearance: none; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--fg); padding: 9px 30px 9px 13px; font: 500 12px var(--sans); }
-.zg-result-line { min-height: 34px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; color: #9299b0; font: 10px var(--mono); text-transform: uppercase; letter-spacing: .09em; }
+.zg-result-line { min-height: 34px; font-size: 11px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; color: #9299b0; font: 11px var(--mono); text-transform: uppercase; letter-spacing: .09em; }
 .zg-result-line span + span { color: var(--green); padding-left: 12px; border-left: 1px solid var(--border); }
 .zg-source-status { justify-content: flex-end; min-height: 24px; color: var(--muted); font-size: 12px; }
 .zg-source-error { margin: 0 0 8px; padding: 11px 13px; display: flex; justify-content: space-between; border: 1px solid rgba(255,111,186,.28); border-radius: 12px; color: #f2b6d4; background: rgba(255,111,186,.08); font-size: 12px; }
@@ -164,6 +164,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .zg-discovery-secondary .zg-mini-card { min-height: 92px; padding: 14px; border: 1px solid rgba(176,190,255,.12); border-radius: 14px; background: linear-gradient(145deg, rgba(30,36,61,.82), rgba(16,20,36,.72)); transition: transform .2s, border-color .2s, background .2s; }
 .zg-discovery-secondary .zg-mini-card:hover { transform: translateY(-3px); border-color: rgba(255,111,186,.45); background: linear-gradient(145deg, rgba(45,37,68,.9), rgba(18,22,40,.82)); }
 .zg-discovery-secondary .zg-mini-card small { color: #969db3; font: 10px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+.zg-recent-shelf { margin: 48px 0 -20px; padding: 21px 23px 23px; border: 1px solid rgba(101,240,180,.18); border-radius: 22px; background: linear-gradient(115deg, rgba(19,35,40,.9), rgba(20,23,40,.92)); }
+.zg-recent-shelf .zg-section-head { margin-bottom: 16px; }
+.zg-shelf-actions { display: flex; align-items: center; gap: 12px; }
+.zg-shelf-note { color: #aeb6c9; font: 11px var(--mono); letter-spacing: .03em; }
+.zg-shelf-actions button { border: 0; padding: 4px 0; background: transparent; color: #aeb6c9; font: 11px var(--mono); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.zg-shelf-actions button:hover { color: var(--green); }
+.zg-recent-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.zg-recent-card { min-width: 0; display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; gap: 11px; padding: 9px; border: 1px solid rgba(176,190,255,.13); border-radius: 14px; background: rgba(8,12,25,.36); color: var(--fg); text-decoration: none; transition: transform .2s, border-color .2s, background .2s; }
+.zg-recent-card:hover { transform: translateY(-2px); border-color: rgba(101,240,180,.5); background: rgba(8,12,25,.62); }
+.zg-recent-card img { width: 58px; height: 48px; border-radius: 9px; object-fit: cover; background: #252a40; }
+.zg-recent-card > span { min-width: 0; display: grid; gap: 4px; }
+.zg-recent-card strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.zg-recent-card small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #929bb3; font: 10px var(--mono); text-transform: uppercase; }
+.zg-recent-card b { color: var(--green); font-size: 16px; }
 .zg-ad-slot { min-height: 280px; margin: 26px 0 25px; padding: 11px 14px 9px; border-top: 1px solid rgba(176,190,255,.12); border-bottom: 1px solid rgba(176,190,255,.12); color: #7f879c; }
 .zg-ad-slot > span { display: block; margin-bottom: 8px; font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
 .zg-ad-slot-pending { min-height: 0; height: 0; margin: 0; padding: 0; overflow: hidden; border: 0; }
@@ -266,6 +280,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .zg-game-info strong { font-size: 13px; }
   .zg-play-mark { width: 31px; height: 31px; }
   .zg-discovery { padding: 16px; border-radius: 18px; }
+  .zg-recent-shelf { margin: 36px 0 -20px; padding: 16px; border-radius: 18px; }
+  .zg-recent-grid { grid-template-columns: 1fr 1fr; gap: 9px; }
+  .zg-recent-card { grid-template-columns: 46px minmax(0, 1fr); gap: 8px; }
+  .zg-recent-card img { width: 46px; height: 42px; }
+  .zg-recent-card b { display: none; }
   .zg-discovery-head { align-items: flex-start; }
   .zg-discovery-head h3 { font-size: 20px; }
   .zg-discovery-head > span { font-size: 8px; text-align: right; }

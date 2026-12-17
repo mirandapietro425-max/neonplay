@@ -98,7 +98,7 @@ export default function Page({ initialGames }: HomeClientProps) {
     const handleSearchShortcut = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null
       const isTyping = target?.tagName === 'INPUT' || target?.tagName === 'TEXTAREA' || target?.isContentEditable
-      if (event.key === '/' && !isTyping) {
+      if (event.key === '/' && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey && !isTyping) {
         event.preventDefault()
         searchRef.current?.focus()
       }
@@ -190,22 +190,14 @@ export default function Page({ initialGames }: HomeClientProps) {
     ...filtered.filter(isGamezop).slice(0, 3),
   ], [filtered])
 
-  const surpriseGame = useMemo(() => {
-    const candidates = filtered.length ? filtered : allGames
-    return candidates.length ? candidates[Math.floor(Math.random() * candidates.length)] : null
-  }, [allGames, filtered])
-
-  useEffect(() => {
-    const query = search.trim()
-    if (query.length < 2) return
-    const timer = window.setTimeout(() => trackGameEvent('search', { search_term: query, result_count: filtered.length, category_filter: category, source_filter: source }), 700)
-    return () => window.clearTimeout(timer)
-  }, [category, filtered.length, search, source])
-
   const openSurpriseGame = () => {
-    if (!surpriseGame) return
-    trackGameEvent('surprise_game_click', { content_type: 'game', content_id: surpriseGame.slug, game_slug: surpriseGame.slug, game_source: surpriseGame.source, game_category: surpriseGame.category, placement: 'home_surprise_button' })
-    router.push(`/jogos/${surpriseGame.slug}`)
+    if (!filtered.length) {
+      trackGameEvent('surprise_game_unavailable', { reason: 'no_filtered_results', category_filter: category, source_filter: source })
+      return
+    }
+    const game = filtered[Math.floor(Math.random() * filtered.length)]
+    trackGameEvent('surprise_game_click', { content_type: 'game', content_id: game.slug, game_slug: game.slug, game_source: game.source, game_category: game.category, placement: 'home_surprise_button' })
+    router.push(`/jogos/${game.slug}`)
   }
 
   const trackGameOpen = (game: Game, placement: string) => {
@@ -242,7 +234,7 @@ export default function Page({ initialGames }: HomeClientProps) {
         <h1>Jogue agora.<br /><span>Descubra algo novo.</span></h1>
         <p>Um catálogo curado de jogos online grátis para jogar no PC ou celular, sem baixar nada. Encontre uma partida rápida, um arcade conhecido ou sua próxima obsessão.</p>
         <div className="zg-hero-actions">
-          <button className="zg-primary-btn" onClick={scrollToCatalog}>Jogar agora <ArrowDown size={16} /></button>
+          <button className="zg-primary-btn" onClick={scrollToCatalog}>Explorar jogos <ArrowDown size={16} /></button>
           <a className="zg-hero-secondary" href="#catalogo">Ver todo o catálogo <ArrowUpRight size={15} /></a>
         </div>
         <ul className="zg-hero-trust" aria-label="Características do Zap Game"><li>Grátis</li><li>Sem instalação</li><li>PC e celular</li></ul>
@@ -268,10 +260,10 @@ export default function Page({ initialGames }: HomeClientProps) {
 
     <RecentGamesShelf />
 
-    <section className="zg-section" id="catalogo" ref={catalogRef} tabIndex={-1} aria-busy={providerLoading}>
+    <section className="zg-section" id="catalogo" ref={catalogRef} tabIndex={-1} aria-busy={providerLoading}><p className="zg-sr-only" role="status" aria-live="polite">{providerLoading ? 'Carregando jogos de outros catálogos.' : error ? 'Não foi possível atualizar o catálogo remoto. Os jogos disponíveis continuam acessíveis.' : ''}</p>
       <div className="zg-section-head">
         <div><p className="zg-kicker">Comece por aqui</p><h2>Encontre seu próximo jogo online.</h2></div>
-        <div className="zg-catalog-actions"><label className="zg-searchbox"><Search size={17} /><input ref={searchRef} type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Busque por título ou categoria" aria-label="Buscar jogo pelo título ou categoria" /><kbd>/</kbd></label><button type="button" className="zg-surprise-button" onClick={openSurpriseGame} disabled={!surpriseGame}>Surpreenda-me <span aria-hidden="true">↗</span></button></div>
+        <div className="zg-catalog-actions"><label className="zg-searchbox"><Search size={17} /><input ref={searchRef} type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Busque por título ou categoria" aria-label="Buscar jogo pelo título ou categoria" /><kbd>/</kbd></label><button type="button" className="zg-surprise-button" onClick={openSurpriseGame} aria-describedby="surprise-help">Surpreenda-me <span aria-hidden="true">↗</span></button><span id="surprise-help" className="zg-sr-only" role="status" aria-live="polite">{filtered.length ? `${filtered.length.toLocaleString('pt-BR')} jogos disponíveis para sortear.` : 'Não há jogos com esses filtros. Limpe os filtros para sortear.'}</span></div>
       </div>
 
       <div className="zg-category-row" id="categorias" role="group" aria-label="Filtrar jogos por categoria ou parceiro">
