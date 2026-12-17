@@ -37,7 +37,7 @@ export default function ComparisonPage() {
     <article className="zg-guide-article" style={{ lineHeight: 1.75 }}>
       <p className="zg-kicker">RECURSO EDITORIAL ZAP GAME</p>
       <p style={{ maxWidth: 800, fontSize: '1.1rem' }}>Compare jogos de navegador por proposta, categoria, tipo de sessão, multiplayer e origem. Este recurso organiza 12 títulos com curadoria editorial própria e separa informações do parceiro de classificações feitas pelo Zap Game.</p>
-      <p><strong>Última revisão geral:</strong> {lastReviewed}. <strong>Campos de multiplayer rechecados:</strong> 17 de dezembro de 2026. A disponibilidade e os recursos podem mudar conforme a versão oferecida pelo GamePix.</p>
+      <p><strong>Última revisão geral:</strong> {lastReviewed}. <strong>Campos de sessão e multiplayer rechecados:</strong> 17 de dezembro de 2026. A disponibilidade e os recursos podem mudar conforme a versão oferecida pelo GamePix.</p>
 
       <h2>Como este comparativo foi feito</h2>
       <p>Os títulos foram selecionados entre as fichas GamePix que receberam curadoria original do Zap Game. A categoria e a origem vêm do catálogo parceiro. “Melhor para” e “tipo de sessão” são classificações editoriais para ajudar na escolha, não avaliações oficiais. A coluna multiplayer diferencia o modo local documentado, a categoria do parceiro sem detalhes de conexão e a ausência de informação sobre uma partida entre pessoas. Celular e PC fraco permanecem “a confirmar” até existir um teste documentado.</p>
