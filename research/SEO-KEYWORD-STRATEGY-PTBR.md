@@ -56,3 +56,18 @@ O Google informa que a metatag `keywords` não é usada na classificação e ale
 ## Critério adicional de qualidade das fichas
 
 A regra interna de indexabilidade agora exige uma descrição específica com pelo menos 60 caracteres, além de rejeitar os textos genéricos de fallback do acervo. Esse limite é um filtro editorial do Zap Game, não uma exigência de tamanho do Google. Descrições curtas não são promovidas para o índice até receberem contexto útil. Foram acrescentadas descrições editoriais próprias, baseadas em fontes públicas, para Super Smash Flash 2, Bloons TD, Age of War 2, Jacksmith e Doodle Jump (Flash Remake); a origem editorial é identificada na ficha.
+
+
+## Ajustes técnicos e editoriais — 17/12/2026
+
+- A página inicial concentra a intenção ampla de jogos online grátis; `/jogos-online-gratis` foi reposicionada para buscas por dispositivo e compatibilidade (PC, notebook, tablet e celular).
+- A rota `/guias/qual-jogo-escolher` possui metadados próprios para o quiz.
+- A página de status da integração GameMonetize permanece acessível, mas usa `noindex` e foi removida do sitemap por não ser uma página editorial de destino.
+- As introduções das categorias agora descrevem os tipos de jogos disponíveis no catálogo atual, sem afirmar que todos os títulos são históricos ou preservados.
+- As fichas acrescentam o título à meta description. Quando o feed contém títulos repetidos, o metadado usa um código curto do provedor para distinguir as páginas; descrições de feed muito curtas recebem contexto factual sobre a ficha e sua origem, sem inventar mecânicas.
+- A atualização do sitemap foi alinhada à janela de cache de uma hora dos feeds parceiros.
+- Foi adicionado um workflow de CI que executa instalação, build de produção e verificação TypeScript em cada push para `main`.
+
+### Última auditoria pública anterior a estas correções
+
+A execução do monitor em **16/12/2026** percorreu 1.726 URLs do sitemap e verificou 1.728 páginas, incluindo 11 categorias. Não reportou erros HTTP, canonical ou robots nessa execução; os problemas foram 10 grupos de metadados duplicados e 71 avisos de meta descriptions abaixo de 50 caracteres. As correções de geração de metadados foram gravadas em `main` em 17/12/2026. A auditoria diária seguinte e a publicação da Vercel ainda são necessárias para confirmar o resultado no domínio público.
