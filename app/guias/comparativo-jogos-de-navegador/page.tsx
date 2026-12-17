@@ -53,7 +53,7 @@ export default function ComparisonPage() {
       </div>
 
       <h2>Como interpretar a tabela</h2>
-      <p>“Indicado pelo parceiro” não significa que o Zap Game testou o modo multiplayer. “A confirmar” significa que ainda não publicamos uma afirmação de compatibilidade para evitar promessas que dependem do navegador, do aparelho, da conexão ou de atualizações do serviço externo.</p>
+      <p>“Local” identifica um modo documentado para duas pessoas no mesmo teclado; não significa uma sala pela internet. “Formato não detalhado” indica que o parceiro usa uma etiqueta de dois jogadores, mas não explica como os participantes entram na mesma partida. “Conexão entre jogadores não descrita” significa que a página consultada não confirma esse recurso. Compatibilidade móvel e desempenho em PC continuam “a confirmar” até existir teste documentado.</p>
       <p>Use os guias para refinar a escolha: <Link href="/guias/tema/jogos-de-navegador-no-celular">jogos no celular</Link>, <Link href="/guias/tema/jogos-leves-para-pc-fraco">jogos para PC fraco</Link>, <Link href="/guias/tema/jogos-multiplayer-para-amigos">multiplayer para amigos</Link> e <Link href="/guias/tema/jogos-de-esporte-no-navegador">jogos de esporte</Link>.</p>
 
       <h2>Perguntas frequentes</h2>
