@@ -5,7 +5,7 @@ import { createPageMetadata, SEO_SITE_ORIGIN } from '@/lib/seo'
 
 export const metadata: Metadata = createPageMetadata({
   title: 'Qual jogo escolher? Quiz de jogos de navegador | Zap Game',
-  description: 'Responda a três perguntas sobre ritmo, companhia e estilo para encontrar jogos de navegador que combinam com seu momento. Veja os critérios da curadoria e confira cada ficha antes de jogar.',
+  description: 'Responda a três perguntas sobre ritmo, companhia e estilo e encontre jogos de navegador que combinam com seu momento.',
   path: '/guias/qual-jogo-escolher',
   image: '/brand/guide-quiz.webp',
   imageAlt: 'Quiz editorial para escolher jogos de navegador no Zap Game',
