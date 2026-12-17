@@ -85,3 +85,5 @@ A revisão de SERP encontrou resultados distintos para “jogos de dois jogadore
 
 
 A revisão de **17/12/2026** para o cluster “jogos de navegador para celular” foi implementada no guia existente, sem criar URL concorrente. A página agora diferencia suporte mobile informado pelo parceiro de controles táteis explicitamente documentados e explica que o modo local de Basketball Stars usa teclado compartilhado. Evidências e fontes estão em [`SEO-SERP-RESEARCH-PTBR-2026-12.md` — seção 8](./SEO-SERP-RESEARCH-PTBR-2026-12.md#8-guia-de-jogos-de-navegador-para-celular-compatibilidade-e-controles-17122026).
+
+A revisão de 17/12/2026 também separou a versão de Bubble Shooter atribuída a Ilion Dynamics do registro sem descrição útil. A ficha indexável recebeu título e descrição específicos, mantendo o slug público antigo; a entrada sem identidade suficiente continua fora do índice. Evidências e decisão: [`SEO-SERP-RESEARCH-PTBR-2026-12.md` — seção 9](./SEO-SERP-RESEARCH-PTBR-2026-12.md#9-bubble-shooter-diferenciar-o-registro-util-sem-criar-duas-paginas-concorrentes-17122026).
