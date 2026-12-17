@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { catalogGames, categoryLabels } from '@/lib/game-catalog'
+import { compareCategoryGames } from '@/lib/category-catalog'
+import { CATEGORY_PAGE_SIZE } from '@/components/category-pagination'
 import { getGamePixGames } from '@/lib/gamepix-catalog'
 import { getGameMonetizeGames } from '@/lib/gamemonetize-catalog'
 import { getGamezopGames } from '@/lib/gamezop-catalog'
@@ -17,10 +19,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getGameMonetizeGames(),
     getGamezopGames(),
   ])
+  const allGames = [...catalogGames, ...gamePixGames, ...gameMonetizeGames, ...gamezopGames]
   const categoriesWithIndexableGames = new Set(
-    [...catalogGames, ...gamePixGames, ...gameMonetizeGames, ...gamezopGames]
-      .filter(isIndexableGame)
-      .map((game) => game.category),
+    allGames.filter(isIndexableGame).map((game) => game.category),
   )
   const categoryPages: MetadataRoute.Sitemap = Object.keys(categoryLabels)
     .filter((category) => categoriesWithIndexableGames.has(category))
@@ -29,6 +30,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly',
       priority: 0.7,
     }))
+
+  // Add numbered category pages only when that page contains indexable games.
+  const paginatedCategoryPages: MetadataRoute.Sitemap = []
+  for (const category of Object.keys(categoryLabels)) {
+    const games = allGames.filter((game) => game.category === category).sort(compareCategoryGames)
+    const totalPages = Math.ceil(games.length / CATEGORY_PAGE_SIZE)
+    for (let page = 2; page <= totalPages; page += 1) {
+      const startIndex = (page - 1) * CATEGORY_PAGE_SIZE
+      const pageGames = games.slice(startIndex, startIndex + CATEGORY_PAGE_SIZE)
+      if (!pageGames.some(isIndexableGame)) continue
+      paginatedCategoryPages.push({
+        url: `${siteOrigin}/jogos/categoria/${category}/pagina/${page}`,
+        changeFrequency: 'weekly',
+        priority: 0.55,
+      })
+    }
+  }
   const staticGamePages: MetadataRoute.Sitemap = catalogGames.filter((game) => hasDistinctiveGameSummary(game.summary)).map((game) => ({
     url: `${siteOrigin}/jogos/${game.slug}`,
     changeFrequency: 'monthly',
@@ -71,6 +89,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteOrigin}/termos`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${siteOrigin}/direitos-autorais`, changeFrequency: 'yearly', priority: 0.3 },
     ...categoryPages,
+    ...paginatedCategoryPages,
     ...staticGamePages,
     ...gamePixPages,
     ...gameMonetizePages,
