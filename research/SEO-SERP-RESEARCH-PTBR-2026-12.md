@@ -289,3 +289,12 @@ O catálogo histórico do Zap Game tem dois registros com esse nome. O primeiro,
 **Decisão:** manter uma única ficha indexável para esta variante identificável, sem redirecionar ou apagar um registro histórico cuja identidade ainda é incerta. Não se afirma que seja a versão original ou a única versão oficial de Bubble Shooter.
 
 **Fonte consultada:** captura de SERP Brasil, português, desktop em 17/12/2026; metadados do registro Internet Archive associados ao ID `bubble_shooter` no snapshot do catálogo do repositório.
+
+
+## 10. Consistência entre rótulos de navegação e intenção local — 17/12/2026
+
+Na página de categoria de esporte, o link para `/guias/jogos-para-jogar-com-amigos` dizia “Jogos para jogar com amigos online”, embora o guia tenha sido definido para opções locais e uso lado a lado, distinguindo esse formato de multiplayer remoto. O rótulo podia levar o visitante a esperar salas online ou partidas entre aparelhos diferentes.
+
+**Implementação:** o cartão foi renomeado para “Jogos para jogar com amigos lado a lado” e sua descrição agora diz que o guia apresenta opções locais documentadas e explica o compartilhamento do teclado. O destino e a URL foram mantidos; somente o texto do link foi corrigido.
+
+**Decisão:** manter a separação entre a experiência local e multiplayer remoto nos guias, categorias e comparativos. Não criar uma página concorrente para a mesma intenção.
