@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d18">
+  <title>Arcade offline – Zap Game</title>
+  <link rel="stylesheet" href="offline.css">
+  <script src="offline.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="top">
+      <a class="brand" href="popup.html"><span class="mark">Z</span><span>zap<strong>game</strong><small>ARCADE OFFLINE</small></span></a>
+      <a class="back" href="popup.html">← Biblioteca</a>
+    </header>
+    <section class="intro">
+      <p class="eyebrow">JOGOS INCLUÍDOS NA EXTENSÃO</p>
+      <h1 id="gameTitle">Snake <span>Neon</span></h1>
+      <p id="gameDescription">Pegue os pontos, cresça e não encoste em si mesmo.</p>
+    </section>
+    <nav class="game-tabs" aria-label="Escolher minijogo">
+      <button type="button" data-game-select="snake" class="active">Snake</button>
+      <button type="button" data-game-select="2048">2048</button>
+      <button type="button" data-game-select="pong">Pong</button>
+    </nav>
+
+    <section id="snakeView" class="game-view" aria-label="Snake Neon">
+      <div class="scorebar"><span>PONTOS <strong id="snakeScore">0</strong></span><span>RECORDE <strong id="snakeBest">0</strong></span></div>
+      <div class="canvas-wrap"><canvas id="snakeCanvas" width="400" height="400" aria-label="Tabuleiro Snake"></canvas><div id="snakeOverlay" class="overlay"><strong>PRONTO PARA JOGAR?</strong><span>Use as setas ou WASD para mover.</span><button id="snakeStart" type="button">Começar partida</button></div></div>
+      <div class="controls snake-controls">
+        <button data-snake-dir="up" type="button" aria-label="Mover para cima">↑</button>
+        <div><button data-snake-dir="left" type="button" aria-label="Mover para esquerda">←</button><button data-snake-dir="down" type="button" aria-label="Mover para baixo">↓</button><button data-snake-dir="right" type="button" aria-label="Mover para direita">→</button></div>
+      </div>
+    </section>
+
+    <section id="2048View" class="game-view" hidden aria-label="2048 Neon">
+      <div class="scorebar"><span>PONTOS <strong id="puzzleScore">0</strong></span><span>RECORDE <strong id="puzzleBest">0</strong></span></div>
+      <p id="puzzleMessage" class="game-message">Combine os números iguais para alcançar 2048.</p>
+      <div id="puzzleBoard" class="puzzle-board" role="grid" aria-label="Tabuleiro 2048"></div>
+      <div class="controls puzzle-controls"><button data-puzzle-dir="up" type="button">↑</button><div><button data-puzzle-dir="left" type="button">←</button><button data-puzzle-dir="down" type="button">↓</button><button data-puzzle-dir="right" type="button">→</button></div></div>
+      <button id="puzzleRestart" class="primary" type="button">Novo jogo</button>
+    </section>
+
+    <section id="pongView" class="game-view" hidden aria-label="Pong Neon">
+      <div class="scorebar"><span>VOCÊ <strong id="pongPlayerScore">0</strong></span><span>COMPUTADOR <strong id="pongCpuScore">0</strong></span></div>
+      <div class="canvas-wrap pong-wrap"><canvas id="pongCanvas" width="720" height="430" aria-label="Partida de Pong"></canvas></div>
+      <div class="controls pong-controls"><button data-pong-control="up" type="button">↑ Subir</button><button data-pong-control="down" type="button">↓ Descer</button></div>
+      <p class="hint">Use ↑ / ↓ ou W / S. No celular, segure os botões.</p>
+      <button id="pongRestart" class="primary" type="button">Reiniciar partida</button>
+    </section>
+
+    <footer>Seus recordes ficam salvos neste navegador. Nenhuma conexão é necessária.</footer>
+  </main>
+</body>
+</html>
