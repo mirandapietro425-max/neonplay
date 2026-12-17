@@ -231,8 +231,8 @@ export default function Page({ initialGames }: HomeClientProps) {
       <div className="zg-hero-art" aria-hidden="true" />
       <div className="zg-hero-copy">
         <div className="zg-eyebrow">Zap Game · jogos de navegador · sem instalação</div>
-        <h1>Jogue agora.<br /><span>Descubra algo novo.</span></h1>
-        <p>Um catálogo curado de jogos online grátis para jogar no PC ou celular, sem baixar nada. Encontre uma partida rápida, um arcade conhecido ou seu próximo favorito.</p>
+        <h1>Jogos online grátis<br /><span>para jogar agora.</span></h1>
+        <p>Explore jogos online grátis para jogar no navegador, no PC ou celular, sem instalar. Descubra jogos clássicos, partidas rápidas, arcade, ação, aventura e quebra-cabeças em um só catálogo.</p>
         <div className="zg-hero-actions">
           <button className="zg-primary-btn" onClick={scrollToCatalog}>Explorar jogos <ArrowDown size={16} /></button>
           <a className="zg-hero-secondary" href="#catalogo">Ver o catálogo completo <ArrowUpRight size={15} /></a>
@@ -292,7 +292,7 @@ export default function Page({ initialGames }: HomeClientProps) {
 
       {!search && category === 'todos' && source === 'todos' && <div className="zg-discovery zg-discovery-secondary">
         <div className="zg-discovery-head"><div><p className="zg-kicker">Escolha melhor</p><h3>Guias para encontrar seu próximo jogo</h3></div><a href="/guias">Ver todos os guias ↗</a></div>
-        <div className="zg-mini-grid"><a className="zg-mini-card" href="/jogos-online-gratis"><span>Jogos online grátis</span><small>Jogue sem instalar</small></a><a className="zg-mini-card" href="/guias/qual-jogo-escolher"><span>Qual jogo combina com você?</span><small>Quiz em 3 perguntas</small></a><a className="zg-mini-card" href="/guias/jogos-para-partidas-curtas"><span>Jogos para partidas curtas</span><small>Para pausas rápidas</small></a><a className="zg-mini-card" href="/guias/jogos-para-jogar-com-amigos"><span>Jogos para jogar com amigos</span><small>Competição e cooperação</small></a><a className="zg-mini-card" href="/guias/como-escolher-jogos-de-navegador"><span>Como escolher um jogo</span><small>Critérios da curadoria</small></a></div>
+        <div className="zg-mini-grid"><a className="zg-mini-card" href="/jogos-online-gratis"><span>Jogos online grátis</span><small>Jogue sem instalar</small></a><a className="zg-mini-card" href="/jogos-classicos-online"><span>Jogos clássicos online</span><small>Relembre jogos antigos</small></a><a className="zg-mini-card" href="/guias/qual-jogo-escolher"><span>Qual jogo combina com você?</span><small>Quiz em 3 perguntas</small></a><a className="zg-mini-card" href="/guias/jogos-para-partidas-curtas"><span>Jogos para partidas curtas</span><small>Para pausas rápidas</small></a><a className="zg-mini-card" href="/guias/jogos-para-jogar-com-amigos"><span>Jogos para jogar com amigos</span><small>Competição e cooperação</small></a><a className="zg-mini-card" href="/guias/como-escolher-jogos-de-navegador"><span>Como escolher um jogo</span><small>Critérios da curadoria</small></a></div>
       </div>}
 
       <div className="zg-catalog-toolbar">
