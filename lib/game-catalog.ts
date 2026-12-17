@@ -63,7 +63,17 @@ const browserDescriptions: Record<string, string> = {
   'dino-dash': 'Uma corrida arcade de dinossauro em versão de navegador, com uma capa original criada para representar o clima retrô e veloz do jogo.',
 }
 
+const editorialArchiveSummaries: Record<string, string> = {
+  "super-smash-flash-2_202304": "Super Smash Flash 2 é um jogo de luta inspirado na série Super Smash Bros. Os personagens disputam arenas e tentam lançar os adversários para fora da tela. Os golpes aumentam a porcentagem de dano; quanto maior o dano acumulado, mais longe o personagem pode ser arremessado. O projeto reúne modos de partida e personagens de diferentes universos, conforme a descrição oficial do desenvolvedor.",
+  "BTD1_flash": "Bloons TD é um jogo de estratégia no estilo defesa de torres. Posicione torres ao longo de um caminho para estourar os balões antes que alcancem o fim da rota. O dinheiro recebido durante as rodadas permite comprar novas torres e melhorar a defesa. A série Bloons Tower Defense começou como jogo de navegador em Flash, desenvolvido pela Ninja Kiwi.",
+  "ageofwar2_202401": "Age of War 2 mistura defesa de base e estratégia. Construa torres para proteger seu território e envie unidades para atacar a base adversária. Ao evoluir entre eras, você desbloqueia novas unidades e recursos de defesa. O objetivo é destruir a base inimiga antes que a sua seja derrotada; os controles descritos pelo distribuidor usam o mouse.",
+  "jacksmith_v2": "Em Jacksmith, você assume o papel de um ferreiro que fabrica armas para guerreiros. Escolha materiais e moldes, derreta e molde o metal e monte espadas, arcos e outras armas. Depois, acompanhe a equipe nas batalhas, reúna itens e avance pela jornada. A Flipline Studios descreve a experiência como uma mistura de fabricação manual de equipamentos, estratégia e progressão.",
+  "doodle_jump_2_flash": "Doodle Jump (Flash Remake) é uma adaptação em Flash do jogo de plataforma vertical. Guie o personagem entre plataformas para subir o máximo possível, movendo-se para os lados e evitando obstáculos e inimigos. Alguns itens de impulso ajudam a alcançar plataformas mais altas. O objetivo é continuar subindo sem cair e superar sua melhor distância."
+};
+
 function archiveSummary(id: string, title: string, categoryName: string) {
+  const editorialSummary = editorialArchiveSummaries[id]
+  if (editorialSummary) return { summary: editorialSummary, summaryOrigin: 'zapgame' as const }
   const raw = archiveGameTranslations[id] ?? archiveGameMetadata[id]?.summary ?? ''
   const summary = raw.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim()
   const normalized = summary.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
