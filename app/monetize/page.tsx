@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: 'GameMonetize — transparência e parceiros | Zap Game',
   description: 'Como o Zap Game estrutura a integração oficial GameMonetize, medição e publicidade responsável.',
   alternates: { canonical: '/monetize' },
+  robots: { index: false, follow: true },
 }
 
 const principles = [
