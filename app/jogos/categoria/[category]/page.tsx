@@ -24,7 +24,7 @@ const categoryGuideLinks: Partial<Record<string, CategoryGuideLink[]>> = {
   casual: [{ href: '/guias/tema/jogos-de-navegador-no-celular', title: 'Jogos de navegador para jogar no celular', description: 'Veja critérios para avaliar experiências casuais e compatibilidade no dispositivo.' }],
   esporte: [
     { href: '/guias/tema/jogos-de-esporte-no-navegador', title: 'Jogos de esporte para jogar no navegador', description: 'Compare partidas rápidas, campeonatos e diferentes propostas esportivas.' },
-    { href: '/guias/jogos-para-jogar-com-amigos', title: 'Jogos para jogar com amigos online', description: 'Entenda como conferir se a disputa é local, online ou para dois jogadores.' },
+    { href: '/guias/jogos-para-jogar-com-amigos', title: 'Jogos para jogar com amigos lado a lado', description: 'Veja opções locais documentadas e entenda quando duas pessoas dividem o mesmo teclado.' },
   ],
   estrategia: [{ href: '/guias/como-escolher-jogos-de-navegador', title: 'Como escolher um jogo de navegador', description: 'O guia compara proposta, progressão e categorias como estratégia e aventura.' }],
   puzzle: [{ href: '/guias/jogos-para-partidas-curtas', title: 'Jogos de navegador para partidas curtas', description: 'Veja como escolher desafios de lógica para uma pausa rápida, sem presumir a duração pela categoria.' }],
