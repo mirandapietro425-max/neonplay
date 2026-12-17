@@ -38,7 +38,7 @@ jobs:
           zip -r ../zap-game-arcade-chrome.zip . -x '.DS_Store'
           cd ..
           unzip -t zap-game-arcade-chrome.zip
-          test "$(unzip -Z1 zap-game-arcade-chrome.zip | head -n 1)" = "README.md"
+          unzip -Z1 zap-game-arcade-chrome.zip | grep -Fxq 'manifest.json'
       - name: Upload Chrome extension package
         uses: actions/upload-artifact@v4
         with:
