@@ -20,8 +20,6 @@ export const metadata: Metadata = {
   title: 'Jogos Online Grátis para Jogar Agora | Zap Game',
   description: siteDescription,
   applicationName: 'Zap Game',
-  keywords: [
-  ],
   alternates: { canonical: siteOrigin },
   robots: {
     index: true,
@@ -48,7 +46,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Jogos online grátis no navegador | Zap Game',
+    title: 'Jogos Online Grátis para Jogar Agora | Zap Game',
     description: siteDescription,
     images: ['/brand/zapgame-og.webp'],
   },
