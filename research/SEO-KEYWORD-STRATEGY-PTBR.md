@@ -74,4 +74,4 @@ A execução do monitor em **16/12/2026** percorreu 1.726 URLs do sitemap e veri
 
 ## Pesquisa qualitativa de SERP — 17/12/2026
 
-A amostra qualitativa de páginas concorrentes, lacunas editoriais e prioridades de conteúdo foi registrada em [`SEO-SERP-RESEARCH-PTBR-2026-12.md`](./SEO-SERP-RESEARCH-PTBR-2026-12.md). Ela não contém volumes ou posições medidos; Search Console continua necessário para validar as oportunidades.
+A pesquisa de SERP e concorrentes, agora com uma amostra quantitativa de consultas, posições observadas e estimativas de domínio (17/12/2026), está registrada em [`SEO-SERP-RESEARCH-PTBR-2026-12.md`](./SEO-SERP-RESEARCH-PTBR-2026-12.md). Os volumes e tráfego são estimativas de terceiros, não dados próprios; Search Console continua necessário para validar consultas, cliques, impressões e posições do Zap Game.
