@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { intentGuideBySlug, intentGuides } from '@/lib/intent-guides'
 import { getGamePixGames } from '@/lib/gamepix-catalog'
+import { getGameMonetizeGames } from '@/lib/gamemonetize-catalog'
 import { categoryLabels } from '@/lib/game-catalog'
 import { GuideRecommendationGrid } from '@/components/guide-recommendations'
 import { createPageMetadata } from '@/lib/seo'
@@ -12,26 +13,35 @@ type Props = { params: Promise<{ slug: string }> }
 
 const remoteMultiplayerCandidates = [
   {
+    source: 'gamepix',
     title: 'Oxy Arena',
     reason: 'O parceiro descreve partidas online e salas privadas criadas com código para convidar amigos.',
     sourceUrl: 'https://www.gamepix.com/play/oxy-arena',
   },
   {
+    source: 'gamepix',
     title: 'Dot Brawl',
     reason: 'O parceiro descreve partidas online, grupos e lobby privado com código de convite.',
     sourceUrl: 'https://www.gamepix.com/play/dot-brawl',
   },
   {
+    source: 'gamepix',
     title: 'Khalaya.io',
     reason: 'A descrição informa modos online com jogadores reais e salas privadas para amigos.',
     sourceUrl: 'https://www.gamepix.com/play/khalaya-io',
   },
   {
+    source: 'gamepix',
     title: 'Tumblefluff',
     reason: 'A página descreve partidas online rápidas e sala privada com código para até oito participantes.',
     sourceUrl: 'https://www.gamepix.com/play/tumblefluff',
   },
-]
+  {
+    source: 'gamemonetize',
+    title: 'Rickshaw Rumble 3D',
+    reason: 'A descrição fornecida pelo GameMonetize informa sala privada com código para competir online com até cinco amigos.',
+  },
+] as const
 
 function normalizeGameTitle(value: string) {
   return value
@@ -74,7 +84,10 @@ export default async function IntentGuidePage({ params }: Props) {
   if (!guide) notFound()
   const art = guideArt[guide.slug]
   const isRemoteMultiplayerGuide = guide.slug === 'jogos-multiplayer-para-amigos'
-  const gamePixGames = guide.games.length > 0 || isRemoteMultiplayerGuide ? await getGamePixGames() : []
+  const [gamePixGames, gameMonetizeGames] = await Promise.all([
+    guide.games.length > 0 || isRemoteMultiplayerGuide ? getGamePixGames() : Promise.resolve([]),
+    isRemoteMultiplayerGuide ? getGameMonetizeGames() : Promise.resolve([]),
+  ])
   const recommendations = guide.games.flatMap((item) => {
     const game = gamePixGames.find((candidate) => candidate.slug === item.href.split('/').pop())
     if (!game) return []
@@ -88,15 +101,16 @@ export default async function IntentGuidePage({ params }: Props) {
   })
   const remoteRecommendations = isRemoteMultiplayerGuide
     ? remoteMultiplayerCandidates.flatMap((candidate) => {
-      const game = gamePixGames.find((item) => normalizeGameTitle(item.title) === normalizeGameTitle(candidate.title))
+      const sourceGames = candidate.source === 'gamemonetize' ? gameMonetizeGames : gamePixGames
+      const game = sourceGames.find((item) => normalizeGameTitle(item.title) === normalizeGameTitle(candidate.title))
       if (!game) return []
       return [{
         title: game.title,
         href: '/jogos/' + game.slug,
         reason: candidate.reason,
         imageUrl: game.imageUrl,
-        label: 'SALA REMOTA · GAMEPIX',
-        sourceUrl: candidate.sourceUrl,
+        label: candidate.source === 'gamemonetize' ? 'SALA REMOTA · GAMEMONETIZE' : 'SALA REMOTA · GAMEPIX',
+        ...(candidate.sourceUrl ? { sourceUrl: candidate.sourceUrl } : {}),
       }]
     })
     : []
@@ -126,9 +140,9 @@ export default async function IntentGuidePage({ params }: Props) {
       <div className="zg-related-grid">{recommendations.map((game) => <Link className="zg-related-card" key={game.href} href={game.href}><span>{game.title}</span><small>{game.reason}</small></Link>)}</div></>}
       {remoteRecommendations.length > 0 && <section>
         <h2>Exemplos com salas e convites online documentados</h2>
-        <p>Estes títulos só aparecem aqui quando a ficha correspondente também está presente no feed atual do Zap Game. As páginas do GamePix descrevem matchmaking ou salas privadas com códigos de convite; confirme os requisitos e as opções exibidas na versão aberta antes de combinar a partida.</p>
+        <p>Estes títulos só aparecem aqui quando a ficha correspondente também está presente no feed atual do Zap Game. As descrições dos parceiros informam partidas online ou salas privadas com código; confirme os requisitos e as opções exibidas na versão aberta antes de combinar a partida.</p>
         <GuideRecommendationGrid guide="jogos-multiplayer-remoto" items={remoteRecommendations} />
-        {remoteRecommendations.map((game) => <p key={game.href}><strong>{game.title}:</strong> <a href={game.sourceUrl} target="_blank" rel="noopener noreferrer">consultar a descrição e as instruções do parceiro</a>.</p>)}
+        {remoteRecommendations.filter((game) => game.sourceUrl).map((game) => <p key={game.href}><strong>{game.title}:</strong> <a href={game.sourceUrl} target="_blank" rel="noopener noreferrer">consultar a descrição e as instruções do parceiro</a>.</p>)}
       </section>}
       {guide.slug === 'jogos-multiplayer-para-amigos' && <section><h2>Procura opções para jogar lado a lado?</h2><p>Veja o <Link href="/guias/jogos-para-jogar-com-amigos">guia de jogos para jogar com amigos</Link>, com opções locais documentadas e a diferença entre dividir o teclado e jogar pela internet.</p></section>}
       {relatedCategories.length > 0 && <section className="zg-guide-category-links">
