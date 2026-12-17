@@ -9,8 +9,8 @@ type Recommendation = { title: string; href: string; reason: string; tags: Choic
 
 const recommendations: Recommendation[] = [
   { title: 'Basketball Stars', href: '/jogos/gamepix-basketball-stars-35lbe', reason: 'Uma opção esportiva para quem quer competição direta.', tags: ['curta', 'amigos', 'esporte'] },
-  { title: 'Bomber Friends', href: '/jogos/gamepix-bomber-friends-40344', reason: 'Jogo de labirinto com bombas e obstáculos; a modalidade para duas pessoas não está detalhada pelo parceiro.', tags: ['curta', 'acao'] },
-  { title: 'Among at Easter', href: '/jogos/gamepix-among-at-easter-ng7tt', reason: 'Uma experiência de ação e dedução com impostor e tripulação; a página não confirma outros jogadores humanos.', tags: ['progressiva', 'estrategia'] },
+  { title: 'Bomber Friends', href: '/jogos/gamepix-bomber-friends-40344', reason: 'Jogo de labirinto com bombas e obstáculos; a modalidade para duas pessoas não está detalhada pelo parceiro.', tags: ['acao'] },
+  { title: 'Among at Easter', href: '/jogos/gamepix-among-at-easter-ng7tt', reason: 'Uma experiência de ação e dedução com impostor e tripulação; a página não confirma outros jogadores humanos.', tags: ['estrategia'] },
   { title: 'Babel Tower', href: '/jogos/gamepix-babel-tower-45tbr', reason: 'Construção e gerenciamento para acompanhar com mais calma.', tags: ['progressiva', 'sozinho', 'estrategia'] },
   { title: 'Amaze Escape', href: '/jogos/gamepix-amaze-escape-am511', reason: 'Um desafio de lógica para resolver no seu ritmo.', tags: ['curta', 'sozinho', 'puzzle'] },
   { title: 'Alpha Guns', href: '/jogos/gamepix-alpha-guns-40450', reason: 'Ação lateral com fases e ritmo arcade.', tags: ['progressiva', 'sozinho', 'acao'] },
@@ -31,7 +31,7 @@ export default function QuizPage() {
     const eligibleRecommendations = answers.includes('amigos')
       ? recommendations.filter((game) => game.tags.includes('amigos'))
       : answers.includes('sozinho')
-        ? recommendations.filter((game) => !game.tags.includes('amigos'))
+        ? recommendations.filter((game) => game.tags.includes('sozinho'))
         : recommendations
     return [...eligibleRecommendations].sort((a, b) => {
       const score = (game: Recommendation) => answers.reduce((total, answer) => total + (game.tags.includes(answer) ? 1 : 0), 0)
