@@ -276,3 +276,16 @@ A revisão das páginas GamePix usadas como exemplos encontrou uma distinção e
 **Implementação em 17/12/2026:** os três registros editoriais agora apresentam compatibilidade mobile com fonte `partner-stated`; o guia detalha a diferença entre plataforma e método de controle, melhora as respostas de FAQ e mantém Basketball Stars separado de multiplayer remoto. Nenhuma compatibilidade foi classificada como testada pelo Zap Game. O conteúdo não afirma que todos os celulares, navegadores ou orientações de tela terão o mesmo resultado.
 
 **Fontes consultadas:** [GamePix — Basketball Stars](https://www.gamepix.com/play/basketball-stars), [GamePix — Baby Hazel Bed Time](https://www.gamepix.com/play/baby-hazel-bed-time) e [GamePix — Body Drop 3D](https://www.gamepix.com/play/body-drop-3d). Consulta em 17/12/2026. As informações de plataforma e controles são declarações do parceiro, não um teste independente em todos os aparelhos.
+
+
+## 9. Bubble Shooter: diferenciar o registro útil sem criar duas páginas concorrentes — 17/12/2026
+
+A consulta genérica **“bubble shooter”** retornou uma SERP com intenção majoritariamente de jogar: bubbleshooter.com apareceu em #1, 1001Jogos em #2, shooter-bubble.com em #3, Poki em #4 e bubbleshooter.net em #5. A amostra confirma que a busca é muito disputada e não justifica duplicar páginas idênticas no acervo.
+
+O catálogo histórico do Zap Game tem dois registros com esse nome. O primeiro, ID `bubble-shooter_`, tem título “Bubble Shooter” e metadados de origem sem criador ou descrição útil; ele recebe um resumo genérico de arquivo e continua fora do índice e do sitemap pelo filtro editorial já existente. O segundo, ID `bubble_shooter`, tem descrição própria de mecânica, identifica Ilion Dynamics Ltd como criador informado pelo Internet Archive e instrui a mirar com mouse.
+
+**Implementação:** a segunda página agora aparece como **“Bubble Shooter: versão Ilion Dynamics”**, com descrição editorial que explica a mecânica e deixa explícito que é uma cópia arquivada. O endereço público `/jogos/bubble-shooter-2` foi preservado por um override de slug estável. O primeiro registro permanece acessível pelo catálogo, mas não é promovido ao índice enquanto sua origem e a versão não estiverem melhor identificadas.
+
+**Decisão:** manter uma única ficha indexável para esta variante identificável, sem redirecionar ou apagar um registro histórico cuja identidade ainda é incerta. Não se afirma que seja a versão original ou a única versão oficial de Bubble Shooter.
+
+**Fonte consultada:** captura de SERP Brasil, português, desktop em 17/12/2026; metadados do registro Internet Archive associados ao ID `bubble_shooter` no snapshot do catálogo do repositório.
