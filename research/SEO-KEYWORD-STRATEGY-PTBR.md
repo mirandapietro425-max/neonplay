@@ -49,3 +49,8 @@ O Google informa que a metatag `keywords` não é usada na classificação e ale
 - Pesquisa anterior e limites do método em `SEO-MARKET-RESEARCH.md`.
 
 **Limitação:** este mapa não contém volumes mensais, CPC nem dificuldade medidos. Use Search Console, depois de verificar o domínio, para substituir hipóteses por impressões, cliques, CTR e posições reais.
+
+
+## Critério adicional de qualidade das fichas
+
+A regra interna de indexabilidade agora exige uma descrição específica com pelo menos 60 caracteres, além de rejeitar os textos genéricos de fallback do acervo. Esse limite é um filtro editorial do Zap Game, não uma exigência de tamanho do Google. Descrições curtas não são promovidas para o índice até receberem contexto útil. Foram acrescentadas descrições editoriais próprias, baseadas em fontes públicas, para Super Smash Flash 2, Bloons TD, Age of War 2, Jacksmith e Doodle Jump (Flash Remake); a origem editorial é identificada na ficha.
