@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Zap Game – Arcade</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="https://www.zapgame.com.br/" target="_blank" rel="noreferrer">
+        <span class="brand-mark">Z</span>
+        <span class="brand-name">zap<span>game</span><small>ARCADE PARA CHROME</small></span>
+      </a>
+      <span class="connection" id="connectionStatus"><i></i><span id="connectionLabel">Verificando</span></span>
+    </header>
+
+    <section class="hero">
+      <div>
+        <p class="eyebrow">SEU PRÓXIMO JOGO ESTÁ AQUI</p>
+        <h1>Abriu.<br><span>Jogou.</span></h1>
+        <p>Descubra partidas no Zap Game ou abra um clássico que funciona até sem internet.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span>✦</span><b>✚</b><i></i></div>
+    </section>
+
+    <nav class="tabs" aria-label="Tipo de jogo">
+      <button class="tab active" type="button" data-tab="online" aria-selected="true">◉ Online</button>
+      <button class="tab" type="button" data-tab="offline" aria-selected="false">▣ Offline <small>3</small></button>
+    </nav>
+
+    <section id="onlinePanel" class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">CATÁLOGO DO SITE</p><h2>Jogar online</h2></div>
+        <span class="live-label"><i></i> AO VIVO</span>
+      </div>
+      <label class="search">
+        <span aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Buscar jogo pelo nome..." autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <div class="filters">
+        <label class="sr-only" for="categoryFilter">Categoria</label>
+        <select id="categoryFilter"><option value="todos">Todas as categorias</option></select>
+        <span id="catalogCount">Carregando…</span>
+      </div>
+      <div id="onlineGames" class="game-list" aria-live="polite">
+        <p class="empty">Buscando jogos no Zap Game…</p>
+      </div>
+      <div id="onlineEmpty" class="empty-state" hidden>
+        <strong id="emptyTitle">Não encontramos esse jogo.</strong>
+        <p id="emptyMessage">Tente outro termo ou escolha uma categoria diferente.</p>
+      </div>
+      <button id="loadMore" class="load-more" type="button" hidden>Mostrar mais jogos</button>
+      <button id="openSite" class="site-link" type="button">Explorar catálogo completo ↗</button>
+    </section>
+
+    <section id="offlinePanel" class="panel" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">NÃO PRECISA DE INTERNET</p><h2>Arcade offline</h2></div>
+        <span class="offline-label"><i></i> NO DISPOSITIVO</span>
+      </div>
+      <p class="offline-intro">Três minijogos originais já vêm instalados na extensão. Abra e continue jogando mesmo desconectado.</p>
+      <div class="offline-list">
+        <button class="offline-card" data-open-game="snake" type="button"><span class="offline-art snake-art">↝</span><span><strong>Snake Neon</strong><small>Arcade · reflexos e precisão</small><em>JOGAR AGORA →</em></span><b>↗</b></button>
+        <button class="offline-card" data-open-game="2048" type="button"><span class="offline-art puzzle-art">2048</span><span><strong>2048 Neon</strong><small>Puzzle · lógica e estratégia</small><em>JOGAR AGORA →</em></span><b>↗</b></button>
+        <button class="offline-card" data-open-game="pong" type="button"><span class="offline-art pong-art">●</span><span><strong>Pong Neon</strong><small>Arcade · contra o computador</small><em>JOGAR AGORA →</em></span><b>↗</b></button>
+      </div>
+      <p class="offline-note">✓ Jogos incluídos no pacote. Nenhum download extra.</p>
+    </section>
+
+    <footer><strong>Feito para jogar.</strong> Feito no Brasil.<small>A publicidade aparece nas páginas do Zap Game, não dentro da extensão.</small></footer>
+  </main>
+</body>
+</html>
