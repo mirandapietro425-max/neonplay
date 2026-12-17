@@ -140,7 +140,7 @@ export default function Page({ initialGames }: HomeClientProps) {
     .map((id) => ({ id, count: allGames.filter((game) => game.category === id).length })), [allGames])
   const editorialCount = Object.keys(gamePixEditorial).length
   const catalogCount = !shouldLoadProviders || providerLoading
-    ? '…'
+    ? `${initialGames.length.toLocaleString('pt-BR')}+`
     : error
       ? '—'
       : allGames.length.toLocaleString('pt-BR')
@@ -307,7 +307,7 @@ export default function Page({ initialGames }: HomeClientProps) {
           {game.source === 'gamemonetize' && <b className="zg-gamepix-tag">GameMonetize.com</b>}
           {game.source === 'gamezop' && <b className="zg-gamepix-tag">Parceiro Gamezop</b>}
           <div className="zg-game-thumb"><OptimizedGameImage src={imageFor(game)} alt={`Capa de ${game.title}`} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = categoryArt(game.category) }} /><span className="zg-play-mark"><ArrowUpRight size={14} /></span></div>
-          <div className="zg-game-info"><strong>{game.title}</strong><small>{names[game.category] ?? game.category}</small><span className="zg-card-cta">Ver ficha e jogar <span aria-hidden="true">↗</span></span></div>
+          <div className="zg-game-info"><h3>{game.title}</h3><small>{names[game.category] ?? game.category}</small><span className="zg-card-cta">Ver ficha e jogar <span aria-hidden="true">↗</span></span></div>
         </a>)}</div>
         {visibleGames.length < filtered.length && <div className="zg-load-more"><button className="zg-load-more-btn" onClick={() => setVisibleCount((current) => Math.min(current + 24, filtered.length))}>Carregar mais jogos <span>({filtered.length - visibleGames.length} restantes)</span></button></div>}
       </> : providerLoading && !hasActiveFilters ? <GameGridSkeleton /> : <div className="zg-empty"><img src="/brand/brand-empty-library.svg" alt="" /><h3>Nenhum jogo por aqui.</h3><p>{search.trim() ? <>Não encontramos resultados para <strong>“{search.trim()}”</strong>.</> : 'Tente outra combinação de filtros.'}</p><div className="zg-empty-actions"><button type="button" className="zg-reset" onClick={clearFilters}>Limpar filtros</button>{categories.slice(0, 4).map((item) => <button key={`empty-${item.id}`} type="button" className="zg-empty-category" onClick={() => { setSearch(''); setSource('todos'); setCategory(item.id) }}>{names[item.id] ?? item.id}</button>)}</div></div>}
