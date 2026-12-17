@@ -40,7 +40,7 @@ const faqs = [
 export default function FreeBrowserGamesPage() {
   const structuredData = [
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) },
-    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Início', item: `${SEO_SITE_ORIGIN}/` }, { '@type': 'ListItem', position: 2, name: 'Jogos online grátis', item: `${SEO_SITE_ORIGIN}/jogos-online-gratis` }] },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Início', item: `${SEO_SITE_ORIGIN}/` }, { '@type': 'ListItem', position: 2, name: 'Jogos no navegador para PC e celular', item: `${SEO_SITE_ORIGIN}/jogos-online-gratis` }] },
   ]
 
   return <main className="zg-shell"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} /><div className="zg-wrap" style={{ maxWidth: 900, paddingBlock: '3rem' }}>
