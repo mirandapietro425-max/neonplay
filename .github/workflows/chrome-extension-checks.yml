@@ -21,7 +21,7 @@ permissions:
 
 jobs:
   validate:
-    name: Validate Zap Game Chrome extension
+    name: Validate and package Zap Game extension
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -32,3 +32,17 @@ jobs:
           node-version: 22
       - name: Validate Manifest V3 package
         run: node scripts/validate-chrome-extension.mjs
+      - name: Build installable ZIP
+        run: |
+          cd chrome-extension
+          zip -r ../zap-game-arcade-chrome.zip . -x '.DS_Store'
+          cd ..
+          unzip -t zap-game-arcade-chrome.zip
+          test "$(unzip -Z1 zap-game-arcade-chrome.zip | head -n 1)" = "README.md"
+      - name: Upload Chrome extension package
+        uses: actions/upload-artifact@v4
+        with:
+          name: zap-game-arcade-chrome
+          path: zap-game-arcade-chrome.zip
+          if-no-files-found: error
+          retention-days: 30
