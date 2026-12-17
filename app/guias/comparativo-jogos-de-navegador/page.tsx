@@ -27,7 +27,7 @@ export default function ComparisonPage() {
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'Qual é o melhor jogo de navegador para celular?', acceptedAnswer: { '@type': 'Answer', text: 'Não existe um melhor título universal. O comparativo indica propostas e mantém a compatibilidade móvel como a confirmar até que exista teste documentado.' } },
       { '@type': 'Question', name: 'Quais jogos de navegador são bons para partidas rápidas?', acceptedAnswer: { '@type': 'Answer', text: 'Basketball Stars, Bomber Friends, Body Drop 3D e Baby Hazel Bed Time aparecem no comparativo com proposta de sessão curta.' } },
-      { '@type': 'Question', name: 'Quais jogos multiplayer de navegador posso jogar com amigos?', acceptedAnswer: { '@type': 'Answer', text: 'Basketball Stars, Among at Easter e Bomber Friends têm recursos indicados pelo parceiro; confirme o modo disponível ao abrir cada jogo.' } },
+      { '@type': 'Question', name: 'Quais jogos multiplayer de navegador posso jogar com amigos?', acceptedAnswer: { '@type': 'Answer', text: 'Basketball Stars tem modo local para duas pessoas no mesmo teclado, segundo o GamePix. Bomber Friends aparece na categoria Dois Jogadores, mas o tipo de conexão não é explicado. Among at Easter não tem sala ou conexão entre jogadores humanos documentada na página consultada.' } },
     ] },
   ]
 
@@ -37,10 +37,10 @@ export default function ComparisonPage() {
     <article className="zg-guide-article" style={{ lineHeight: 1.75 }}>
       <p className="zg-kicker">RECURSO EDITORIAL ZAP GAME</p>
       <p style={{ maxWidth: 800, fontSize: '1.1rem' }}>Compare jogos de navegador por proposta, categoria, tipo de sessão, multiplayer e origem. Este recurso organiza 12 títulos com curadoria editorial própria e separa informações do parceiro de classificações feitas pelo Zap Game.</p>
-      <p><strong>Última revisão:</strong> {lastReviewed}. A disponibilidade e os recursos podem mudar conforme a versão oferecida pelo GamePix.</p>
+      <p><strong>Última revisão geral:</strong> {lastReviewed}. <strong>Campos de multiplayer rechecados:</strong> 17 de dezembro de 2026. A disponibilidade e os recursos podem mudar conforme a versão oferecida pelo GamePix.</p>
 
       <h2>Como este comparativo foi feito</h2>
-      <p>Os títulos foram selecionados entre as fichas GamePix que receberam curadoria original do Zap Game. A categoria e a origem vêm do catálogo parceiro. “Melhor para” e “tipo de sessão” são classificações editoriais para ajudar na escolha, não avaliações oficiais. Multiplayer é marcado como “indicado pelo parceiro” quando essa característica aparece na descrição disponível. Celular e PC fraco permanecem “a confirmar” até existir um teste documentado.</p>
+      <p>Os títulos foram selecionados entre as fichas GamePix que receberam curadoria original do Zap Game. A categoria e a origem vêm do catálogo parceiro. “Melhor para” e “tipo de sessão” são classificações editoriais para ajudar na escolha, não avaliações oficiais. A coluna multiplayer diferencia o modo local documentado, a categoria do parceiro sem detalhes de conexão e a ausência de informação sobre uma partida entre pessoas. Celular e PC fraco permanecem “a confirmar” até existir um teste documentado.</p>
 
       <div style={{ overflowX: 'auto', marginBlock: '2rem' }}>
         <table style={{ borderCollapse: 'collapse', minWidth: 1120, width: '100%', fontSize: '0.92rem' }}>
@@ -59,7 +59,7 @@ export default function ComparisonPage() {
       <h2>Perguntas frequentes</h2>
       <h3>Qual é o melhor jogo de navegador para celular?</h3><p>Não existe um melhor título universal. O comparativo indica propostas e mantém a compatibilidade móvel como a confirmar até que exista teste documentado.</p>
       <h3>Quais jogos são bons para partidas rápidas?</h3><p>Basketball Stars, Bomber Friends, Body Drop 3D e Baby Hazel Bed Time aparecem no comparativo com proposta de sessão curta.</p>
-      <h3>Quais jogos multiplayer posso jogar com amigos?</h3><p>Basketball Stars, Among at Easter e Bomber Friends têm recursos indicados pelo parceiro; confirme o modo disponível ao abrir cada jogo.</p>
+      <h3>Quais jogos multiplayer posso jogar com amigos?</h3><p>Basketball Stars tem modo local para duas pessoas no mesmo teclado, segundo o GamePix. Bomber Friends aparece na categoria “Dois Jogadores”, mas a página consultada não explica o tipo de conexão. Among at Easter não documenta uma sala ou conexão entre jogadores humanos.</p>
       <p><Link href="/contato">Encontrou uma informação incorreta? Envie uma correção ao Zap Game.</Link></p>
     </article>
   </div></main>
