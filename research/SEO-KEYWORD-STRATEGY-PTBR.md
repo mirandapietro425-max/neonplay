@@ -18,10 +18,12 @@ A amostra de autocomplete anterior, recolhida em 24/10/2026 para títulos indivi
 |---|---|---|
 | Busca principal | `/` | jogos online grátis, jogos para jogar agora, jogos no navegador |
 | Jogos clássicos | `/jogos-classicos-online` | jogos clássicos online, jogos antigos de navegador, jogos em Flash |
-| Catálogo grátis | `/jogos-online-gratis` | jogos grátis online, jogos sem baixar, jogos para PC e celular |
+| Dispositivos | `/jogos-online-gratis` | jogos para celular, tablet, notebook e PC; compatibilidade e controles |
 | Categorias | `/jogos/categoria/{categoria}` | jogos de arcade, jogos de ação, jogos de puzzle, jogos de estratégia |
 | Fichas de jogos | `/jogos/{slug}` | título + jogo, jogar, online, navegador; somente quando a ficha é indexável |
 | Guias | `/guias` e subpáginas | jogos para PC fraco, jogos para celular, jogos para jogar com amigos |
+
+A página inicial concentra a busca ampla por **jogos online grátis**. A rota `/jogos-online-gratis` funciona como apoio para intenções específicas por dispositivo; títulos, H1 e links internos foram separados para reduzir sobreposição entre as duas páginas.
 
 ## Prioridades
 
