@@ -3,7 +3,7 @@ import { createPageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = createPageMetadata({
   title: 'Termos de uso dos jogos de navegador | Zap Game',
-  description: 'Termos de uso do catálogo e dos links externos do Zap Game.',
+  description: 'Conheça as regras de uso do catálogo, os limites dos serviços externos, a disponibilidade dos jogos e as responsabilidades dos visitantes no Zap Game.',
   path: '/termos',
   imageAlt: 'Termos de uso do Zap Game',
 })
