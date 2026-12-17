@@ -24,6 +24,8 @@
       <button type="button" data-game-select="snake" class="active">Snake</button>
       <button type="button" data-game-select="2048">2048</button>
       <button type="button" data-game-select="pong">Pong</button>
+      <button type="button" data-game-select="breakout">Paredão</button>
+      <button type="button" data-game-select="memory">Memória</button>
     </nav>
 
     <section id="snakeView" class="game-view" aria-label="Snake Neon">
@@ -39,19 +41,35 @@
       <div class="scorebar"><span>PONTOS <strong id="puzzleScore">0</strong></span><span>RECORDE <strong id="puzzleBest">0</strong></span></div>
       <p id="puzzleMessage" class="game-message">Combine os números iguais para alcançar 2048.</p>
       <div id="puzzleBoard" class="puzzle-board" role="grid" aria-label="Tabuleiro 2048"></div>
-      <div class="controls puzzle-controls"><button data-puzzle-dir="up" type="button">↑</button><div><button data-puzzle-dir="left" type="button">←</button><button data-puzzle-dir="down" type="button">↓</button><button data-puzzle-dir="right" type="button">→</button></div></div>
+      <div class="controls puzzle-controls"><button data-puzzle-dir="up" type="button" aria-label="Deslizar para cima">↑</button><div><button data-puzzle-dir="left" type="button" aria-label="Deslizar para esquerda">←</button><button data-puzzle-dir="down" type="button" aria-label="Deslizar para baixo">↓</button><button data-puzzle-dir="right" type="button" aria-label="Deslizar para direita">→</button></div></div>
       <button id="puzzleRestart" class="primary" type="button">Novo jogo</button>
     </section>
 
     <section id="pongView" class="game-view" hidden aria-label="Pong Neon">
-      <div class="scorebar"><span>VOCÊ <strong id="pongPlayerScore">0</strong></span><span>COMPUTADOR <strong id="pongCpuScore">0</strong></span></div>
+      <div class="scorebar"><span>VOCÊ <strong id="pongPlayerScore">0</strong></span><span>COMPUTADOR <strong id="pongCpuScore">0</strong></span><span>RECORDE <strong id="pongBest">0</strong></span></div>
       <div class="canvas-wrap pong-wrap"><canvas id="pongCanvas" width="720" height="430" aria-label="Partida de Pong"></canvas></div>
       <div class="controls pong-controls"><button data-pong-control="up" type="button">↑ Subir</button><button data-pong-control="down" type="button">↓ Descer</button></div>
       <p class="hint">Use ↑ / ↓ ou W / S. No celular, segure os botões.</p>
       <button id="pongRestart" class="primary" type="button">Reiniciar partida</button>
     </section>
 
-    <footer>Seus recordes ficam salvos neste navegador. Nenhuma conexão é necessária.</footer>
+    <section id="breakoutView" class="game-view" hidden aria-label="Paredão Neon">
+      <div class="scorebar"><span>PONTOS <strong id="breakoutScore">0</strong></span><span>RECORDE <strong id="breakoutBest">0</strong></span><span>VIDAS <strong id="breakoutLives">3</strong></span></div>
+      <div class="canvas-wrap breakout-wrap"><canvas id="breakoutCanvas" width="600" height="360" aria-label="Tabuleiro Paredão"></canvas><div id="breakoutOverlay" class="overlay"><strong>PRONTO PARA JOGAR?</strong><span>Quebre todos os blocos sem deixar a bola cair.</span><button id="breakoutStart" type="button">Começar partida</button></div></div>
+      <div class="controls breakout-controls"><button data-breakout-control="left" type="button" aria-label="Mover plataforma para a esquerda">←</button><button data-breakout-control="right" type="button" aria-label="Mover plataforma para a direita">→</button></div>
+      <p class="hint">Use ← / →, A / D, os botões ou mova o mouse sobre o tabuleiro.</p>
+      <button id="breakoutRestart" class="primary" type="button">Novo jogo</button>
+    </section>
+
+    <section id="memoryView" class="game-view" hidden aria-label="Memória Neon">
+      <div class="scorebar"><span>TENTATIVAS <strong id="memoryMoves">0</strong></span><span>RECORDE <strong id="memoryBest">—</strong></span><span>PARES <strong id="memoryPairs">0/8</strong></span></div>
+      <p id="memoryMessage" class="game-message">Encontre os oito pares iguais.</p>
+      <div id="memoryBoard" class="memory-board" role="grid" aria-label="Cartas do jogo da memória"></div>
+      <button id="memoryRestart" class="primary" type="button">Embaralhar cartas</button>
+      <p class="hint">Vire duas cartas por tentativa. Seu melhor resultado fica salvo neste navegador.</p>
+    </section>
+
+    <footer>Seus recordes ficam salvos localmente neste navegador. Nenhuma conexão é necessária.</footer>
   </main>
 </body>
 </html>
