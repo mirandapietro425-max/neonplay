@@ -4,9 +4,10 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const extensionRoot = path.join(root, 'chrome-extension');
 const fail = (message) => { console.error('FAIL:', message); process.exitCode = 1; };
-const read = (relative) => fs.readFileSync(path.join(root, relative), 'utf8');
-const exists = (relative) => fs.existsSync(path.join(root, relative));
+const read = (relative) => fs.readFileSync(path.join(extensionRoot, relative), 'utf8');
+const exists = (relative) => fs.existsSync(path.join(extensionRoot, relative));
 
 const manifest = JSON.parse(read('manifest.json'));
 if (manifest.manifest_version !== 3) fail('manifest_version deve ser 3.');
@@ -43,7 +44,7 @@ for (const htmlFile of ['popup.html', 'offline.html']) {
 }
 
 for (const jsFile of ['popup.js', 'offline.js']) {
-  const result = spawnSync(process.execPath, ['--check', path.join(root, jsFile)], { encoding: 'utf8' });
+  const result = spawnSync(process.execPath, ['--check', path.join(extensionRoot, jsFile)], { encoding: 'utf8' });
   if (result.status !== 0) fail(`${jsFile}: ${result.stderr || result.stdout}`);
   const source = read(jsFile);
   if (/\beval\s*\(|\bnew\s+Function\s*\(|importScripts\s*\(/.test(source)) {
