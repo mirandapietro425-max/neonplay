@@ -35,9 +35,6 @@ export default async function FriendsGuide() {
       <h2>Basketball Stars: disputa local no mesmo teclado</h2>
       <p>A página do parceiro GamePix documenta partidas locais para duas pessoas: 1 contra 1 ou 2 contra 2, dividindo o teclado. O primeiro jogador usa W, A, S, D, B e Z/V; o segundo usa as setas, L e K. Isso é multiplayer local — não é uma confirmação de que duas pessoas em computadores diferentes possam entrar na mesma partida.</p>
       <p>Fonte: <a href="https://www.gamepix.com/play/basketball-stars" target="_blank" rel="noopener noreferrer">instruções e modos de Basketball Stars no GamePix</a>.</p>
-      <h2>Fireboy & Watergirl: cooperação local</h2>
-      <p>Forest Temple foi concebido como um quebra-cabeça cooperativo para duas pessoas usando um teclado: uma controla Fireboy pelas setas e a outra controla Watergirl por W, A, S e D. Também é possível jogar sozinho alternando os personagens. A fonte consultada descreve a versão móvel como uma experiência individual; confira a versão arquivada na ficha antes de começar.</p>
-      <p>Fontes: <a href="https://www.mobygames.com/game/144769/the-forest-temple/" target="_blank" rel="noopener noreferrer">descrição e créditos do jogo no MobyGames</a> e <a href="https://www.fireboynwatergirl.com/?id=3&p=page" target="_blank" rel="noopener noreferrer">FAQ sobre controles e dispositivos</a>.</p>
       <h2>Nem toda etiqueta “dois jogadores” significa jogo online</h2>
       <p>Bomber Friends aparece na categoria “Dois Jogadores” do GamePix, mas a página consultada não explica se a modalidade é local ou pela internet. Por isso, o Zap Game não promete que seja possível convidar alguém de outro aparelho.</p>
       <p>Já a descrição de Among at Easter fala do jogador no papel de impostor e dos tripulantes cumprindo tarefas, mas não documenta uma sala ou conexão de outros jogadores humanos. Não o tratamos como recomendação confirmada para jogar com amigos.</p>
