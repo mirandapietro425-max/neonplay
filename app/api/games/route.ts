@@ -17,9 +17,24 @@ export async function GET(request: Request) {
     route: `/jogos/${game.slug}`,
     status: game.source === 'browser-games' ? 'online' : 'catalogado',
   }))
-  const gamePixGames = await getGamePixGames()
-  const gameMonetizeGames = await getGameMonetizeGames()
-  const gamezopGames = await getGamezopGames()
+  let gamePixGames: Awaited<ReturnType<typeof getGamePixGames>> = []
+  let gameMonetizeGames: Awaited<ReturnType<typeof getGameMonetizeGames>> = []
+  let gamezopGames: Awaited<ReturnType<typeof getGamezopGames>> = []
+
+  if (requestedSource === 'todos') {
+    [gamePixGames, gameMonetizeGames, gamezopGames] = await Promise.all([
+      getGamePixGames(),
+      getGameMonetizeGames(),
+      getGamezopGames(),
+    ])
+  } else if (requestedSource === 'gamepix') {
+    gamePixGames = await getGamePixGames()
+  } else if (requestedSource === 'gamemonetize') {
+    gameMonetizeGames = await getGameMonetizeGames()
+  } else if (requestedSource === 'gamezop') {
+    gamezopGames = await getGamezopGames()
+  }
+
   const allGames = [...archiveAndBrowserGames, ...gamePixGames, ...gameMonetizeGames, ...gamezopGames]
   const sourceGames = requestedSource === 'gamepix'
     ? gamePixGames
@@ -42,9 +57,17 @@ export async function GET(request: Request) {
     source: game.source,
     providerRank: 'providerRank' in game ? game.providerRank : undefined,
   }))
+  const sourceCounts = {
+    gamepix: gamePixGames.length,
+    gamemonetize: gameMonetizeGames.length,
+    gamezop: gamezopGames.length,
+  }
+  const activeSources = Object.entries(sourceCounts)
+    .filter(([, count]) => count > 0)
+    .map(([source]) => source)
 
   return NextResponse.json(
-    { games: compactGames, total: compactGames.length, sources: ['GamePix', 'GameMonetize.com', 'Gamezop'] },
+    { games: compactGames, total: compactGames.length, sources: activeSources, sourceCounts },
     { headers: { 'Cache-Control': 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400' } },
   )
 }

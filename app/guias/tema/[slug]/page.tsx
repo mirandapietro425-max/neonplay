@@ -6,6 +6,7 @@ import { getGamePixGames } from '@/lib/gamepix-catalog'
 import { categoryLabels } from '@/lib/game-catalog'
 import { GuideRecommendationGrid } from '@/components/guide-recommendations'
 import { createPageMetadata } from '@/lib/seo'
+import { SEO_SITE_ORIGIN } from '@/lib/seo'
 
 type Props = { params: Promise<{ slug: string }> }
 const guideArt: Record<string, { label: string; image: string }> = {
@@ -24,13 +25,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const guide = intentGuideBySlug.get(slug)
-  if (!guide) return { title: 'Guia não encontrado | Neo Play', robots: { index: false, follow: true } }
+  if (!guide) return { title: 'Guia não encontrado | Zap Game', robots: { index: false, follow: true } }
   return createPageMetadata({
-    title: `${guide.title} | Neo Play`,
+    title: `${guide.title} | Zap Game`,
     description: guide.description,
     path: `/guias/tema/${guide.slug}`,
     image: guideArt[guide.slug]?.image,
-    imageAlt: `Imagem do guia ${guide.title} — Neo Play`,
+    imageAlt: `Imagem do guia ${guide.title} — Zap Game`,
     type: 'article',
   })
 }
@@ -49,11 +50,11 @@ export default async function IntentGuidePage({ params }: Props) {
     const label = categoryLabels[slug]
     return label ? [{ slug, label }] : []
   })
-  const canonical = `https://www.zapgame.com.br/guias/tema/${guide.slug}`
+  const canonical = `${SEO_SITE_ORIGIN}/guias/tema/${guide.slug}`
   const schema = [
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://www.zapgame.com.br/' },
-      { '@type': 'ListItem', position: 2, name: 'Guias', item: 'https://www.zapgame.com.br/guias' },
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${SEO_SITE_ORIGIN}/` },
+      { '@type': 'ListItem', position: 2, name: 'Guias', item: `${SEO_SITE_ORIGIN}/guias` },
       { '@type': 'ListItem', position: 3, name: guide.title, item: canonical },
     ] },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: guide.faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) },
@@ -67,14 +68,14 @@ export default async function IntentGuidePage({ params }: Props) {
       <p style={{ fontSize: '1.12rem', maxWidth: 760 }}>{guide.intro}</p>
       <GuideRecommendationGrid guide={guide.slug} items={recommendations} />
       {guide.sections.map((section) => <section key={section.heading}><h2>{section.heading}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>)}
-      <h2>Jogos relacionados no Neo Play</h2>
+      <h2>Jogos relacionados no Zap Game</h2>
       <div className="zg-related-grid">{guide.games.map((game) => <Link className="zg-related-card" key={game.href} href={game.href}><span>{game.title}</span><small>{game.reason}</small></Link>)}</div>
       {relatedCategories.length > 0 && <section className="zg-guide-category-links">
         <h2>Explore o acervo por categoria</h2>
         <div className="zg-guide-category-link-list">{relatedCategories.map((related) => <Link key={related.slug} href={`/jogos/categoria/${related.slug}`}>Jogos de {related.label}</Link>)}</div>
       </section>}
       <section><h2>Perguntas frequentes</h2>{guide.faqs.map((faq) => <div key={faq.question}><h3>{faq.question}</h3><p>{faq.answer}</p></div>)}</section>
-      <p style={{ marginTop: '2rem' }}><Link href="/contato">Encontrou uma informação desatualizada? Fale com o Neo Play.</Link></p>
+      <p style={{ marginTop: '2rem' }}><Link href="/contato">Encontrou uma informação desatualizada? Fale com o Zap Game.</Link></p>
     </article>
   </div></main>
 }

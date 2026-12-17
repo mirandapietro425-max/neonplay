@@ -2,27 +2,27 @@ import type { Metadata } from 'next'
 import { createPageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Direitos autorais e remoção de conteúdo | Neo Play',
-  description: 'Política de créditos, direitos autorais e remoção de conteúdo do Neo Play.',
+  title: 'Direitos autorais e remoção de conteúdo | Zap Game',
+  description: 'Política de créditos, direitos autorais e remoção de conteúdo do Zap Game.',
   path: '/direitos-autorais',
-  imageAlt: 'Política de direitos autorais do Neo Play',
+  imageAlt: 'Política de direitos autorais do Zap Game',
 })
 
 export default function CopyrightPage() {
   return (
     <main className="zg-shell">
       <div className="zg-wrap" style={{ maxWidth: 860, paddingBlock: '3rem' }}>
-        <a href="/" style={{ color: '#f05a47' }}>← Voltar ao Neo Play</a>
+        <a href="/" style={{ color: '#f05a47' }}>← Voltar ao Zap Game</a>
         <article style={{ marginTop: '2rem', lineHeight: 1.75 }}>
           <p className="zg-kicker">DIREITOS E CRÉDITOS</p>
           <h1>Direitos autorais e remoção de conteúdo</h1>
           <p>Última atualização: outubro de 2026.</p>
 
           <h2>Créditos e titularidade</h2>
-          <p>Os jogos, personagens, marcas, capas, textos e demais materiais de terceiros pertencem aos respectivos titulares. A identificação de uma fonte ou a existência de um registro público não significa que o Neo Play seja titular ou que exista autorização automática para distribuição e monetização.</p>
+          <p>Os jogos, personagens, marcas, capas, textos e demais materiais de terceiros pertencem aos respectivos titulares. A identificação de uma fonte ou a existência de um registro público não significa que o Zap Game seja titular ou que exista autorização automática para distribuição e monetização.</p>
 
           <h2>Curadoria e fontes</h2>
-          <p>O Neo Play busca indicar a origem conhecida de cada item e diferenciar conteúdo próprio, jogos de parceiros e registros arquivados. Quando a autorização ou a titularidade não puder ser confirmada, o item poderá ser removido do catálogo ou deixar de ser indexado.</p>
+          <p>O Zap Game busca indicar a origem conhecida de cada item e diferenciar conteúdo próprio, jogos de parceiros e registros arquivados. Quando a autorização ou a titularidade não puder ser confirmada, o item poderá ser removido do catálogo ou deixar de ser indexado.</p>
 
           <h2>Pedido de remoção</h2>
           <p>O titular ou representante autorizado que identificar uma possível violação deve informar o título ou URL da ficha, explicar qual material está sendo contestado, comprovar a titularidade ou representação e indicar uma forma de retorno. O pedido será analisado e o acesso poderá ser suspenso enquanto os dados são verificados.</p>

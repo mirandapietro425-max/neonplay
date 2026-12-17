@@ -1,26 +1,34 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import { DM_Mono, Outfit } from 'next/font/google'
 import { GoogleAnalytics } from '@/components/google-analytics'
+import { WebVitals } from '@/components/web-vitals'
+import { ADSENSE_CLIENT } from '@/lib/adsense'
+import { SEO_SITE_ORIGIN } from '@/lib/seo'
 import './globals.css'
 
-const siteOrigin = 'https://www.zapgame.com.br'
-const siteDescription = 'Encontre jogos de navegador para jogar online sem baixar no Neo Play. Explore arcade, ação, aventura, esporte e puzzles em um catálogo com curadoria editorial.'
+const outfit = Outfit({ subsets: ['latin'], variable: '--font-outfit', display: 'swap', preload: true })
+const dmMono = DM_Mono({ subsets: ['latin'], variable: '--font-dm-mono', display: 'swap', preload: true, weight: ['400', '500'] })
+const siteOrigin = SEO_SITE_ORIGIN
+const siteDescription = 'Encontre jogos online grátis para jogar no navegador, no PC ou no celular, sem baixar nada. Explore arcade, ação, aventura, esporte e puzzles no Zap Game.'
 const adsenseEnabled = Boolean(
   process.env.NEXT_PUBLIC_ADSENSE_HOME_SLOT || process.env.NEXT_PUBLIC_ADSENSE_DETAIL_SLOT,
 )
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin),
-  title: 'Neo Play — jogos de navegador para jogar online',
+  title: 'Jogos online grátis no navegador | Zap Game',
   description: siteDescription,
-  applicationName: 'Neo Play',
+  applicationName: 'Zap Game',
   keywords: [
+    'jogos online grátis',
     'jogos clássicos',
     'jogos para jogar online',
     'jogos de navegador',
     'jogos de arcade',
-    'jogos online',
-    'Neo Play',
+    'jogos para jogar rápido',
+    'jogos multiplayer no navegador',
+    'Zap Game',
   ],
   alternates: { canonical: siteOrigin },
   robots: {
@@ -37,18 +45,18 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'pt_BR',
-    siteName: 'Neo Play',
+    siteName: 'Zap Game',
     url: siteOrigin,
-    title: 'Neo Play — jogos de navegador para jogar online',
+    title: 'Jogos online grátis no navegador | Zap Game',
     description: siteDescription,
     images: [{
       url: '/brand/zapgame-og.webp',
-      alt: 'Neo Play: catálogo curado de jogos de navegador e guias editoriais',
+      alt: 'Zap Game: catálogo curado de jogos de navegador e guias editoriais',
     }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Neo Play — jogos de navegador para jogar online',
+    title: 'Jogos online grátis no navegador | Zap Game',
     description: siteDescription,
     images: ['/brand/zapgame-og.webp'],
   },
@@ -67,8 +75,7 @@ const structuredData = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Neo Play',
-    alternateName: 'ZapGame',
+    name: 'Zap Game',
     url: siteOrigin,
     inLanguage: 'pt-BR',
     description: siteDescription,
@@ -77,7 +84,7 @@ const structuredData = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
-    name: 'Neo Play',
+    name: 'Zap Game',
     url: siteOrigin,
     inLanguage: 'pt-BR',
     applicationCategory: 'GameApplication',
@@ -91,23 +98,23 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="pt-BR">
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preload" as="image" href="/brand/zapgame-hero-redesign.webp" type="image/webp" fetchPriority="high" />
         <link rel="preconnect" href="https://games.assets.gamepix.com" />
         {adsenseEnabled && (
           <script
             async
-            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9532843897939144"
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
             crossOrigin="anonymous"
           />
         )}
       </head>
-      <body className="antialiased">
+      <body className={`${outfit.variable} ${dmMono.variable} antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         <GoogleAnalytics />
+        <WebVitals />
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

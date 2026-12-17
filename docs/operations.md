@@ -1,4 +1,4 @@
-# Operação do Neo Play
+# Operação do Zap Game
 
 ## Variáveis do ambiente
 
@@ -9,6 +9,7 @@ Configure estas variáveis no projeto de produção:
 | `GAMEPIX_API_KEY` | Catálogo server-side do GamePix | Sim para o catálogo GamePix |
 | `GAMEMONETIZE_FEED_URL` | Feed oficial JSON/XML do GameMonetize | Não |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 | Não, mas necessária para medir o site no GA4 |
+| `NEXT_PUBLIC_ADSENSE_CLIENT` | ID `ca-pub-...` do publisher usado pelo script e pelos blocos AdSense | Não; padrão é o publisher já configurado no projeto |
 | `NEXT_PUBLIC_ADSENSE_HOME_SLOT` | Bloco responsivo de publicidade na home | Não, só depois de criar o bloco no AdSense |
 | `NEXT_PUBLIC_ADSENSE_DETAIL_SLOT` | Bloco responsivo opcional nas fichas de jogos | Não, só depois de criar e revisar o bloco no AdSense |
 | `GAMEZOP_API_URL` | Endpoint oficial Gamezop no adaptador server-side | Não; deve conter `{propertyId}` |

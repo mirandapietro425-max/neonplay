@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { SEO_SITE_ORIGIN } from '@/lib/seo'
 import { trackGameEvent } from '@/components/analytics-events'
 
 interface ShareGameButtonsProps {
@@ -14,21 +15,11 @@ export function ShareGameButtons({ title, slug, category = '', source = '' }: Sh
   const [copied, setCopied] = useState(false)
   const [canShare, setCanShare] = useState(false)
   const shareText = `Jogue ${title} no Zap Game`
-  const shareUrl = `https://www.zapgame.com.br/jogos/${slug}`
+  const shareUrl = `${SEO_SITE_ORIGIN}/jogos/${slug}`
   const encodedText = encodeURIComponent(shareText)
   const encodedUrl = encodeURIComponent(shareUrl)
 
-  function trackShare(method: string) {
-    trackGameEvent('share', {
-      method,
-      content_type: 'game',
-      item_id: slug,
-      game_slug: slug,
-      game_title: title,
-      game_category: category,
-      game_source: source,
-    })
-  }
+  function trackShare(method: string) { trackGameEvent('share', { method, content_type: 'game', item_id: slug, game_slug: slug, game_title: title, game_category: category, game_source: source }) }
 
   useEffect(() => {
     setCanShare(typeof navigator !== 'undefined' && typeof navigator.share === 'function')
@@ -51,7 +42,7 @@ export function ShareGameButtons({ title, slug, category = '', source = '' }: Sh
         await navigator.share({ title: shareText, text: shareText, url: shareUrl })
         trackShare('native')
       } catch {
-        // Fechar a caixa de compartilhamento não conta como compartilhamento concluído.
+        // O usuário pode fechar a caixa de compartilhamento sem concluir.
       }
       return
     }

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-export const SEO_SITE_ORIGIN = 'https://www.zapgame.com.br'
+export const SEO_SITE_ORIGIN = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.zapgame.com.br').replace(/\/+$/, '')
 export const SEO_SITE_URL = `${SEO_SITE_ORIGIN}/`
 export const DEFAULT_SOCIAL_IMAGE = '/brand/zapgame-og.webp'
 
@@ -18,7 +18,7 @@ export function createPageMetadata({
   description,
   path,
   image = DEFAULT_SOCIAL_IMAGE,
-  imageAlt = `${title} — Neo Play`,
+  imageAlt = `${title} — Zap Game`,
   type = 'website',
 }: PageSeoOptions): Metadata {
   const canonical = path === '/' ? SEO_SITE_ORIGIN : new URL(path, SEO_SITE_URL).href
@@ -31,7 +31,7 @@ export function createPageMetadata({
     openGraph: {
       type,
       locale: 'pt_BR',
-      siteName: 'Neo Play',
+      siteName: 'Zap Game',
       url: canonical,
       title,
       description,

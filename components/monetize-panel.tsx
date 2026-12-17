@@ -10,7 +10,7 @@ export function MonetizePanel() {
         <p className="zg-kicker">GAMEMONETIZE.COM · TRANSPARÊNCIA PRIMEIRO</p>
         <h2 id="monetize-title">Mais jogos, melhor descoberta, receita sustentável.</h2>
           <p>
-            O Neo Play cresce com sessões qualificadas, GameMonetize.com identificado e publicidade responsável.
+            O Zap Game cresce com sessões qualificadas, GameMonetize.com identificado e publicidade responsável.
           Nenhuma receita é estimada como garantida: os resultados reais dependem dos relatórios dos parceiros,
           do tráfego e da aprovação das plataformas.
         </p>
@@ -36,7 +36,7 @@ export function MonetizePanel() {
         <article>
           <ShieldCheck size={20} aria-hidden="true" />
           <strong>Sem promessa artificial</strong>
-          <span>O Neo Play não publica receita estimada como se fosse resultado real.</span>
+          <span>O Zap Game não publica receita estimada como se fosse resultado real.</span>
         </article>
       </div>
     </section>

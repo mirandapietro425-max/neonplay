@@ -59,5 +59,18 @@ export default function QuizPage() {
       </> : <section className="zg-quiz-result" aria-live="polite"><div className="zg-quiz-result-top"><div><p className="zg-kicker">COMBINAÇÃO ENCONTRADA</p><h2>Seu próximo jogo está aqui.</h2><p>Comece pela primeira opção e explore as outras se quiser comparar estilos.</p></div><img src="/brand/quiz-icon-strategy.webp" alt="" /></div><div className="zg-quiz-result-grid">{result.map((game, index) => <Link className="zg-quiz-result-card" key={game.href} href={game.href} onClick={() => trackGameEvent('quiz_recommendation_click', { quiz: 'qual_jogo_escolher', game_title: game.title, position: index + 1 })}><span className="zg-quiz-rank">0{index + 1}</span><span className="zg-quiz-result-title">{game.title}</span><small>{game.reason}</small><b>Ver ficha <span>↗</span></b></Link>)}</div><button className="zg-reset" onClick={restart}>↺ Refazer o quiz</button></section>}
     </section>
     <section className="zg-quiz-footer-cta"><div><p className="zg-kicker">AINDA EXPLORANDO?</p><h2>Compare antes de jogar.</h2></div><Link className="zg-primary-btn" href="/guias/comparativo-jogos-de-navegador">Abrir comparativo <span>↗</span></Link></section>
+    <section className="zg-guide-category-links" aria-labelledby="quiz-context-title">
+      <p className="zg-kicker">COMO ESCOLHER</p>
+      <h2 id="quiz-context-title">O que o quiz leva em conta</h2>
+      <p>As recomendações cruzam seu tempo disponível, se você quer jogar sozinho ou acompanhado e o estilo de partida que prefere. O resultado organiza seis títulos selecionados pela curadoria; consulte cada ficha para conferir a descrição, a fonte e os recursos informados para a versão disponível.</p>
+      <div className="zg-guide-category-link-list">
+        <Link href="/guias/jogos-para-partidas-curtas">Jogos para partidas curtas</Link>
+        <Link href="/guias/jogos-para-jogar-com-amigos">Jogos para jogar com amigos</Link>
+        <Link href="/jogos/categoria/esporte">Jogos de esporte</Link>
+        <Link href="/jogos/categoria/acao">Jogos de ação</Link>
+        <Link href="/jogos/categoria/puzzle">Jogos de puzzle</Link>
+        <Link href="/jogos/categoria/estrategia">Jogos de estratégia</Link>
+      </div>
+    </section>
   </div></main>
 }

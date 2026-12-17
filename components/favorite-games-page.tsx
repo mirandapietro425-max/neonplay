@@ -22,9 +22,11 @@ function readFavorites() {
 
 export function FavoriteGamesPage() {
   const [favorites, setFavorites] = useState<FavoriteGame[]>([])
+  const [hasLoaded, setHasLoaded] = useState(false)
 
   useEffect(() => {
     setFavorites(readFavorites())
+    setHasLoaded(true)
   }, [])
 
   function clearFavorites() {
@@ -39,7 +41,7 @@ export function FavoriteGamesPage() {
   return <main className="zg-shell zg-detail-shell">
     <div className="zg-wrap">
       <header className="zg-topbar">
-        <Link href="/" aria-label="Neo Play início"><img className="zg-logo" src="/brand/neo-play-logo.svg" alt="Neo Play" /></Link>
+        <Link href="/" aria-label="Zap Game início"><img className="zg-logo" src="/brand/zapgame-logo.svg" alt="Zap Game" /></Link>
         <nav className="zg-nav" aria-label="Navegação principal"><Link href="/#catalogo">Jogos</Link><Link href="/guias">Guias</Link><Link href="/favoritos" aria-current="page">Favoritos</Link></nav>
         <Link className="zg-top-cta zg-top-link" href="/#catalogo">Explorar jogos</Link>
       </header>
@@ -52,13 +54,13 @@ export function FavoriteGamesPage() {
           <p>Salve uma ficha para reencontrá-la depois neste dispositivo. A lista fica no navegador e não exige conta.</p>
         </section>
 
-        {favorites.length > 0 ? <>
+        {!hasLoaded ? <div className="zg-empty" role="status"><p>Carregando seus favoritos salvos neste dispositivo…</p></div> : favorites.length > 0 ? <>
           <div className="zg-catalog-toolbar"><span className="zg-result-line"><span>{favorites.length} {favorites.length === 1 ? 'jogo salvo' : 'jogos salvos'}</span></span><button type="button" className="zg-reset" onClick={clearFavorites}>Limpar favoritos</button></div>
           <div className="zg-related-grid zg-favorites-grid">{favorites.map((game) => <Link className="zg-related-card" key={game.slug} href={`/jogos/${game.slug}`}><img src={game.image} alt={`Capa de ${game.title}`} loading="lazy" /><span>{game.title}</span><small>{game.category}</small></Link>)}</div>
         </> : <div className="zg-empty"><h2>Nenhum favorito salvo.</h2><p>Abra uma ficha e use “Salvar nos favoritos” para montar sua lista.</p><Link className="zg-primary-btn zg-top-link" href="/#catalogo">Explorar catálogo <span aria-hidden="true">↗</span></Link></div>}
       </article>
 
-      <footer className="zg-footer"><img src="/brand/neo-play-logo.svg" alt="Neo Play" /><span>Um memorial vivo dos jogos que marcaram época. © Neo Play · <Link href="/sobre">Sobre</Link> · <Link href="/privacidade">Privacidade</Link> · <Link href="/termos">Termos</Link> · <Link href="/contato">Contato</Link></span></footer>
+      <footer className="zg-footer"><img src="/brand/zapgame-logo.svg" alt="Zap Game" /><span>Um memorial vivo dos jogos que marcaram época. © Zap Game · <Link href="/sobre">Sobre</Link> · <Link href="/privacidade">Privacidade</Link> · <Link href="/termos">Termos</Link> · <Link href="/contato">Contato</Link></span></footer>
     </div>
   </main>
 }

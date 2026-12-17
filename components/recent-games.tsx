@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
+import { OptimizedGameImage } from '@/components/optimized-game-image'
 
 type RecentGame = {
   slug: string
@@ -57,7 +58,7 @@ export function RecentGames({ slug, title, category, image }: RecentGamesProps) 
     </div>
     <div className="zg-related-grid">
       {recentGames.map((game) => <Link className="zg-related-card" key={game.slug} href={`/jogos/${game.slug}`}>
-        <img src={game.image} alt={`Capa de ${game.title}`} loading="lazy" />
+        <OptimizedGameImage src={game.image} alt={`Capa de ${game.title}`} />
         <span>{game.title}</span>
         <small>{game.category}</small>
       </Link>)}

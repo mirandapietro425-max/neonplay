@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 
-const CATALOG_LIMIT = 1000
+const CATALOG_LIMIT = 1500
 const CATEGORY_IDS = {
   'a46f6ba4-0fe9-419e-945c-12d4ab0cf582': 'puzzle',
   '5690a2a7-24a5-4ad5-80d0-289a7e53fd37': 'estrategia',
@@ -171,14 +171,21 @@ async function main() {
     return
   }
 
-  const response = await fetch(`https://games.gamepix.com/games?sid=${encodeURIComponent(sid)}&limit=1000&offset=0`, {
-    headers: { accept: 'application/json' },
-    signal: AbortSignal.timeout(20000),
-  })
-  if (!response.ok) throw new Error(`GamePix respondeu HTTP ${response.status}. A chave, a conta ou o endpoint precisam ser conferidos.`)
+  const pageSize = 500
+  const offsets = Array.from({ length: Math.ceil(CATALOG_LIMIT / pageSize) }, (_, index) => index * pageSize)
+  const pages = await Promise.all(offsets.map(async (offset) => {
+    const response = await fetch(`https://games.gamepix.com/games?sid=${encodeURIComponent(sid)}&limit=${pageSize}&offset=${offset}`, {
+      headers: { accept: 'application/json' },
+      signal: AbortSignal.timeout(20000),
+    })
+    if (!response.ok) throw new Error(`GamePix respondeu HTTP ${response.status} na página offset=${offset}. A chave, a conta ou o endpoint precisam ser conferidos.`)
 
-  const payload = await response.json()
-  const rawRecords = Array.isArray(payload) ? payload : Array.isArray(payload?.data) ? payload.data : Array.isArray(payload?.games) ? payload.games : []
+    const payload = await response.json()
+    const records = Array.isArray(payload) ? payload : Array.isArray(payload?.data) ? payload.data : Array.isArray(payload?.games) ? payload.games : null
+    if (!records) throw new Error(`GamePix retornou formato inesperado na página offset=${offset}.`)
+    return records
+  }))
+  const rawRecords = pages.flat()
   if (rawRecords.length === 0) throw new Error('O feed GamePix retornou zero registros ou um formato inesperado; nenhum resultado foi inventado.')
 
   const invalidRecords = []

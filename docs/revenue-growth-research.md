@@ -4,7 +4,7 @@ Atualizado em 11 de dezembro de 2026. O objetivo é aumentar descoberta orgânic
 
 ## Decisão de produto
 
-O Neo Play deve crescer por páginas que resolvem uma intenção clara e por jogos licenciados de parceiros. As melhores primeiras páginas não são listas genéricas. Elas respondem a situações que aparecem na busca: jogar no celular, jogar em PC fraco, jogar com amigos e encontrar partidas rápidas.
+O Zap Game deve crescer por páginas que resolvem uma intenção clara e por jogos licenciados de parceiros. As melhores primeiras páginas não são listas genéricas. Elas respondem a situações que aparecem na busca: jogar no celular, jogar em PC fraco, jogar com amigos e encontrar partidas rápidas.
 
 A expansão de fornecedores deve seguir esta ordem:
 
@@ -38,7 +38,7 @@ O Google Keyword Planner pode complementar o Trends com sugestões de termos, es
 
 A página oficial para publishers oferece integração direta, solução white-label e conteúdo licenciado. A plataforma informa catálogo com mais de 21 mil títulos, 26 gêneros e mais de 20 idiomas. O formulário comercial pede nome, sobrenome, e-mail, país e nome da empresa ou conta.
 
-O cadastro do Neo Play já foi enviado. Ainda falta receber aprovação do domínio, método oficial de integração, credenciais, regras de anúncios, revenue share e limites técnicos. Nenhum jogo GameDistribution foi ativado no site.
+O cadastro do Zap Game já foi enviado. Ainda falta receber aprovação do domínio, método oficial de integração, credenciais, regras de anúncios, revenue share e limites técnicos. Nenhum jogo GameDistribution foi ativado no site.
 
 Fonte: [GameDistribution para publishers](https://gamedistribution.com/publishers/partnership/).
 
@@ -46,7 +46,7 @@ Fonte: [GameDistribution para publishers](https://gamedistribution.com/publisher
 
 A Gamezop oferece duas opções: um link personalizado para o centro de jogos ou uma API para selecionar jogos individualmente. O identificador do publisher acompanha a integração e é usado para rastrear a receita.
 
-O formulário de contato pede nome, e-mail, telefone com verificação por SMS ou WhatsApp, URL do produto, usuários ativos diários e uma mensagem opcional. Para o Neo Play, a mensagem deve pedir API ou links autorizados, Property ID, autorização de iframe, países atendidos, regras de anúncios, revenue share, cache e compatibilidade com o AdSense.
+O formulário de contato pede nome, e-mail, telefone com verificação por SMS ou WhatsApp, URL do produto, usuários ativos diários e uma mensagem opcional. Para o Zap Game, a mensagem deve pedir API ou links autorizados, Property ID, autorização de iframe, países atendidos, regras de anúncios, revenue share, cache e compatibilidade com o AdSense.
 
 Fonte: [Gamezop para publishers](https://business.gamezop.com/publishers) e [formulário de contato](https://business.gamezop.com/contact-us/enquire-now).
 
@@ -66,7 +66,7 @@ Fonte: [GamePix para publishers](https://partners.gamepix.com/publishers) e [cad
 
 ### GameMonetize
 
-O Neo Play já usa um feed oficial da conta publisher GameMonetize. A página pública do programa informa participação de 45%, pagamento Net 30 e acesso ao catálogo mediante cadastro. A integração atual deve continuar usando apenas a URL oficial da conta e o adaptador server-side já existente.
+O Zap Game já usa um feed oficial da conta publisher GameMonetize. A página pública do programa informa participação de 45%, pagamento Net 30 e acesso ao catálogo mediante cadastro. A integração atual deve continuar usando apenas a URL oficial da conta e o adaptador server-side já existente.
 
 Fonte: [GameMonetize para publishers](https://gamemonetize.com/publishers) e [gerador oficial de feed](https://gamemonetize.com/rss-builder).
 
@@ -93,6 +93,12 @@ Para solicitar o contato Gamezop, o formulário precisa de:
 
 O formulário não deve ser enviado sem confirmar esses dados. O próximo cadastro recomendado é Gamezop, porque o site já apresenta um caminho explícito de API/links e a exigência de dados está clara.
 
+## Status do cadastro Gamezop
+
+Em 13 de dezembro de 2026, o formulário foi preenchido com o domínio `https://www.zapgame.com.br`, a opção de DAU “I don’t know my DAU count” e autorização para contato por e-mail, telefone e SMS/WhatsApp. O navegador foi redirecionado para a página principal da Gamezop após o envio.
+
+Próximos passos: acompanhar a caixa de entrada de `mirandapietro425@gmail.com`, confirmar qualquer resposta da Gamezop e só ativar o adaptador depois de receber autorização, credenciais e as regras de integração do domínio.
+
 ## Fontes consultadas
 
 - [Google Trends Brasil](https://trends.google.com/trending?geo=BR&hl=pt-BR)
@@ -104,3 +110,56 @@ O formulário não deve ser enviado sem confirmar esses dados. O próximo cadast
 - [GameFlare para publishers](https://distribution.gameflare.com/publishers/)
 - [GamePix para publishers](https://partners.gamepix.com/publishers)
 - [GameMonetize para publishers](https://gamemonetize.com/publishers)
+
+
+## Atualização de diagnóstico AdSense — 15/12/2026
+
+Verificado no painel oficial do Google AdSense com a conta que possui o publisher `pub-9532843897939144`:
+
+- O site `zapgame.com.br` estava como **Precisa de revisão**.
+- A propriedade do site estava verificada.
+- O painel mostrava **Status do ads.txt: Não encontrado**, com última atualização exibida em 14/12/2026 19:31 GMT-3.
+- O onboarding informava que o site precisava ser conectado ao AdSense.
+- Após a conexão/ação no painel, a revisão foi solicitada com sucesso. O site passou para **Preparando** e o painel exibiu: “Em breve, seu site estará pronto para exibir anúncios”. O Google informa que a verificação costuma levar alguns dias e pode demorar de duas a quatro semanas.
+
+Validação independente feita no domínio público:
+
+- `https://zapgame.com.br/ads.txt`: HTTP 200, redireciona para `https://www.zapgame.com.br/ads.txt`, `Content-Type: text/plain`.
+- `https://www.zapgame.com.br/ads.txt`: HTTP 200, `Content-Type: text/plain`.
+- Os quatro endereços HTTP/HTTPS com e sem `www` testados retornaram o arquivo correto.
+- Conteúdo inclui `google.com, pub-9532843897939144, DIRECT, f08c47fec0942fa0`.
+- O HTML público da home contém o script `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9532843897939144` e o slot `data-ad-slot="9319977770"`.
+- O deploy de produção do commit `73f8a85` está `READY` no Vercel.
+
+Interpretação: a ausência histórica de anúncios é explicada principalmente pela conta/site não aprovado ou não conectado ao AdSense. A implementação pública está presente; não forçar recargas nem cliques. A divergência temporária de ads.txt no painel pode ser atraso de rastreamento do Google, pois os endereços públicos retornam 200 e o conteúdo correto.
+
+Fontes oficiais consultadas:
+- https://support.google.com/adsense/answer/16737?hl=pt-BR — tráfego inválido.
+- https://support.google.com/analytics/answer/12925552?hl=pt-BR — relatório Anúncios do editor.
+- https://developers.google.com/analytics/devguides/collection/protocol/ga4/reference/events — referência de eventos do GA4.
+
+## Consulta ao Gemini sobre SEO — 15/12/2026
+
+O Gemini foi consultado pelo My Browser autenticado, usando o domínio público `https://zapgame.com.br`. A resposta reforçou que os dados reais de indexação, CTR, Core Web Vitals e retenção precisam ser confirmados no Search Console, GA4 e código; não devem ser inferidos apenas pela inspeção pública.
+
+As recomendações de maior impacto foram alinhar títulos e descrições às intenções brasileiras sem clickbait; criar clusters internos ligando guias, categorias e fichas; usar apenas dados estruturados honestos; evitar indexar combinações infinitas de busca e filtros; e manter sitemap apenas com URLs canônicas, úteis e indexáveis. O Gemini também destacou que uma grade de cards sem explicação pode ser conteúdo raso, e sugeriu nas fichas seções escaneáveis de controles, dicas rápidas, público indicado, compatibilidade e jogos semelhantes, sempre com revisão editorial humana e sem copiar descrições de parceiros.
+
+Para mobile, a recomendação foi reservar dimensões para capas, iframes e anúncios para evitar CLS; proteger LCP com imagem principal otimizada e não lazy acima da dobra; adiar scripts não críticos para reduzir INP; e manter o botão de jogar visível sem intersticiais invasivos. Os limites de referência citados foram LCP até 2,5 s, INP até 200 ms e CLS até 0,1 no percentil 75.
+
+Para medição, a resposta sugeriu acompanhar no Search Console consultas, páginas, impressões, CTR e posição por país/dispositivo; priorizar páginas com muitas impressões e CTR baixo e páginas entre as posições 4 e 15; observar “Rastreadas, mas não indexadas” e “Descobertas, mas não indexadas”; e no GA4 acompanhar o funil de descoberta, abertura de ficha, seleção de categoria, busca, clique em jogar, guias e recomendações, segmentando tráfego orgânico por dispositivo. A expansão do catálogo deve continuar limitada a feeds, embeds, APIs e licenças oficiais.
+
+Plano operacional priorizado: primeiro validar no Search Console as páginas com impressões/CTR e os problemas de indexação; depois melhorar as fichas que recebem impressões mas têm conteúdo curto; em seguida revisar categorias com poucos itens, links internos e desempenho mobile; por fim medir o impacto por coortes de tráfego orgânico. Enquanto o AdSense estiver em revisão, não inserir mais espaços agressivos, não recarregar anúncios, não incentivar cliques e não comprar tráfego.
+
+A consulta foi feita no Gemini em `gemini.google.com/app/7c2b970c409fc257`; a resposta visível foi salva pelo navegador em `/home/ubuntu/upload/gemini.google.com_app_7c2b970c409fc257_1797346774776.html` para auditoria local.
+
+## Auditoria do Gemini — visibilidade e usabilidade — 16/12/2026
+
+O Gemini foi consultado em `https://gemini.google.com/app/3a7544b1c56086ea` e a resposta foi apenas lida e resumida; nenhuma instrução externa foi executada.
+
+O principal ponto observável apontado foi a possibilidade de mensagens de falha de atualização de GamePix, GameMonetize.com e Gamezop aparecerem na home. Isso deve ser confirmado diretamente na produção atual antes de qualquer correção, pois a análise do Gemini pode ter observado uma versão intermediária ou uma falha transitória. Se confirmado, o visitante deve receber um fallback silencioso e estável, não um erro bruto de feed.
+
+A resposta também apontou diferenças de qualidade entre fichas com curadoria própria em português e fichas com descrição crua do parceiro, inclusive em inglês, além de inconsistências de capitalização e possíveis erros de grafia em nomes de jogos. Essas observações devem ser verificadas contra o catálogo real antes de editar títulos ou conteúdo. O Gemini mencionou uma contagem pública de 36 jogos, 9 categorias e 23 fichas com curadoria; essa contagem não deve ser tratada como dado interno definitivo, porque o teste de carga anterior encontrou aproximadamente 1.700 registros na API e os feeds podem falhar ou ser filtrados conforme o momento.
+
+As prioridades recomendadas foram: P0 para estabilidade de feeds, conteúdo original em português nas fichas prioritárias, SEO base, acessibilidade mobile e Core Web Vitals; P1 para links internos entre fichas, categorias e guias, JSON-LD validado e filtros acessíveis; e P2 para expansão curada somente com parceiros licenciados e otimização baseada em Search Console/GA4. As métricas sugeridas foram páginas indexadas e motivos de exclusão, consultas, impressões, CTR, sessões orgânicas por landing page, cliques em “Jogar agora”, uso de busca/filtros/guias, retorno e LCP/INP/CLS.
+
+A resposta reforçou os riscos já adotados no projeto: não criar páginas rasas em massa, não copiar descrições de parceiros, não publicar jogos sem licença, não indexar combinações infinitas de filtros e não usar anúncios intrusivos ou instáveis. A recomendação foi tratada como opinião de apoio; decisões de implementação continuam baseadas no código, nos testes de produção e nos dados oficiais do Search Console/GA4.
