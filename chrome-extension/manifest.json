@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Zap Game – Arcade",
   "short_name": "Zap Game",
-  "description": "Descubra jogos no Zap Game e jogue minijogos originais mesmo sem internet.",
+  "description": "Acesse o catálogo Zap Game e jogue minijogos originais mesmo sem internet.",
   "version": "0.1.0",
   "minimum_chrome_version": "116",
   "action": {
@@ -19,6 +19,6 @@
     "https://www.zapgame.com.br/*"
   ],
   "content_security_policy": {
-    "extension_pages": "script-src 'self'; object-src 'self'; img-src 'self' data: https:"
+    "extension_pages": "script-src 'self'; object-src 'self'; img-src 'self' data: https:;"
   }
 }
