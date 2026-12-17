@@ -71,3 +71,7 @@ A regra interna de indexabilidade agora exige uma descrição específica com pe
 ### Última auditoria pública anterior a estas correções
 
 A execução do monitor em **16/12/2026** percorreu 1.726 URLs do sitemap e verificou 1.728 páginas, incluindo 11 categorias. Não reportou erros HTTP, canonical ou robots nessa execução; os problemas foram 10 grupos de metadados duplicados e 71 avisos de meta descriptions abaixo de 50 caracteres. As correções de geração de metadados foram gravadas em `main` em 17/12/2026. A auditoria diária seguinte e a publicação da Vercel ainda são necessárias para confirmar o resultado no domínio público.
+
+## Pesquisa qualitativa de SERP — 17/12/2026
+
+A amostra qualitativa de páginas concorrentes, lacunas editoriais e prioridades de conteúdo foi registrada em [`SEO-SERP-RESEARCH-PTBR-2026-12.md`](./SEO-SERP-RESEARCH-PTBR-2026-12.md). Ela não contém volumes ou posições medidos; Search Console continua necessário para validar as oportunidades.
