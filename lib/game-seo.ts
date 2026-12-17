@@ -7,7 +7,7 @@ const archivePlaceholder = /integra o acervo de jogos de .+? preservados para co
  */
 export function hasDistinctiveGameSummary(summary: string | null | undefined): boolean {
   const normalized = summary?.replace(/\s+/g, ' ').trim()
-  if (!normalized) return false
+  if (!normalized || normalized.length < 60) return false
   return !archivePlaceholder.test(normalized)
 }
 
