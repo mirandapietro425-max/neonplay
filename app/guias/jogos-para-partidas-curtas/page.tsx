@@ -7,7 +7,7 @@ import { createPageMetadata } from '@/lib/seo'
 
 export const metadata: Metadata = createPageMetadata({
   title: 'Jogos de navegador para partidas curtas | Zap Game',
-  description: 'Veja jogos de navegador classificados pela curadoria como opções para sessões curtas. Compare a proposta de cada título sem confundir ritmo editorial com duração garantida.',
+  description: 'Veja jogos de navegador para pausas curtas. Compare a proposta de cada título sem tratar ritmo editorial como duração garantida.',
   path: '/guias/jogos-para-partidas-curtas',
   image: '/brand/guide-quick-sessions.webp',
   imageAlt: 'Guia de jogos de navegador para partidas curtas',
