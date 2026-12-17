@@ -77,3 +77,8 @@ A execução do monitor em **16/12/2026** percorreu 1.726 URLs do sitemap e veri
 A pesquisa de SERP e concorrentes, agora com uma amostra quantitativa de consultas, posições observadas e estimativas de domínio (17/12/2026), está registrada em [`SEO-SERP-RESEARCH-PTBR-2026-12.md`](./SEO-SERP-RESEARCH-PTBR-2026-12.md). Os volumes e tráfego são estimativas de terceiros, não dados próprios; Search Console continua necessário para validar consultas, cliques, impressões e posições do Zap Game.
 
 A mesma pesquisa agora inclui demanda estimada de buscas por títulos já presentes no acervo e o estado editorial das fichas. Em 17/12/2026 foram adicionadas descrições originais a sete páginas históricas que tinham resumos curtos ou pouco úteis; páginas com origem pouco clara, como a cópia arquivada de Retro Bowl, continuam fora do índice até validação.
+
+
+## Atualização de intenção: multiplayer local vs. remoto — 17/12/2026
+
+A revisão de SERP encontrou resultados distintos para “jogos de dois jogadores no mesmo teclado”, “jogos para duas pessoas no mesmo computador” e “jogos cooperativos de navegador”. Por isso, os guias foram separados por necessidade: `/guias/jogos-para-jogar-com-amigos` apresenta opções locais documentadas; `/guias/tema/jogos-multiplayer-para-amigos` explica como confirmar uma sala online ou conexão entre dispositivos. Basketball Stars tem modo local no mesmo teclado informado pelo GamePix; Bomber Friends tem apenas uma etiqueta “Dois Jogadores” sem formato detalhado; Among at Easter não documenta conexão entre jogadores humanos. As fichas, comparativo e guias foram alinhados a essas evidências. Detalhes e fontes no relatório de SERP.
