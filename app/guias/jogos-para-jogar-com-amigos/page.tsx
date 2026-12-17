@@ -35,6 +35,20 @@ const localMultiplayerCandidates = [
     detail: 'A página do GamePix descreve um modo multiplayer local para duas pessoas, com disputa no mesmo teclado ou na mesma tela sensível ao toque. Isso não significa que dois celulares separados estejam conectados à mesma partida.',
     sourceUrl: 'https://www.gamepix.com/play/basket-slam-dunk-2',
   },
+  {
+    title: 'Clash Of Empires',
+    label: 'ESTRATÉGIA LOCAL 1V1',
+    reason: 'Duelo local entre dois jogadores, com conjuntos de teclas próprios para cada lado.',
+    detail: 'A GamePix descreve explicitamente um modo local para dois jogadores. O jogador azul usa W, A, S, D, Enter e F; o jogador vermelho usa as setas, Enter do teclado numérico e L.',
+    sourceUrl: 'https://www.gamepix.com/play/clash-of-empires',
+  },
+  {
+    title: 'Block Head Soccer',
+    label: 'FUTEBOL LOCAL 1V1',
+    reason: 'Partida local de futebol para duas pessoas, com controles separados no teclado.',
+    detail: 'A página do GamePix informa um modo de dois jogadores para multiplayer local. O primeiro usa W, A, S e D; o segundo usa as setas do teclado.',
+    sourceUrl: 'https://www.gamepix.com/play/block-head-soccer',
+  },
 ]
 
 function normalizeGameTitle(value: string) {
