@@ -29,10 +29,14 @@ export const gamePixEditorial: Record<string, GamePixEditorial> = {
     editorialNote: 'Texto editorial do Zap Game baseado na proposta apresentada pelo parceiro GamePix; a disponibilidade pode mudar conforme a versão externa.',
   },
   '35LBE': {
-    description: 'Basketball Stars leva o basquete para partidas diretas, com foco em arremessos, defesa e disputa entre equipes. A proposta é começar rapidamente e concentrar a atenção nos momentos decisivos de cada confronto.',
-    whyPlay: 'Funciona bem para quem quer uma experiência esportiva objetiva, sem precisar aprender sistemas complexos antes de jogar.',
-    audience: 'Indicado para fãs de basquete e para quem gosta de jogos competitivos de navegador.',
-    editorialNote: 'A ficha descreve a proposta editorial; modos, equipes e recursos podem variar conforme a versão oferecida pelo GamePix.',
+    description: 'Basketball Stars leva o basquete para partidas diretas, com foco em arremessos, defesa e disputa entre equipes. A página do parceiro documenta um modo local para duas pessoas no mesmo teclado, em partidas 1 contra 1 ou 2 contra 2.',
+    whyPlay: 'É uma opção para duas pessoas que estão no mesmo computador e querem dividir o teclado em uma partida rápida de basquete.',
+    audience: 'Indicado para fãs de basquete e para duas pessoas que possam jogar lado a lado no mesmo computador.',
+    editorialNote: 'O GamePix descreve o modo de dois jogadores como local e compartilhado no mesmo teclado. Isso não confirma partidas online entre dispositivos separados; confira os controles exibidos na versão aberta.',
+    headline: 'Basquete para duas pessoas no mesmo teclado',
+    controls: 'Jogador 1: W, A, S, D, B e Z/V. Jogador 2: setas, L e K. Controles descritos pelo parceiro GamePix.',
+    playerMode: { label: 'Dois jogadores locais no mesmo teclado (1 contra 1 ou 2 contra 2)', modes: ['MultiPlayer'], source: 'partner-stated' },
+    tags: ['basquete', 'dois jogadores', 'multiplayer local', 'teclado compartilhado'],
   },
   'NG7TT': {
     description: 'Among at Easter combina tarefas, cooperação e suspeita em uma aventura multiplayer com tema de Páscoa. O interesse vem de observar o grupo, cumprir objetivos e tentar perceber quem está agindo contra a equipe.',
