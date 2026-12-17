@@ -93,3 +93,78 @@ Fontes oficiais:
 - O próximo passo analítico depende de conectar o OpenSEO/Search Console e obter, pelo menos, 90 dias de impressões, cliques, CTR e posição por consulta e página. Só então faz sentido reorganizar prioridades com base em demanda observada.
 
 **Conclusão:** a maior oportunidade de conteúdo não é multiplicar páginas. É aumentar a utilidade verificável das páginas já existentes, principalmente nos guias de multiplayer e de desempenho em PC, e garantir que as páginas de categoria paginadas sejam descobertas sem gerar snippets repetidos.
+
+
+## 5. Rodada quantitativa de SERP — 17/12/2026
+
+Esta rodada acrescenta estimativas de demanda e uma captura de resultados orgânicos do Google para Brasil, português, desktop. Foram analisadas seis consultas principais em páginas de resultado de até dez posições e um segundo conjunto de termos long tail. Os volumes e a dificuldade vêm de uma base de SEO de terceiros; não são dados do Search Console nem garantem o mesmo resultado em toda localização ou dispositivo.
+
+### Consultas principais
+
+| Consulta | Buscas mensais estimadas | KD | Primeiros resultados observados | Leitura para o Zap Game |
+|---|---:|---:|---|---|
+| jogos online grátis | 550.000 | 75 | 1001Jogos #1, Poki #2, CrazyGames #3 | Demanda grande e competição forte; manter a home como destino principal, sem criar outra página genérica. |
+| jogos para jogar com amigos | 12.100 | 0 | Poki #1, Medley #2, CrazyGames #5 | Mistura portal de jogos, ideias de brincadeiras e listas editoriais; o conteúdo precisa explicar o tipo real de encontro e o modo de entrada. |
+| jogos online sem baixar | 1.600 | 87 | Poki #1, CrazyGames #2, Playhop #3 | Intenção já muito bem atendida por páginas generalistas; não é oportunidade rápida apenas reescrevendo title ou description. |
+| jogos de navegador para celular | 480 (média estimada; 1.000 em out./nov. de 2026) | 10 | Poki #1, CrazyGames #3, Playhop #4 | Menor escala, mas maior aderência ao posicionamento do catálogo e ao guia de dispositivo. |
+| jogos para PC fraco | 5.400 | 0 | Steam/Comunidade, TechTudo, Nuuvem e Epic | A SERP trata sobretudo de jogos instaláveis para PC; a consulta ampla não descreve bem a oferta de navegador. |
+| jogos de 2 jogadores online | Sem métrica retornada nesta coleta | — | Poki #1, 1001Jogos #2, CrazyGames #3 | A intenção é ambígua: resultados de topo descrevem jogos locais em uma mesma tela, não necessariamente partidas online entre aparelhos. |
+
+### Termos mais específicos que merecem teste
+
+| Consulta | Buscas mensais estimadas | KD | Observação |
+|---|---:|---:|---|
+| jogos online multiplayer navegador | 390 | 13 | CrazyGames #1, 1001Jogos #3, Poki #4; é a melhor correspondência entre consulta específica e proposta browser/multiplayer encontrada nesta amostra. |
+| jogos de navegador para PC fraco | 30 | indisponível | Consulta muito pequena, mas mais alinhada do que “jogos para PC fraco”. |
+| jogos leves para PC fraco online | 20 | 51 | Volume pequeno; não sustenta uma grande produção editorial independente. |
+| jogos de 2 jogadores no mesmo celular | 10 | indisponível | Consulta distinta de multiplayer online entre dispositivos; SERP inclui apps e páginas de jogos locais. |
+
+KD significa dificuldade de palavra-chave estimada pelo provedor, não probabilidade de ranquear nem dificuldade garantida. A ausência de KD em algumas consultas significa que a base não retornou esse dado.
+
+### Escala orgânica estimada dos principais domínios
+
+| Domínio | Tráfego orgânico mensal estimado | Palavras-chave orgânicas estimadas | Papel na amostra |
+|---|---:|---:|---|
+| zapgame.com.br | 124 | 6 | Projeto analisado |
+| poki.com | 15.139.356 | 23.155 | Portal direto; maior presença nas SERPs amostradas |
+| crazygames.com | 2.470.360 | 22.698 | Portal direto; recorrente em termos gerais, mobile e multiplayer |
+| 1001jogos.com.br | 654.015 | 9.544 | Portal direto em português; forte para termos gerais e jogos online |
+| playhop.com | 328.513 | 10.222 | Portal direto; aparece em jogos grátis, mobile e dois jogadores |
+
+Os números acima são estimativas de domínio para o mercado brasileiro, calculadas por ferramenta externa. Não equivalem a visitas medidas no servidor, sessões do GA4 ou cliques reais. A diferença de escala indica que competir agora somente por “jogos online grátis” seria pouco eficiente.
+
+### O que os portais líderes fazem para ganhar cobertura
+
+A amostra de palavras-chave ranqueadas mostra o Poki usando páginas de destino localizadas e específicas, como `/br/online`, `/br/celular`, `/br/2-jogadores` e páginas temáticas. A página `/br/online` aparece para várias variações amplas de jogos online; páginas específicas capturam intenção por dispositivo, modo ou tema. A CrazyGames também aparece com a home localizada `/br/` e páginas temáticas, por exemplo `/br/t/world-cup`. Isso sugere taxonomia forte e hubs úteis, não simplesmente repetição de palavras-chave em metadados.
+
+O 1001Jogos mantém a home no topo para várias expressões amplas. O Playhop participa com páginas generalistas e páginas de jogos para dois jogadores. O recorte de seis termos identificou Poki em quatro ou mais consultas, CrazyGames em várias e 1001Jogos como líder da busca genérica. O Zap Game não apareceu nas dez primeiras posições capturadas para nenhuma das seis consultas principais nesta rodada.
+
+### Lacunas observadas no próprio Zap Game
+
+1. **Sobreposição de intenção entre dois guias.** `/guias/jogos-para-jogar-com-amigos` e `/guias/tema/jogos-multiplayer-para-amigos` exibem os mesmos três títulos — Basketball Stars, Among at Easter e Bomber Friends — e explicações muito parecidas. Isso pode dividir sinais e confundir o usuário entre “jogar com amigos” de forma ampla e “multiplayer online” de forma específica.
+2. **Metadados editoriais ainda não utilizados.** `GamePixEditorial` já define `playerMode`, `compatibility` e `verifiedAt`, mas os itens examinados não os preenchem. Também existem campos para controles e sessão. O tipo de dados está preparado, mas não existe ainda uma matriz consistente de provas por jogo.
+3. **PC fraco é uma intenção mais ampla do que jogos de navegador.** A busca ampla de 5.400 por mês retorna listas de jogos instaláveis, comunidades e lojas. O guia atual do Zap Game é cauteloso, mas ainda não tem testes reproduzíveis por configuração de PC.
+4. **Mobile tem aderência melhor, mas falta evidência por título.** O volume estimado de “jogos de navegador para celular” é menor que o termo genérico, mas a SERP e a oferta do Zap Game alinham melhor. A página atual deve evoluir com controles e testes de tela/dispositivo, não com uma promessa universal.
+
+### Próximas ações recomendadas
+
+| Prioridade | Ação | Critério de conclusão |
+|---|---|---|
+| Alta | Consolidar os dois guias de amigos ou tornar cada um claramente distinto, sem repetir as mesmas três recomendações. | Um guia principal para descoberta social; qualquer página multiplayer específica só permanece com conteúdo e jogos que comprovem conexão online. |
+| Alta | Preencher uma matriz por jogo usando `playerMode`, `compatibility`, `controls` e `verifiedAt`. | Cada afirmação rotulada como teste do Zap Game, informação do parceiro ou não confirmada; número de participantes e forma de entrada só com evidência. |
+| Média | Ajustar o guia de PC fraco para a intenção específica de jogos de navegador, sem prometer desempenho. | Protocolo testado com sistema, navegador, memória/CPU disponíveis, data e resultado por título. |
+| Média | Evoluir o guia mobile com compatibilidade, orientação da tela e controles por jogo. | Testes separados para celular, tablet e desktop; nenhuma afirmação generalizada baseada em um teste isolado. |
+
+**Decisão:** priorizar a qualidade verificável dos guias já existentes e das fichas do catálogo. Não criar agora uma categoria ampla “2 jogadores” ou dezenas de páginas long tail: a oferta atual ainda não possui dados suficientes de modo e quantidade de participantes para sustentar essas páginas.
+
+### Fontes e método desta rodada
+
+- Captura de SERP e métricas de palavras-chave para Brasil/português realizada em 17/12/2026, com dados mensais disponíveis até novembro de 2026. Resultados orgânicos foram observados em desktop.
+- Estimativas de domínio e palavras-chave orgânicas obtidas na mesma ferramenta de pesquisa; devem ser comparadas posteriormente com Search Console e GA4.
+- [Poki — jogos online](https://poki.com/br/online), [Poki — celular](https://poki.com/br/celular), [Poki — 2 jogadores](https://poki.com/br/2-jogadores).
+- [CrazyGames — Brasil](https://www.crazygames.com/br/), [CrazyGames — jogos online com amigos](https://www.crazygames.com/br/t/multiplayer).
+- [1001Jogos](https://www.1001jogos.com.br/) e [Playhop](https://playhop.com/pt).
+- [California Games — jogos para jogar com amigos](https://californiagames.io/pt-br/jogos-para-jogar-com-amigos), [California Games — PC fraco](https://californiagames.io/pt-br/jogos-para-pc-fraco) e [GameOverdrive — jogos de navegador para amigos](https://gameoverdrive.com.br/jogos-navegador-gratis-jogar-amigos-2/).
+- Leitura de `app/guias/jogos-para-jogar-com-amigos/page.tsx`, `lib/intent-guides.ts` e `lib/gamepix-editorial.ts` na branch `main`.
+
+**Limite dos dados próprios:** Search Console e Google Analytics continuam desconectados no projeto OpenSEO. Portanto, esta rodada não identifica consultas que já geram impressões para o Zap Game, CTR, páginas com potencial de ganho ou posições reais do domínio. Conectar o Search Console é o próximo requisito para substituir estimativas por dados de primeira parte.
