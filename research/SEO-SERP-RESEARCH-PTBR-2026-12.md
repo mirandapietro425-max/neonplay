@@ -168,3 +168,52 @@ O 1001Jogos mantém a home no topo para várias expressões amplas. O Playhop pa
 - Leitura de `app/guias/jogos-para-jogar-com-amigos/page.tsx`, `lib/intent-guides.ts` e `lib/gamepix-editorial.ts` na branch `main`.
 
 **Limite dos dados próprios:** Search Console e Google Analytics continuam desconectados no projeto OpenSEO. Portanto, esta rodada não identifica consultas que já geram impressões para o Zap Game, CTR, páginas com potencial de ganho ou posições reais do domínio. Conectar o Search Console é o próximo requisito para substituir estimativas por dados de primeira parte.
+
+
+## 6. Oportunidades por título de jogo e correções editoriais — 17/12/2026
+
+Além das consultas por categoria, foram medidas buscas por títulos específicos que já aparecem no acervo histórico do Zap Game. A oportunidade aqui é melhorar páginas existentes, não publicar jogos novos nem criar páginas genéricas.
+
+| Título/consulta | Buscas mensais estimadas | KD | Situação encontrada no acervo | Ação |
+|---|---:|---:|---|---|
+| friday night funkin | 90.500 | 33 | Edição SWF arquivada com resumo curto e sem detalhe de jogabilidade | Descrição editorial nova; a ficha deixa explícito que se refere a uma cópia SWF arquivada. |
+| bubble shooter | 49.500 | 15 | Duas entradas parecidas; uma estava sem descrição útil e a outra tinha resumo básico | Não promover a entrada vazia por enquanto: evitar duas páginas muito semelhantes até decidir qual versão representa melhor o título. |
+| fireboy and watergirl | 18.100 | 26 | Resumo da entrada principal dizia apenas que era um puzzle/aventura em Flash de 2009 | Descrição editorial nova, com mecânica e cooperação local explicadas. |
+| super smash flash 2 | 8.100 | 4 | Já tinha descrição editorial própria | Manter e observar. |
+| bloons tower defense | 6.600 | 42 | O primeiro título já tinha descrição editorial; Bloons TD 5 tinha um relato pessoal de gameplay como resumo | Substituir o relato por descrição factual da estratégia e das torres. |
+| jacksmith | 5.400 | 7 | Já tinha descrição editorial própria | Manter e observar. |
+| kingdom rush | 5.400 | 55 | O registro do jogo original tinha metadados vazios e usava texto genérico de arquivo | Descrição editorial nova, baseada no material oficial da Ironhide. |
+| stick war | 3.600 | 0 | O resumo era apenas “O jogo em Flash Stick War.” | Descrição editorial nova, identificando a versão clássica em Flash e separando-a de Stick War: Saga. |
+| retro bowl | 3.600 | 40 | Registro do Internet Archive tem descrição “retro boo” e criador indicado apenas como “me” | **Não promover por enquanto.** A origem dessa cópia não está suficientemente clara para associá-la à versão oficial de Retro Bowl. |
+| papa's burgeria | 2.900 | 0 | Resumo era apenas o título, sem conteúdo útil | Descrição editorial nova baseada na página oficial da Flipline Studios. |
+| bloons td 5 | 1.900 | 7 | O resumo anterior era um comentário longo de alguém que jogou o arquivo | Descrição editorial nova, distinguindo a edição SWF arquivada das edições atuais. |
+| the impossible quiz | 1.900 | 9 | Registro sem descrição específica | Descrição editorial nova baseada na página original do criador no Newgrounds. |
+| age of war 2 | 720 | 0 | Já tinha descrição editorial própria | Manter e observar. |
+| run 3 game | 70 | indisponível | A ficha está presente no arquivo | Não priorizar em relação aos títulos com demanda maior. |
+
+KD é a pontuação de dificuldade estimada pela ferramenta; valor 0 não garante facilidade de ranqueamento.
+
+### Implementação feita na main
+
+No commit `b2dcd7781d40a25a02638915786435a5db929204`, o arquivo `lib/game-catalog.ts` passou a ter descrições editoriais originais para:
+- Friday Night Funkin' (Flash Edition);
+- Fireboy & Watergirl: Forest Temple;
+- Kingdom Rush;
+- Stick War;
+- Papa's Burgeria;
+- The Impossible Quiz;
+- Bloons TD 5.
+
+A descrição de Bloons TD 5 também substituiu um relato pessoal de gameplay. As fichas passam a explicar a proposta do jogo e a origem arquivada com mais precisão. O filtro do projeto continua exigindo descrição específica; nenhuma regra foi afrouxada para deixar mais páginas no índice. As páginas ainda dependem da disponibilidade do registro externo ao serem abertas.
+
+### Fontes consultadas para as descrições
+
+- [Friday Night Funkin' — página oficial no itch.io](https://ninja-muffin24.itch.io/funkin), que descreve o jogo de ritmo, a história e os controles do título.
+- [Fireboy & Watergirl — FAQ do jogo](https://www.fireboynwatergirl.com/?id=3&p=page), [Flashpoint Archive — registro do Forest Temple](https://flashpointarchive.org/view?id=e0059b62-ad8a-4d5e-bdc9-c59acffc954e) e [MobyGames — descrição da versão de navegador](https://www.mobygames.com/game/144769/the-forest-temple/), usados para separar cooperação local, elementos e objetivo.
+- [Kingdom Rush — Ironhide Game Studio](https://www.ironhidegames.com/Games/kingdom-rush) e [história oficial do estúdio](https://www.ironhidegames.com/AboutUs), que identificam a versão clássica e a proposta de defesa de torres.
+- [Stick War — página oficial](https://www.stickwar.com/), que distingue a série original em Flash de Stick War: Saga.
+- [Papa's Burgeria — Flipline Studios](https://www.flipline.com/games/papasburgeria/), fonte do desenvolvedor para a sequência de pedidos, preparo, montagem e controles por mouse.
+- [The Impossible Quiz — Newgrounds](https://www.newgrounds.com/portal/view/365143), fonte original do criador Splapp-me-do.
+- [Bloons TD 5 — Ninja Kiwi no Steam](https://store.steampowered.com/app/306020/Bloons_TD_5/) e [descrição da App Store](https://apps.apple.com/us/app/bloons-td-5/id563718995), fontes oficiais sobre torres, melhorias, mapas e missões.
+
+**Critério de prudência:** Retro Bowl permanece fora do índice enquanto não houver prova de que o registro arquivado corresponde ao jogo oficial. A entrada Bubble Shooter sem descrição também fica de fora até que seja possível distinguir as duas versões do arquivo, em vez de criar duas páginas quase duplicadas.
