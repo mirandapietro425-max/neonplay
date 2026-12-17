@@ -64,6 +64,7 @@ const browserDescriptions: Record<string, string> = {
 }
 
 const editorialArchiveSummaries: Record<string, string> = {
+  "bubble_shooter": "Esta versão de Bubble Shooter preservada no Internet Archive é atribuída a Ilion Dynamics Ltd. O registro descreve uma experiência de mirar e disparar bolhas para formar grupos de pelo menos três da mesma cor, usando o mouse. Esta ficha identifica especificamente essa cópia arquivada, que pode diferir de outras versões com o mesmo nome.",
   "super-smash-flash-2_202304": "Super Smash Flash 2 é um jogo de luta inspirado na série Super Smash Bros. Os personagens disputam arenas e tentam lançar os adversários para fora da tela. Os golpes aumentam a porcentagem de dano; quanto maior o dano acumulado, mais longe o personagem pode ser arremessado. O projeto reúne modos de partida e personagens de diferentes universos, conforme a descrição oficial do desenvolvedor.",
   "BTD1_flash": "Bloons TD é um jogo de estratégia no estilo defesa de torres. Posicione torres ao longo de um caminho para estourar os balões antes que alcancem o fim da rota. O dinheiro recebido durante as rodadas permite comprar novas torres e melhorar a defesa. A série Bloons Tower Defense começou como jogo de navegador em Flash, desenvolvido pela Ninja Kiwi.",
   "bloons-td-5": "Bloons TD 5 é um jogo de defesa de torres da série Bloons. Posicione torres ao longo das pistas, escolha melhorias e use habilidades para estourar as ondas de balões antes que escapem. A edição reúne diferentes mapas, missões e níveis de dificuldade. Esta ficha apresenta uma cópia SWF arquivada; recursos e funcionamento podem variar em relação às edições atuais.",
@@ -172,9 +173,14 @@ const rawCatalog: Omit<CatalogGame, 'slug' | 'searchScore' | 'platformFeatured'>
 ]
 
 const usedSlugs = new Set<string>()
+// Keep established public URLs stable when an archive title is clarified editorially.
+const stableSlugOverrides: Record<string, string> = {
+  bubble_shooter: 'bubble-shooter-2',
+}
+
 export const catalogGames: CatalogGame[] = rawCatalog.map((game) => {
   const baseSlug = slugify(game.title) || slugify(game.id)
-  let slug = baseSlug
+  let slug = stableSlugOverrides[game.id] ?? baseSlug
   if (usedSlugs.has(slug)) slug = `${baseSlug}-${slugify(game.id)}`
   if (usedSlugs.has(slug)) throw new Error(`Slug duplicado no catálogo: ${slug}`)
   usedSlugs.add(slug)
