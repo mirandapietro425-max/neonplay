@@ -35,7 +35,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!label || page === null || page < 2) return { title: 'Página não encontrada | Zap Game', robots: { index: false, follow: true } }
 
   const games = (await getCategoryCatalog()).filter((game) => game.category === category).sort(compareCategoryGames)
-  const indexableGames = games.filter(isIndexableGame)
   const totalPages = Math.ceil(games.length / CATEGORY_PAGE_SIZE)
   if (page > totalPages) return { title: 'Página não encontrada | Zap Game', robots: { index: false, follow: true } }
 
@@ -45,18 +44,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const start = startIndex + 1
   const end = Math.min(page * CATEGORY_PAGE_SIZE, games.length)
   const title = `Jogos de ${label} online — página ${page} | Zap Game`
-  const description = `${categoryIntros[category]} Página ${page}: jogos ${start}–${end} de ${games.length} no catálogo Zap Game.`
+  const pageContext = `Página ${page}: jogos ${start}–${end} de ${games.length}.`
+  const intro = categoryIntros[category].replace(/\s+/g, ' ').trim()
+  const introLimit = Math.max(24, 158 - pageContext.length - 1)
+  const introExcerpt = intro.length > introLimit
+    ? `${intro.slice(0, introLimit - 1).trimEnd()}…`
+    : intro
+  const pageDescription = `${introExcerpt} ${pageContext}`
   const canonical = paginatedCategoryHref(category, page)
   const imageCategory = category === 'outros' ? 'arcade' : category
   const image = `/brand/category-${imageCategory}.webp`
 
   return {
     title,
-    description: description.length > 158 ? `${description.slice(0, 155).trimEnd()}…` : description,
+    description: pageDescription,
     alternates: { canonical },
     robots: { index: pageIndexableGames.length > 0, follow: true },
-    openGraph: { type: 'website', locale: 'pt_BR', siteName: 'Zap Game', url: canonical, title, description, images: [{ url: image, alt: `Jogos de ${label} no Zap Game` }] },
-    twitter: { card: 'summary_large_image', title, description, images: [image] },
+    openGraph: { type: 'website', locale: 'pt_BR', siteName: 'Zap Game', url: canonical, title, description: pageDescription, images: [{ url: image, alt: `Jogos de ${label} no Zap Game` }] },
+    twitter: { card: 'summary_large_image', title, description: pageDescription, images: [image] },
   }
 }
 
@@ -83,7 +88,7 @@ export default async function CategoryPageNumbered({ params }: Props) {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
       name: title,
-      description,
+      description: pageDescription,
       url: canonical,
       inLanguage: 'pt-BR',
       mainEntity: {
@@ -121,7 +126,7 @@ export default async function CategoryPageNumbered({ params }: Props) {
       <section className="zg-category-hero">
         <nav className="zg-breadcrumbs" aria-label="Navegação estrutural"><Link href="/">Início</Link><span aria-hidden="true">/</span><Link href={categoryPageHref(category, 1)}>Jogos de {label}</Link><span aria-hidden="true">/</span><span aria-current="page">Página {page}</span></nav>
         <p className="zg-kicker">Explore por estilo</p>
-        <h1>Jogos de {label} · página {page}</h1>
+        <h1>Jogos de {label} online — página {page}</h1>
         <p>{description}</p>
         <span className="zg-category-count">{games.length} {games.length === 1 ? 'jogo nesta categoria' : 'jogos nesta categoria'}</span>
         <span className="zg-category-count">Página {page} de {totalPages}</span>
