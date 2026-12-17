@@ -110,7 +110,7 @@ export default async function IntentGuidePage({ params }: Props) {
         reason: candidate.reason,
         imageUrl: game.imageUrl,
         label: candidate.source === 'gamemonetize' ? 'SALA REMOTA · GAMEMONETIZE' : 'SALA REMOTA · GAMEPIX',
-        ...(candidate.sourceUrl ? { sourceUrl: candidate.sourceUrl } : {}),
+        ...(candidate.source === 'gamepix' ? { sourceUrl: candidate.sourceUrl } : {}),
       }]
     })
     : []
