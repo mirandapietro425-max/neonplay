@@ -8,7 +8,8 @@ import { intentGuides } from '@/lib/intent-guides'
 import { SEO_SITE_ORIGIN } from '@/lib/seo'
 
 const siteOrigin = SEO_SITE_ORIGIN
-export const revalidate = 600
+// Keep the sitemap refresh aligned with the one-hour partner-feed cache.
+export const revalidate = 3600
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [gamePixGames, gameMonetizeGames, gamezopGames] = await Promise.all([
