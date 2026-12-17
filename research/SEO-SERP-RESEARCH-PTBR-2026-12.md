@@ -259,3 +259,20 @@ A ferramenta retornou volumes estimados de 20 buscas/mês para “jogos multipla
 - Pesquisa de SERP para Brasil/português em desktop, capturada em 17/12/2026.
 
 **Decisão:** manter duas páginas. A primeira atende pessoas que querem jogar lado a lado; a segunda explica como confirmar multiplayer online entre dispositivos. Reunir tudo em uma única página ou chamar os modos locais de “jogos online com amigos” apagaria uma distinção importante para o usuário e criaria descrições contraditórias com as fichas.
+
+
+## 8. Guia de jogos de navegador para celular: compatibilidade e controles — 17/12/2026
+
+A consulta **“jogos de navegador para celular”** já tem destino próprio em `/guias/tema/jogos-de-navegador-no-celular`. A amostra de 17/12/2026 estimou 480 buscas mensais em média, com pico de 1.000 em outubro e novembro de 2026 e KD 10. A página atende uma intenção mais alinhada ao catálogo do que a consulta ampla “jogos para PC fraco”, cujos resultados são majoritariamente sobre jogos instaláveis.
+
+A revisão das páginas GamePix usadas como exemplos encontrou uma distinção editorial que precisava estar visível: suporte a navegador mobile e controles por toque são informações diferentes.
+
+| Jogo | O que a página GamePix informa | Decisão editorial |
+|---|---|---|
+| Basketball Stars | Navegador em computador e mobile; FAQ descreve controles táteis responsivos. O modo para duas pessoas é local, no mesmo teclado. | Marcar celular como compatibilidade informada pelo parceiro e explicar que isso não confirma multiplayer remoto ou modo local para dois celulares. |
+| Baby Hazel Bed Time | Navegador em computador e mobile; instruções consultadas descrevem cliques com mouse. | Marcar mobile como informado pelo parceiro, mas recomendar teste dos comandos na tela antes de continuar. |
+| Body Drop 3D | Navegador em computador e mobile; instruções consultadas descrevem mira e ações com mouse. | Marcar mobile como informado pelo parceiro, sem prometer adaptação de cada comando ao toque. |
+
+**Implementação em 17/12/2026:** os três registros editoriais agora apresentam compatibilidade mobile com fonte `partner-stated`; o guia detalha a diferença entre plataforma e método de controle, melhora as respostas de FAQ e mantém Basketball Stars separado de multiplayer remoto. Nenhuma compatibilidade foi classificada como testada pelo Zap Game. O conteúdo não afirma que todos os celulares, navegadores ou orientações de tela terão o mesmo resultado.
+
+**Fontes consultadas:** [GamePix — Basketball Stars](https://www.gamepix.com/play/basketball-stars), [GamePix — Baby Hazel Bed Time](https://www.gamepix.com/play/baby-hazel-bed-time) e [GamePix — Body Drop 3D](https://www.gamepix.com/play/body-drop-3d). Consulta em 17/12/2026. As informações de plataforma e controles são declarações do parceiro, não um teste independente em todos os aparelhos.
