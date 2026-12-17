@@ -15,13 +15,19 @@ export const metadata: Metadata = createPageMetadata({
 const featuredSlugs = [
   'super-smash-flash',
   'super-smash-flash-2',
-  'bubble-shooter',
+  'friday-night-funkin-flash-edition',
+  'fleeing-the-complex',
+  'escaping-the-prison',
+  'stealing-the-diamond',
+  'bloons-td-5',
   'age-of-war',
-  'bloons-td',
-  'jacksmith',
-  'kingdom-rush',
-  'retro-bowl',
-  'stick-war',
+  'age-of-war-2',
+  'bubble-shooter-2',
+  'fireboy-watergirl-alt',
+  'doodle-jump-flash-remake',
+  'run-3',
+  'ben-10-savage-pursuit',
+  'sonic-speedway',
 ]
 
 const featuredGames = catalogGames
