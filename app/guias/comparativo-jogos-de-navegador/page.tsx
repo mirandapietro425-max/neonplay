@@ -26,7 +26,7 @@ export default function ComparisonPage() {
     { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Comparativo de jogos de navegador', numberOfItems: comparisonGames.length, itemListElement: comparisonGames.map((game, index) => ({ '@type': 'ListItem', position: index + 1, name: game.title, url: `${SEO_SITE_ORIGIN}${game.href}` })) },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
       { '@type': 'Question', name: 'Qual é o melhor jogo de navegador para celular?', acceptedAnswer: { '@type': 'Answer', text: 'Não existe um melhor título universal. O comparativo indica propostas e mantém a compatibilidade móvel como a confirmar até que exista teste documentado.' } },
-      { '@type': 'Question', name: 'Quais jogos de navegador são bons para partidas rápidas?', acceptedAnswer: { '@type': 'Answer', text: 'Basketball Stars, Body Drop 3D e Baby Hazel Bed Time aparecem no comparativo com proposta de sessão curta. A duração de Bomber Friends permanece a confirmar.' } },
+      { '@type': 'Question', name: 'Quais jogos de navegador são bons para partidas rápidas?', acceptedAnswer: { '@type': 'Answer', text: 'Body Drop 3D, Basketball Stars, Battle Simulator - Counter Stickman e Baby Hazel Bed Time aparecem no comparativo com classificação editorial de sessão curta. Isso não representa uma duração cronometrada; a sessão real pode variar. A duração de Bomber Friends permanece a confirmar.' } },
       { '@type': 'Question', name: 'Quais jogos permitem jogar com outra pessoa no navegador?', acceptedAnswer: { '@type': 'Answer', text: 'Basketball Stars tem modo local para duas pessoas no mesmo teclado, segundo o GamePix. Bomber Friends aparece na categoria Dois Jogadores, mas o tipo de conexão não é explicado. Among at Easter não tem sala ou conexão entre jogadores humanos documentada na página consultada.' } },
     ] },
   ]
@@ -58,7 +58,7 @@ export default function ComparisonPage() {
 
       <h2>Perguntas frequentes</h2>
       <h3>Qual é o melhor jogo de navegador para celular?</h3><p>Não existe um melhor título universal. O comparativo indica propostas e mantém a compatibilidade móvel como a confirmar até que exista teste documentado.</p>
-      <h3>Quais jogos são bons para partidas rápidas?</h3><p>Basketball Stars, Body Drop 3D e Baby Hazel Bed Time aparecem no comparativo com proposta de sessão curta. A duração de Bomber Friends permanece a confirmar.</p>
+      <h3>Quais jogos são bons para partidas rápidas?</h3><p>Body Drop 3D, Basketball Stars, Battle Simulator - Counter Stickman e Baby Hazel Bed Time aparecem no comparativo com classificação editorial de sessão curta. Isso não representa uma duração cronometrada; a sessão real pode variar. A duração de Bomber Friends permanece a confirmar.</p>
       <h3>Quais jogos permitem jogar com outra pessoa?</h3><p>Basketball Stars tem modo local para duas pessoas no mesmo teclado, segundo o GamePix. Bomber Friends aparece na categoria “Dois Jogadores”, mas a página consultada não explica o tipo de conexão. Among at Easter não documenta uma sala ou conexão entre jogadores humanos.</p>
       <p><Link href="/contato">Encontrou uma informação incorreta? Envie uma correção ao Zap Game.</Link></p>
     </article>
