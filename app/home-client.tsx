@@ -232,10 +232,10 @@ export default function Page({ initialGames }: HomeClientProps) {
       <div className="zg-hero-copy">
         <div className="zg-eyebrow">Zap Game · jogos de navegador · sem instalação</div>
         <h1>Jogue agora.<br /><span>Descubra algo novo.</span></h1>
-        <p>Um catálogo curado de jogos online grátis para jogar no PC ou celular, sem baixar nada. Encontre uma partida rápida, um arcade conhecido ou sua próxima obsessão.</p>
+        <p>Um catálogo curado de jogos online grátis para jogar no PC ou celular, sem baixar nada. Encontre uma partida rápida, um arcade conhecido ou seu próximo favorito.</p>
         <div className="zg-hero-actions">
           <button className="zg-primary-btn" onClick={scrollToCatalog}>Explorar jogos <ArrowDown size={16} /></button>
-          <a className="zg-hero-secondary" href="#catalogo">Ver todo o catálogo <ArrowUpRight size={15} /></a>
+          <a className="zg-hero-secondary" href="#catalogo">Ver o catálogo completo <ArrowUpRight size={15} /></a>
         </div>
         <ul className="zg-hero-trust" aria-label="Características do Zap Game"><li>Grátis</li><li>Sem instalação</li><li>PC e celular</li></ul>
       </div>
@@ -279,8 +279,8 @@ export default function Page({ initialGames }: HomeClientProps) {
         {categories.map((item) => <a key={`seo-${item.id}`} href={`/jogos/categoria/${item.id}`}>{names[item.id] ?? item.id}</a>)}
       </nav>
 
-      {isLoading && <div className="zg-source-status" role="status">Atualizando catálogos parceiros…</div>}
-      {error && <div className="zg-source-error" role="alert">Não foi possível atualizar os catálogos parceiros. <button onClick={() => void mutate()}>Tentar novamente</button></div>}
+      {isLoading && <div className="zg-source-status" role="status">Atualizando catálogos parceiros… A seleção inicial continua disponível.</div>}
+      {error && <div className="zg-source-error" role="alert"><span>Alguns parceiros estão temporariamente indisponíveis. O catálogo principal continua disponível.</span><button onClick={() => void mutate()}>Tentar atualizar</button></div>}
 
       {!search && category === 'todos' && source === 'todos' && providerLoading && featuredGames.length === 0 && <GameGridSkeleton count={6} />}
       {!search && category === 'todos' && source === 'todos' && featuredGames.length > 0 && <div className="zg-discovery">
