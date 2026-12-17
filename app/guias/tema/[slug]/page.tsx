@@ -41,7 +41,7 @@ export default async function IntentGuidePage({ params }: Props) {
   const guide = intentGuideBySlug.get(slug)
   if (!guide) notFound()
   const art = guideArt[guide.slug]
-  const gamePixGames = await getGamePixGames()
+  const gamePixGames = guide.games.length > 0 ? await getGamePixGames() : []
   const recommendations = guide.games.map((item) => {
     const game = gamePixGames.find((candidate) => candidate.slug === item.href.split('/').pop())
     return { ...item, imageUrl: game?.imageUrl, label: game?.editorial ? 'CURADORIA PRÓPRIA' : 'INDICAÇÃO DO CATÁLOGO' }
@@ -66,10 +66,11 @@ export default async function IntentGuidePage({ params }: Props) {
     <article className="zg-guide-article" style={{ lineHeight: 1.8 }}>
       <p className="zg-kicker">{guide.kicker}</p>
       <p style={{ fontSize: '1.12rem', maxWidth: 760 }}>{guide.intro}</p>
-      <GuideRecommendationGrid guide={guide.slug} items={recommendations} />
+      {recommendations.length > 0 && <GuideRecommendationGrid guide={guide.slug} items={recommendations} />}
       {guide.sections.map((section) => <section key={section.heading}><h2>{section.heading}</h2>{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section>)}
-      <h2>Jogos relacionados no Zap Game</h2>
-      <div className="zg-related-grid">{guide.games.map((game) => <Link className="zg-related-card" key={game.href} href={game.href}><span>{game.title}</span><small>{game.reason}</small></Link>)}</div>
+      {guide.games.length > 0 && <><h2>Jogos relacionados no Zap Game</h2>
+      <div className="zg-related-grid">{guide.games.map((game) => <Link className="zg-related-card" key={game.href} href={game.href}><span>{game.title}</span><small>{game.reason}</small></Link>)}</div></>}
+      {guide.slug === 'jogos-multiplayer-para-amigos' && <section><h2>Procura opções para jogar lado a lado?</h2><p>Veja o <Link href="/guias/jogos-para-jogar-com-amigos">guia de jogos para jogar com amigos</Link>, com opções locais documentadas e a diferença entre dividir o teclado e jogar pela internet.</p></section>}
       {relatedCategories.length > 0 && <section className="zg-guide-category-links">
         <h2>Explore o acervo por categoria</h2>
         <div className="zg-guide-category-link-list">{relatedCategories.map((related) => <Link key={related.slug} href={`/jogos/categoria/${related.slug}`}>Jogos de {related.label}</Link>)}</div>
