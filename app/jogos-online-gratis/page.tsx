@@ -28,6 +28,7 @@ const discoveryLinks = [
   { href: '/guias/tema/jogos-leves-para-pc-fraco', title: 'Jogos para PC fraco', text: 'Encontre critérios para escolher jogos leves em computadores com recursos limitados.' },
   { href: '/guias/jogos-para-partidas-curtas', title: 'Partidas rápidas', text: 'Opções para quem quer começar uma partida sem assumir uma campanha longa.' },
   { href: '/guias/tema/jogos-multiplayer-para-amigos', title: 'Multiplayer para amigos', text: 'Aprenda a diferenciar jogos locais, online e experiências para jogar acompanhado.' },
+  { href: '/jogos-classicos-online', title: 'Jogos clássicos online', text: 'Relembre jogos antigos de navegador e consulte as fichas do acervo histórico.' },
 ]
 
 const faqs = [
