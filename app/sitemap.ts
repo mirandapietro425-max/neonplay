@@ -58,7 +58,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteOrigin}/sobre`, changeFrequency: 'yearly', priority: 0.5 },
     { url: `${siteOrigin}/privacidade`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${siteOrigin}/contato`, changeFrequency: 'yearly', priority: 0.4 },
-    { url: `${siteOrigin}/monetize`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${siteOrigin}/jogos-online-gratis`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${siteOrigin}/jogos-classicos-online`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${siteOrigin}/guias`, changeFrequency: 'monthly', priority: 0.7 },
