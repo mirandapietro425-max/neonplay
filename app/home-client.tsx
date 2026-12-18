@@ -139,11 +139,11 @@ export default function Page({ initialGames }: HomeClientProps) {
     .filter((id) => id !== 'gamepix')
     .map((id) => ({ id, count: allGames.filter((game) => game.category === id).length })), [allGames])
   const editorialCount = Object.keys(gamePixEditorial).length
-  const catalogCount = !shouldLoadProviders || providerLoading
-    ? `${initialGames.length.toLocaleString('pt-BR')}+`
-    : error
-      ? '—'
-      : allGames.length.toLocaleString('pt-BR')
+  const hasLoadedCatalog = shouldLoadProviders && !providerLoading && !error && Boolean(data)
+  const catalogCount = hasLoadedCatalog
+    ? allGames.length.toLocaleString('pt-BR')
+    : `${initialGames.length.toLocaleString('pt-BR')}+`
+  const catalogCountLabel = hasLoadedCatalog ? 'jogos no catálogo' : 'jogos na seleção inicial'
 
   const filtered = useMemo(() => {
     const query = normalizeSearchText(search.trim())
@@ -243,7 +243,7 @@ export default function Page({ initialGames }: HomeClientProps) {
     </section>
 
     <section className="zg-proof-strip" aria-label="Resumo do acervo Zap Game">
-      <div><strong>{catalogCount}</strong><span>jogos disponíveis</span></div>
+      <div><strong>{catalogCount}</strong><span>{catalogCountLabel}</span></div>
       <div><strong>{categories.length || 6}</strong><span>categorias para explorar</span></div>
       <div><strong>{editorialCount}</strong><span>fichas com curadoria</span></div>
       <div className="zg-proof-note"><i /> Catálogo atualizado por parceiros</div>
