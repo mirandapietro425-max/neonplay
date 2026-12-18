@@ -190,8 +190,8 @@ export default async function GamePage({ params }: Props) {
   const gamePixGames = game.source === 'gamepix' ? await getGamePixGames() : []
   const gameMonetizeGames = game.source === 'gamemonetize' ? await getGameMonetizeGames() : []
   const gamezopGames = game.source === 'gamezop' ? await getGamezopGames() : []
-  const sourceName = game.source === 'internet-archive' ? 'Internet Archive' : game.source === 'gamepix' ? 'GamePix' : game.source === 'gamemonetize' ? 'GameMonetize.com' : game.source === 'gamezop' ? 'Gamezop' : 'GitHub Pages'
-  const playHint = game.source === 'internet-archive' ? 'A versão arquivada abre em uma nova aba.' : game.source === 'gamepix' ? 'A versão disponível pelo GamePix abre em uma nova aba.' : game.source === 'gamemonetize' ? 'A versão disponível pelo GameMonetize.com abre em uma nova aba.' : game.source === 'gamezop' ? 'A versão disponível pelo Gamezop abre em uma nova aba.' : 'A versão do navegador abre em uma nova aba.'
+  const sourceName = game.source === 'internet-archive' ? 'Internet Archive' : game.source === 'gamepix' ? 'GamePix' : game.source === 'gamemonetize' ? 'GameMonetize.com' : game.source === 'gamezop' ? 'Gamezop' : 'GitHub / Zap Game'
+  const playHint = game.source === 'internet-archive' ? 'A versão arquivada abre em uma nova aba.' : game.source === 'gamepix' ? 'A versão disponível pelo GamePix abre em uma nova aba.' : game.source === 'gamemonetize' ? 'A versão disponível pelo GameMonetize.com abre em uma nova aba.' : game.source === 'gamezop' ? 'A versão disponível pelo Gamezop abre em uma nova aba.' : 'A cópia licenciada e hospedada pelo Zap Game abre em uma nova aba.'
   const hasDistinctSource = game.sourceUrl !== game.launchUrl
   const summaryAttribution = 'editorial' in game && game.editorial
     ? 'Texto editorial do Zap Game, baseado na proposta informada pelo parceiro'
@@ -341,7 +341,7 @@ export default async function GamePage({ params }: Props) {
             <p className="zg-kicker">Sobre o jogo</p>
             <h2>{game.title} no acervo Zap Game</h2>
             <p>Esta ficha reúne a descrição e os dados que estão disponíveis na fonte indicada. Crédito, data e assuntos abaixo reproduzem o que informa o serviço de origem; não confirmam, por si só, autoria ou data de lançamento.</p>
-            <p>O botão abre a versão disponível em {sourceName}. A disponibilidade e a compatibilidade dependem do serviço externo.</p>
+            <p>{game.source === 'browser-games' ? 'O botão abre a cópia licenciada hospedada pelo Zap Game. O código e os avisos de licença permanecem junto dos arquivos distribuídos.' : `O botão abre a versão disponível em ${sourceName}. A disponibilidade e a compatibilidade dependem do serviço externo.`}</p>
             {game.source === 'internet-archive' && <p>Este título faz parte do acervo histórico do Zap Game. <Link href="/jogos-classicos-online">Explore outros jogos clássicos e antigos de navegador</Link>.</p>}
           </div>
           <dl className="zg-game-facts">

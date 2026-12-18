@@ -43,6 +43,7 @@ const browserArtwork: Record<string, string> = {
   snake: '/brand/games/snake.webp',
   pong: '/brand/games/pong.webp',
   '2048': '/brand/games/2048.webp',
+  hexgl: '/brand/category-corrida.webp',
   breakout: '/brand/games/breakout.webp',
   minesweeper: '/brand/games/minesweeper.webp',
   'flappy-bird': '/brand/games/flappy-bird.webp',
@@ -55,6 +56,7 @@ const browserDescriptions: Record<string, string> = {
   snake: 'Uma versão de navegador do clássico Snake: conduza a serpente pela tela, recolha itens e evite colidir com as bordas ou com o próprio rastro.',
   pong: 'Uma versão de navegador de Pong, o duelo de arcade em que cada jogador rebate a bola com uma raquete e tenta marcar pontos no campo adversário.',
   '2048': 'Neste quebra-cabeça de números, deslize as peças, combine valores iguais e planeje os movimentos para alcançar o bloco 2048.',
+  hexgl: 'Assuma o controle de uma nave futurista em pistas de alta velocidade, desviando de obstáculos e usando impulsos para completar a corrida em um cenário WebGL.',
   tetris: 'Organize as peças que caem, complete linhas e tente manter o tabuleiro livre neste clássico jogo de encaixe.',
   breakout: 'Rebata a bola com a plataforma para quebrar os blocos e limpar o campo neste clássico de arcade.',
   minesweeper: 'Use os números revelados no tabuleiro para deduzir onde estão as minas e abrir as casas seguras.',
@@ -103,7 +105,14 @@ function archiveSummary(id: string, title: string, categoryName: string) {
   }
 }
 
-const browserCandidates = [
+type BrowserCandidate = {
+  id: string
+  title: string
+  category: string
+  launchUrl: string
+}
+
+const browserCandidates: BrowserCandidate[] = [
   { id: 'snake', title: 'Snake', category: 'arcade', launchUrl: 'https://emjay045.github.io/browser-games/snake/' },
   { id: 'pong', title: 'Pong', category: 'arcade', launchUrl: 'https://emjay045.github.io/browser-games/pong/' },
   { id: '2048', title: '2048', category: 'puzzle', launchUrl: 'https://emjay045.github.io/browser-games/2048/' },
@@ -113,11 +122,21 @@ const browserCandidates = [
   { id: 'wordle', title: 'Wordle', category: 'quiz', launchUrl: 'https://emjay045.github.io/browser-games/wordle/' },
   { id: 'flappy-bird', title: 'Flappy Bird', category: 'arcade', launchUrl: 'https://emjay045.github.io/browser-games/flappy-bird/' },
   { id: 'dino-dash', title: 'Dino Dash', category: 'arcade', launchUrl: 'https://emjay045.github.io/browser-games/dino-dash/' },
-] as const
+  { id: 'hexgl', title: 'HexGL', category: 'corrida', launchUrl: 'https://hexgl.bkcore.com/' },
+]
 
-// Não publicar jogos hospedados por terceiros enquanto a autorização de
-// distribuição e monetização para o Zap Game não estiver documentada.
-const browserRecords: typeof browserCandidates[number][] = []
+// Apenas jogos com código e assets auditados e licenciados são hospedados
+// localmente. A cópia distribuída fica em public/open-games e mantém os
+// arquivos de licença dos repositórios oficiais.
+const browserRecords: BrowserCandidate[] = [
+  { ...browserCandidates[2], launchUrl: '/open-games/2048/index.html' },
+  { ...browserCandidates[9], launchUrl: '/open-games/hexgl/index.html' },
+]
+
+const browserSourceUrls: Record<string, string> = {
+  '2048': 'https://github.com/gabrielecirulli/2048',
+  hexgl: 'https://github.com/BKcore/HexGL',
+}
 
 function slugify(value: string) {
   return value
@@ -138,7 +157,7 @@ const rawCatalog: Omit<CatalogGame, 'slug' | 'searchScore' | 'platformFeatured'>
     ...game,
     kind: 'game' as const,
     source: 'browser-games' as const,
-    sourceUrl: game.launchUrl,
+    sourceUrl: browserSourceUrls[game.id] ?? game.launchUrl,
     imagePath: browserArtwork[game.id] ?? '/brand/category-arcade.webp',
     browser: true,
     summary: browserDescriptions[game.id] ?? `${game.title} é um clássico de ${categoryLabels[game.category] ?? game.category} em versão de navegador. Esta ficha reúne sua capa, categoria e link para a versão hospedada.`,
