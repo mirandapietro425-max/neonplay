@@ -2,11 +2,11 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getGamePixGames } from '@/lib/gamepix-catalog'
 import { GuideRecommendationGrid } from '@/components/guide-recommendations'
-import { createPageMetadata } from '@/lib/seo'
+import { createPageMetadata, SEO_SITE_ORIGIN } from '@/lib/seo'
 
 export const metadata: Metadata = createPageMetadata({
-  title: 'Jogos para jogar com amigos lado a lado | Zap Game',
-  description: 'Conheça jogos com modos locais documentados para duas pessoas no mesmo teclado ou tela e saiba diferenciar essa experiência do multiplayer remoto.',
+  title: 'Jogos para 2 jogadores no mesmo teclado | Zap Game',
+  description: 'Veja jogos de navegador para duas pessoas no mesmo teclado ou na mesma tela, com modos locais documentados e a diferença para partidas online.',
   path: '/guias/jogos-para-jogar-com-amigos',
   image: '/brand/guide-friends.webp',
   imageAlt: 'Guia de jogos de navegador para jogar com amigos',
@@ -72,16 +72,75 @@ export default async function FriendsGuide() {
     }]
   })
 
-  return <main className="zg-shell"><div className="zg-wrap" style={{ maxWidth: 860, paddingBlock: '3rem' }}>
+  const pageUrl = \`\${SEO_SITE_ORIGIN}/guias/jogos-para-jogar-com-amigos\`
+  const recommendationNames = recommendations.map((game) => game.title)
+  const faqs = [
+    {
+      question: 'Quais jogos para duas pessoas estão disponíveis no Zap Game?',
+      answer: recommendations.length > 0
+        ? \`As fichas presentes no catálogo atual para esta seleção são: \${recommendationNames.join(', ')}. Os modos documentados são locais; confira os controles descritos em cada ficha.\`
+        : 'No momento, as fichas desta seleção não aparecem no feed atual do catálogo. A página não exibe links para jogos que não estejam disponíveis.',
+    },
+    {
+      question: 'Esses jogos permitem jogar pela internet em dispositivos diferentes?',
+      answer: 'Não é isso que esta seleção confirma. Os modos apresentados são locais, para compartilhar o mesmo computador ou tela. Para partidas remotas, procure salas, códigos de convite ou instruções para conectar aparelhos diferentes.',
+    },
+    {
+      question: 'Todos os jogos usam o mesmo teclado?',
+      answer: 'Não necessariamente. Alguns dividem o teclado entre os jogadores; Basket Slam Dunk 2 também descreve jogo local na mesma tela sensível ao toque. Consulte os controles indicados na ficha e na página do parceiro.',
+    },
+  ]
+  const structuredData = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: \`\${SEO_SITE_ORIGIN}/\` },
+        { '@type': 'ListItem', position: 2, name: 'Guias', item: \`\${SEO_SITE_ORIGIN}/guias\` },
+        { '@type': 'ListItem', position: 3, name: 'Jogos para 2 jogadores no mesmo teclado', item: pageUrl },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: 'Jogos para 2 jogadores no mesmo teclado | Zap Game',
+      description: 'Seleção de jogos de navegador com modos locais documentados para duas pessoas.',
+      url: pageUrl,
+      inLanguage: 'pt-BR',
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: recommendationNames.length,
+        itemListElement: recommendations.map((game, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: game.title,
+          url: \`\${SEO_SITE_ORIGIN}\${game.href}\`,
+        })),
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
+    },
+  ]
+
+  return <main className="zg-shell">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, '\\u003c') }} />
+    <div className="zg-wrap" style={{ maxWidth: 860, paddingBlock: '3rem' }}>
     <Link href="/guias">← Voltar aos guias</Link>
-    <section className="zg-guide-article-hero" style={{ backgroundImage: "url('/brand/guide-friends.webp')" }}><div><p className="zg-eyebrow">GUIA SOCIAL</p><h1>Jogos para jogar com amigos lado a lado</h1><p>Compare opções com modo local documentado para duas pessoas e descubra por que dividir o teclado é diferente de entrar em uma partida pela internet.</p></div></section>
+    <section className="zg-guide-article-hero" style={{ backgroundImage: "url('/brand/guide-friends.webp')" }}><div><p className="zg-eyebrow">GUIA SOCIAL</p><h1>Jogos para 2 jogadores no mesmo teclado</h1><p>Encontre jogos de navegador para jogar lado a lado, compartilhando o computador ou a mesma tela. Veja quais modos locais estão documentados e como eles se diferenciam de partidas pela internet.</p></div></section>
     <article className="zg-guide-article" style={{ lineHeight: 1.8 }}>
       <p className="zg-kicker">GUIA DE CURADORIA</p>
-      <p>Antes de combinar uma partida, descubra se cada pessoa vai usar o próprio aparelho ou se vocês precisam estar diante do mesmo computador. Alguns jogos permitem dividir o teclado; outros oferecem partidas locais por toque; e há títulos que conectam participantes pela internet. Essas modalidades não são intercambiáveis.</p>
+      <p>Está procurando jogos para duas pessoas no mesmo computador? Esta seleção reúne títulos cujas páginas de origem descrevem um modo multiplayer local. Isso significa que os participantes dividem o teclado ou a mesma tela, em vez de entrar necessariamente em uma sala pela internet. As recomendações só aparecem quando a ficha correspondente também está presente no catálogo atual do Zap Game.</p>
       {recommendations.length > 0
         ? <GuideRecommendationGrid guide="jogos-para-jogar-com-amigos" items={recommendations} />
         : <p>As fichas correspondentes não estão disponíveis no feed atual do catálogo. Por isso, esta página não exibe links de jogo que poderiam levar a uma ficha inexistente.</p>}
-      <h2>Modos locais documentados pelo parceiro</h2>
+      <h2>Jogos locais para duas pessoas no mesmo teclado ou tela</h2>
       {recommendations.map((game) => <section key={game.href}>
         <h3>{game.title}</h3>
         <p>{game.detail}</p>
@@ -90,9 +149,11 @@ export default async function FriendsGuide() {
       <h2>Nem toda etiqueta “dois jogadores” significa jogo online</h2>
       <p>Bomber Friends aparece na categoria “Dois Jogadores” do GamePix, mas a página consultada não explica se a modalidade é local ou pela internet. Por isso, o Zap Game não promete que seja possível convidar alguém de outro aparelho.</p>
       <p>Já a descrição de Among at Easter fala do jogador no papel de impostor e dos tripulantes cumprindo tarefas, mas não documenta uma sala ou conexão de outros jogadores humanos. Não o tratamos como recomendação confirmada para jogar com amigos.</p>
-      <h2>Como descobrir se o multiplayer é remoto</h2>
+      <h2>Como diferenciar jogo local de multiplayer online</h2>
       <p>Procure opções como criar sala, entrar com código, enviar convite ou encontrar participantes, acompanhadas de instruções para cada pessoa usar seu próprio dispositivo. Sem esses sinais, classifique o modo como local ou não confirmado, em vez de assumir que a palavra “multiplayer” significa conexão online.</p>
       <p>Para entender esses critérios com mais detalhe, leia também <Link href="/guias/tema/jogos-multiplayer-para-amigos">como identificar multiplayer online no navegador</Link>.</p>
+      <h2>Perguntas frequentes sobre jogos para dois jogadores</h2>
+      {faqs.map((faq) => <section key={faq.question}><h3>{faq.question}</h3><p>{faq.answer}</p></section>)}
       <p><Link href="/contato">Encontrou uma informação desatualizada? Avise o Zap Game.</Link></p>
     </article>
   </div></main>
