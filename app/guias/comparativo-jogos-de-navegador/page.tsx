@@ -44,7 +44,7 @@ export default function ComparisonPage() {
 
       <div style={{ overflowX: 'auto', marginBlock: '2rem' }}>
         <table style={{ borderCollapse: 'collapse', minWidth: 1120, width: '100%', fontSize: '0.92rem' }}>
-          <caption style={{ textAlign: 'left', padding: '0.75rem 0', fontWeight: 700 }}>Tabela comparativa — revisão de {lastReviewed}</caption>
+          <caption style={{ textAlign: 'left', padding: '0.75rem 0', fontWeight: 700 }}>Tabela comparativa — revisão geral de {lastReviewed}; campos de sessão e multiplayer rechecados em 17 de dezembro de 2026</caption>
           <thead><tr>{['Jogo', 'Categoria', 'Melhor para', 'Sessão', 'Multiplayer', 'Celular', 'PC fraco', 'Curadoria', 'Origem'].map((heading) => <th key={heading} scope="col" style={{ textAlign: 'left', padding: '0.8rem', borderBottom: '2px solid currentColor' }}>{heading}</th>)}</tr></thead>
           <tbody>{comparisonGames.map((game) => <tr key={game.title}>{[
             <Link href={game.href}>{game.title}</Link>, game.category, game.bestFor, game.session, game.multiplayer, game.mobile, game.lowEndPc, game.editorial, game.source,
