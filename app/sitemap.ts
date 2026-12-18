@@ -88,6 +88,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteOrigin}/guias/como-escolher-jogos-de-navegador`, changeFrequency: 'monthly', priority: 0.6 },
     ...intentGuides.map((guide) => ({
       url: `${siteOrigin}/guias/tema/${guide.slug}`,
+      ...(guide.slug === 'jogos-de-navegador-no-celular' ? { lastModified: new Date('2026-12-17T17:41:57.000Z') } : {}),
+      ...(guide.slug === 'jogos-de-esporte-no-navegador' ? { lastModified: new Date('2026-12-17T19:15:57.000Z') } : {}),
       ...(guide.slug === 'jogos-multiplayer-para-amigos' ? { lastModified: new Date('2026-12-17T21:03:29.000Z') } : {}),
       changeFrequency: 'monthly' as const,
       priority: 0.6,
