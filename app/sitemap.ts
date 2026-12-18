@@ -27,6 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     .filter((category) => categoriesWithIndexableGames.has(category))
     .map((category) => ({
       url: `${siteOrigin}/jogos/categoria/${category}`,
+      ...(category === 'corrida' ? { lastModified: new Date('2026-12-17T23:56:27.000Z') } : {}),
       changeFrequency: 'weekly',
       priority: 0.7,
     }))
@@ -77,15 +78,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteOrigin}/sobre`, changeFrequency: 'yearly', priority: 0.5 },
     { url: `${siteOrigin}/privacidade`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${siteOrigin}/contato`, changeFrequency: 'yearly', priority: 0.4 },
-    { url: `${siteOrigin}/jogos-online-gratis`, changeFrequency: 'weekly', priority: 0.8 },
+    { url: `${siteOrigin}/jogos-online-gratis`, lastModified: new Date('2026-12-17T16:21:00.000Z'), changeFrequency: 'weekly', priority: 0.8 },
     { url: `${siteOrigin}/jogos-classicos-online`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${siteOrigin}/guias`, changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${siteOrigin}/guias/comparativo-jogos-de-navegador`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${siteOrigin}/guias/comparativo-jogos-de-navegador`, lastModified: new Date('2026-12-18T17:28:13.000Z'), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteOrigin}/guias/qual-jogo-escolher`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteOrigin}/guias/jogos-para-partidas-curtas`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${siteOrigin}/guias/jogos-para-jogar-com-amigos`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${siteOrigin}/guias/como-escolher-jogos-de-navegador`, changeFrequency: 'monthly', priority: 0.6 },
-    ...intentGuides.map((guide) => ({ url: `${siteOrigin}/guias/tema/${guide.slug}`, changeFrequency: 'monthly' as const, priority: 0.6 })),
+    ...intentGuides.map((guide) => ({
+      url: `${siteOrigin}/guias/tema/${guide.slug}`,
+      ...(guide.slug === 'jogos-multiplayer-para-amigos' ? { lastModified: new Date('2026-12-17T21:03:29.000Z') } : {}),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
     { url: `${siteOrigin}/termos`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${siteOrigin}/direitos-autorais`, changeFrequency: 'yearly', priority: 0.3 },
     ...categoryPages,
