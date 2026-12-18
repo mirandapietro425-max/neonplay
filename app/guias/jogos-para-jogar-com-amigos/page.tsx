@@ -72,13 +72,13 @@ export default async function FriendsGuide() {
     }]
   })
 
-  const pageUrl = \`\${SEO_SITE_ORIGIN}/guias/jogos-para-jogar-com-amigos\`
+  const pageUrl = `${SEO_SITE_ORIGIN}/guias/jogos-para-jogar-com-amigos`
   const recommendationNames = recommendations.map((game) => game.title)
   const faqs = [
     {
       question: 'Quais jogos para duas pessoas estão disponíveis no Zap Game?',
       answer: recommendations.length > 0
-        ? \`As fichas presentes no catálogo atual para esta seleção são: \${recommendationNames.join(', ')}. Os modos documentados são locais; confira os controles descritos em cada ficha.\`
+        ? `As fichas presentes no catálogo atual para esta seleção são: ${recommendationNames.join(', ')}. Os modos documentados são locais; confira os controles descritos em cada ficha.`
         : 'No momento, as fichas desta seleção não aparecem no feed atual do catálogo. A página não exibe links para jogos que não estejam disponíveis.',
     },
     {
@@ -95,8 +95,8 @@ export default async function FriendsGuide() {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Início', item: \`\${SEO_SITE_ORIGIN}/\` },
-        { '@type': 'ListItem', position: 2, name: 'Guias', item: \`\${SEO_SITE_ORIGIN}/guias\` },
+        { '@type': 'ListItem', position: 1, name: 'Início', item: `${SEO_SITE_ORIGIN}/` },
+        { '@type': 'ListItem', position: 2, name: 'Guias', item: `${SEO_SITE_ORIGIN}/guias` },
         { '@type': 'ListItem', position: 3, name: 'Jogos para 2 jogadores no mesmo teclado', item: pageUrl },
       ],
     },
@@ -114,7 +114,7 @@ export default async function FriendsGuide() {
           '@type': 'ListItem',
           position: index + 1,
           name: game.title,
-          url: \`\${SEO_SITE_ORIGIN}\${game.href}\`,
+          url: `${SEO_SITE_ORIGIN}${game.href}`,
         })),
       },
     },
