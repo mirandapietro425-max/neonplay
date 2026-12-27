@@ -122,7 +122,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = categoryMetaCopy[category]?.title ?? `Jogos de ${label} online grátis | Zap Game`
   const description = categoryMetaCopy[category]?.description ?? (games.length > 0
     ? `${categoryIntros[category]} Explore ${games.length} ${games.length === 1 ? 'jogo' : 'jogos'} de ${label.toLocaleLowerCase('pt-BR')} grátis para jogar no navegador no Zap Game.`
-    : 'Esta categoria ainda não tem jogos publicados no Zap Game. Explore as opções disponíveis no catálogo de jogos de navegador.') )
+    : 'Esta categoria ainda não tem jogos publicados no Zap Game. Explore as opções disponíveis no catálogo de jogos de navegador.')
   const canonical = categoryPageHref(category, 1)
   const imageCategory = category === 'outros' ? 'arcade' : category
   const image = `/brand/category-${imageCategory}.webp`
