@@ -21,7 +21,7 @@ const categoryMetaCopy: Partial<Record<string, { title: string; description: str
   },
   corrida: {
     title: 'Jogos de corrida grátis no navegador | Zap Game',
-    description: 'Encontre jogos de corrida online grátis no navegador. Explore desafios de direção, pistas e velocidade em diferentes estilos e consulte a ficha de cada título.',
+    description: 'Encontre jogos de corrida grátis no navegador. Explore desafios de direção, pistas e velocidade e confira a ficha de cada título.',
   },
 }
 type Props = { params: Promise<{ category: string }> }
