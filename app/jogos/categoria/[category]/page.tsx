@@ -12,6 +12,18 @@ import { SEO_SITE_ORIGIN } from '@/lib/seo'
 
 const siteOrigin = SEO_SITE_ORIGIN
 const categoryIds = Object.keys(categoryLabels)
+
+// Metadata ajustada apenas onde o Search Console já mostra consultas genéricas relevantes.
+const categoryMetaCopy: Partial<Record<string, { title: string; description: string }>> = {
+  aventura: {
+    title: 'Jogos de aventura grátis no navegador | Zap Game',
+    description: 'Descubra jogos de aventura online grátis no navegador. Explore fases, cenários e desafios variados e consulte a ficha de cada título.',
+  },
+  corrida: {
+    title: 'Jogos de corrida grátis no navegador | Zap Game',
+    description: 'Encontre jogos de corrida online grátis no navegador. Explore desafios de direção, pistas e velocidade em diferentes estilos e consulte a ficha de cada título.',
+  },
+}
 type Props = { params: Promise<{ category: string }> }
 
 type CategoryGuideLink = { href: string; title: string; description: string }
@@ -107,10 +119,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!label) return { title: 'Categoria não encontrada | Zap Game', robots: { index: false, follow: true } }
   const games = (await getCategoryCatalog()).filter((game) => game.category === category).sort(compareCategoryGames)
   const indexableGames = games.filter(isIndexableGame)
-  const title = `Jogos de ${label} online grátis | Zap Game`
-  const description = games.length > 0
+  const title = categoryMetaCopy[category]?.title ?? `Jogos de ${label} online grátis | Zap Game`
+  const description = categoryMetaCopy[category]?.description ?? (games.length > 0
     ? `${categoryIntros[category]} Explore ${games.length} ${games.length === 1 ? 'jogo' : 'jogos'} de ${label.toLocaleLowerCase('pt-BR')} grátis para jogar no navegador no Zap Game.`
-    : 'Esta categoria ainda não tem jogos publicados no Zap Game. Explore as opções disponíveis no catálogo de jogos de navegador.'
+    : 'Esta categoria ainda não tem jogos publicados no Zap Game. Explore as opções disponíveis no catálogo de jogos de navegador.') )
   const canonical = categoryPageHref(category, 1)
   const imageCategory = category === 'outros' ? 'arcade' : category
   const image = `/brand/category-${imageCategory}.webp`
@@ -134,7 +146,7 @@ export default async function CategoryPage({ params }: Props) {
   const totalPages = Math.max(1, Math.ceil(games.length / CATEGORY_PAGE_SIZE))
   const pageGames = games.slice(0, CATEGORY_PAGE_SIZE)
   const pageIndexableGames = pageGames.filter(isIndexableGame)
-  const description = categoryIntros[category]
+  const description = categoryMetaCopy[category]?.description ?? categoryIntros[category]
   const editorialGames = games.filter(isIndexableEditorialGame)
     .sort((a, b) => editorialCompletenessScore(b) - editorialCompletenessScore(a) || compareCategoryGames(a, b))
     .slice(0, 3)
@@ -158,7 +170,7 @@ export default async function CategoryPage({ params }: Props) {
     {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: `Jogos de ${label} online grátis | Zap Game`,
+      name: categoryMetaCopy[category]?.title ?? `Jogos de ${label} online grátis | Zap Game`,
       description,
       url: canonical,
       inLanguage: 'pt-BR',
