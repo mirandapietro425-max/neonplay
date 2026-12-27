@@ -152,6 +152,14 @@ export default async function FriendsGuide() {
       <h2>Como diferenciar jogo local de multiplayer online</h2>
       <p>Procure opções como criar sala, entrar com código, enviar convite ou encontrar participantes, acompanhadas de instruções para cada pessoa usar seu próprio dispositivo. Sem esses sinais, classifique o modo como local ou não confirmado, em vez de assumir que a palavra “multiplayer” significa conexão online.</p>
       <p>Para entender esses critérios com mais detalhe, leia também <Link href="/guias/tema/jogos-multiplayer-para-amigos">como identificar multiplayer online no navegador</Link>.</p>
+      <section className="zg-guide-category-links" aria-labelledby="friends-category-links">
+        <h2 id="friends-category-links">Explore outros jogos por estilo</h2>
+        <div className="zg-guide-category-link-list">
+          <Link href="/jogos/categoria/esporte">Jogos de esporte</Link>
+          <Link href="/jogos/categoria/acao">Jogos de ação</Link>
+          <Link href="/jogos/categoria/estrategia">Jogos de estratégia</Link>
+        </div>
+      </section>
       <h2>Perguntas frequentes sobre jogos para dois jogadores</h2>
       {faqs.map((faq) => <section key={faq.question}><h3>{faq.question}</h3><p>{faq.answer}</p></section>)}
       <p><Link href="/contato">Encontrou uma informação desatualizada? Avise o Zap Game.</Link></p>

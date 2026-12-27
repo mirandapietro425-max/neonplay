@@ -27,6 +27,19 @@ const siteOrigin = SEO_SITE_ORIGIN
 type Props = { params: Promise<{ slug: string }> }
 type DetailGame = CatalogGame | GamePixCatalogGame | GameMonetizeCatalogGame | GamezopCatalogGame
 
+const detailGuideLinks: Partial<Record<string, { href: string; title: string }>> = {
+  acao: { href: '/guias/jogos-para-partidas-curtas', title: 'Jogos de navegador para partidas curtas' },
+  arcade: { href: '/guias/jogos-para-partidas-curtas', title: 'Jogos de navegador para partidas curtas' },
+  aventura: { href: '/guias/como-escolher-jogos-de-navegador', title: 'Como escolher um jogo de navegador' },
+  casual: { href: '/guias/tema/jogos-de-navegador-no-celular', title: 'Jogos de navegador no celular' },
+  corrida: { href: '/guias/como-escolher-jogos-de-navegador', title: 'Como escolher um jogo de navegador' },
+  esporte: { href: '/guias/tema/jogos-de-esporte-no-navegador', title: 'Jogos de esporte para jogar no navegador' },
+  estrategia: { href: '/guias/como-escolher-jogos-de-navegador', title: 'Como escolher um jogo de navegador' },
+  plataforma: { href: '/guias/como-escolher-jogos-de-navegador', title: 'Como escolher um jogo de navegador' },
+  puzzle: { href: '/guias/jogos-para-partidas-curtas', title: 'Jogos de navegador para partidas curtas' },
+  quiz: { href: '/guias/como-escolher-jogos-de-navegador', title: 'Como escolher um jogo de navegador' },
+}
+
 export const dynamicParams = true
 export const revalidate = 3600
 
@@ -184,6 +197,7 @@ export default async function GamePage({ params }: Props) {
 
   const category = gameCategory(game)
   const categoryHref = categoryLabels[game.category] ? `/jogos/categoria/${game.category}` : null
+  const contextualGuide = detailGuideLinks[game.category]
   const image = gameImage(game)
   const description = gameSummary(game)
   const canonical = `${siteOrigin}/jogos/${game.slug}`
@@ -387,7 +401,7 @@ export default async function GamePage({ params }: Props) {
         </section>}
 
         <section className="zg-detail-information">
-          <div><p className="zg-kicker">Continue a descoberta</p><h2>Escolha o próximo jogo</h2><p>Use o <Link href="/guias/qual-jogo-escolher">quiz de recomendação</Link> ou consulte o <Link href="/guias/comparativo-jogos-de-navegador">comparativo editorial</Link> para encontrar outra experiência.</p></div>
+          <div><p className="zg-kicker">Continue a descoberta</p><h2>Escolha o próximo jogo</h2>{contextualGuide && <p>Para continuar por este estilo, leia também <Link href={contextualGuide.href}>{contextualGuide.title}</Link>.</p>}<p>Use o <Link href="/guias/qual-jogo-escolher">quiz de recomendação</Link> ou consulte o <Link href="/guias/comparativo-jogos-de-navegador">comparativo editorial</Link> para encontrar outra experiência.</p></div>
           <dl className="zg-game-facts"><div><dt>Mais guias</dt><dd><Link href="/guias">Ver a central de guias</Link></dd></div><div><dt>Correções</dt><dd><Link href="/contato">Falar com o Zap Game</Link></dd></div></dl>
         </section>
 
