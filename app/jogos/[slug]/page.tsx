@@ -282,9 +282,17 @@ function gameSummary(game: DetailGame) {
 
 function metaDescription(game: DetailGame, label = game.title) {
   const summary = gameSummary(game).replace(/\s+/g, ' ').trim()
+  const repeatedTitle = game.title.trim()
+  const startsWithRepeatedTitle = summary.slice(0, repeatedTitle.length).toLocaleLowerCase('pt-BR') === repeatedTitle.toLocaleLowerCase('pt-BR')
+    && /^[\s:—–-]/.test(summary.slice(repeatedTitle.length, repeatedTitle.length + 1))
+  const summaryWithoutRepeatedTitle = startsWithRepeatedTitle
+    ? summary.slice(repeatedTitle.length).replace(/^[\s:—–-]+/, '')
+    : summary
   const prefix = `${label}: `
   const context = ' Consulte a ficha para conferir a proposta, a origem e as informações de acesso do jogo.'
-  const complete = prefix.length + summary.length < 50 ? `${prefix}${summary}${context}` : `${prefix}${summary}`
+  const complete = prefix.length + summaryWithoutRepeatedTitle.length < 50
+    ? `${prefix}${summaryWithoutRepeatedTitle}${context}`
+    : `${prefix}${summaryWithoutRepeatedTitle}`
   return complete.length > 158 ? `${complete.slice(0, 155).trimEnd()}…` : complete
 }
 
