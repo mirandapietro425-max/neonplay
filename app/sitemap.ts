@@ -1,11 +1,9 @@
 import type { MetadataRoute } from 'next'
 import { catalogGames, categoryLabels } from '@/lib/game-catalog'
-import { compareCategoryGames } from '@/lib/category-catalog'
-import { CATEGORY_PAGE_SIZE } from '@/components/category-pagination'
 import { getGamePixGames } from '@/lib/gamepix-catalog'
 import { getGameMonetizeGames } from '@/lib/gamemonetize-catalog'
 import { getGamezopGames } from '@/lib/gamezop-catalog'
-import { hasDistinctiveGameSummary, hasEnoughIndexableGames, isIndexableGame } from '@/lib/game-seo'
+import { hasDistinctiveGameSummary, isIndexableGame } from '@/lib/game-seo'
 import { intentGuides } from '@/lib/intent-guides'
 import { SEO_SITE_ORIGIN } from '@/lib/seo'
 
@@ -32,22 +30,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     }))
 
-  // Add numbered category pages only when that page contains indexable games.
-  const paginatedCategoryPages: MetadataRoute.Sitemap = []
-  for (const category of Object.keys(categoryLabels)) {
-    const games = allGames.filter((game) => game.category === category).sort(compareCategoryGames)
-    const totalPages = Math.ceil(games.length / CATEGORY_PAGE_SIZE)
-    for (let page = 2; page <= totalPages; page += 1) {
-      const startIndex = (page - 1) * CATEGORY_PAGE_SIZE
-      const pageGames = games.slice(startIndex, startIndex + CATEGORY_PAGE_SIZE)
-      if (!hasEnoughIndexableGames(pageGames)) continue
-      paginatedCategoryPages.push({
-        url: `${siteOrigin}/jogos/categoria/${category}/pagina/${page}`,
-        changeFrequency: 'weekly',
-        priority: 0.55,
-      })
-    }
-  }
   const staticGamePages: MetadataRoute.Sitemap = catalogGames.filter((game) => hasDistinctiveGameSummary(game.summary)).map((game) => ({
     url: `${siteOrigin}/jogos/${game.slug}`,
     changeFrequency: 'monthly',
@@ -60,7 +42,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
     images: game.imageUrl ? [game.imageUrl] : undefined,
   }))
-  const gameMonetizePages: MetadataRoute.Sitemap = gameMonetizeGames.filter(isIndexableGame).map((game) => ({
+  // Records without a partner ID receive unstable fallback slugs and must not be indexed.
+  const gameMonetizePages: MetadataRoute.Sitemap = gameMonetizeGames.filter((game) => !game.providerId.startsWith('record-') && isIndexableGame(game)).map((game) => ({
     url: `${siteOrigin}/jogos/${game.slug}`,
     changeFrequency: 'daily',
     priority: 0.55,
@@ -97,7 +80,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${siteOrigin}/termos`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${siteOrigin}/direitos-autorais`, changeFrequency: 'yearly', priority: 0.3 },
     ...categoryPages,
-    ...paginatedCategoryPages,
     ...staticGamePages,
     ...gamePixPages,
     ...gameMonetizePages,
