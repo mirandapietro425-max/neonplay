@@ -148,6 +148,21 @@ function normalizeRecord(record: RawRecord, index: number): GameMonetizeCatalogG
 // do feed da conta: id, título, URL html5, miniatura, categoria e tags.
 // As descrições PT-BR ficam em lib/gamemonetize-translations.ts.
 const CURATED_GAME_IDS = new Set([
+  "35560",
+  "33508",
+  "32984",
+  "25447",
+  "32798",
+  "30199",
+  "25873",
+  "2035",
+  "2037",
+  "7159t7yly2mi03sz0gfm1cujzf9k05u0",
+  "6073k80ya5svssdthbz603z9pdub2mdw",
+  "lmoi8kgjgm19lfty7t02zvpla35mfq7p",
+  "2r5t7acmt23zym33s4ud6j8efbrg37o5",
+  "jclwacxti8oe3hv56ou48kyfx15ncv01",
+  "45ky39ewv28v4kpplfc9zh4qrv7xajee",
   "39136",
   "39134",
   "39137",
@@ -181,6 +196,21 @@ const CURATED_GAME_IDS = new Set([
 ])
 
 const curatedGameMonetizeRecords: RawRecord[] = [
+  { id: "35560", title: "New Year Puzzles", url: "https://html5.gamemonetize.co/tyrkeqjz7vbu5b36u4jsov6jei0qaf12/", thumb: "https://img.gamemonetize.com/tyrkeqjz7vbu5b36u4jsov6jei0qaf12/512x384.jpg", category: "Puzzles", tags: "Casual, Christmas, HTML5, Kids, Logic, Puzzle, Snow, Winter" },
+  { id: "33508", title: "Dice puzzles: New year", url: "https://html5.gamemonetize.co/3ua6f0f7ybvab5uerapmwvmnk6zq3hst/", thumb: "https://img.gamemonetize.com/3ua6f0f7ybvab5uerapmwvmnk6zq3hst/512x384.jpg", category: "Puzzles", tags: "1 Player, 2048, 2D, Ball, New Year" },
+  { id: "32984", title: "New Years Balls 2048 in 3D", url: "https://html5.gamemonetize.co/1ea9qy0eyb6qo8tt6v1aj5rub735vfbo/", thumb: "https://img.gamemonetize.com/1ea9qy0eyb6qo8tt6v1aj5rub735vfbo/512x384.jpg", category: "Puzzles", tags: "2048, 3D, Ball, Brain, Bubble, Logical, New Year" },
+  { id: "25447", title: "Fashion New Year New Hairstyles", url: "https://html5.gamemonetize.co/y6nvagzpq5vb7iyul2v382nuzz9bz6hq/", thumb: "https://img.gamemonetize.com/y6nvagzpq5vb7iyul2v382nuzz9bz6hq/512x384.jpg", category: "Girls", tags: "Design, Dress Up, Fashion, Girl, Girls, Hair, Kids, Makeover, Simulation" },
+  { id: "32798", title: "Nutcracker New Years Adventures", url: "https://html5.gamemonetize.co/dh1hgwbe6zn2m30w34n9n131yj7jcgvr/", thumb: "https://img.gamemonetize.com/dh1hgwbe6zn2m30w34n9n131yj7jcgvr/512x384.jpg", category: "Girls", tags: "Christmas, Dress Up, Fashion, Holiday, Princess" },
+  { id: "30199", title: "K pop New Years Concert 2", url: "https://html5.gamemonetize.co/6jcoziqrlyqiu46fc9ifgao1avb8asta/", thumb: "https://img.gamemonetize.com/6jcoziqrlyqiu46fc9ifgao1avb8asta/512x384.jpg", category: "Girls", tags: "1 Player, Dress Up, Fashion, Girl, Holiday, Princess, Winter" },
+  { id: "25873", title: "My New Years Sparkling Outfits", url: "https://html5.gamemonetize.co/wdlzkp4s2booyceupph9uidni6bkxtj9/", thumb: "https://img.gamemonetize.com/wdlzkp4s2booyceupph9uidni6bkxtj9/512x384.jpg", category: "Girls", tags: "Cute, Dress Up, Fashion, Girls" },
+  { id: "2035", title: "Baby Hazel New Year Party", url: "https://html5.gamemonetize.co/wums1kgrja5ij536g84lq0cex3sutj3q/", thumb: "https://img.gamemonetize.com/wums1kgrja5ij536g84lq0cex3sutj3q/512x384.jpg", category: "Girls", tags: "Baby Hazel, Girls, Kids" },
+  { id: "2037", title: "Baby Hazel New Year Bash", url: "https://html5.gamemonetize.co/756qcfcsoy8xi8tfz2fjr3q34fdw2qd9/", thumb: "https://img.gamemonetize.com/756qcfcsoy8xi8tfz2fjr3q34fdw2qd9/512x384.jpg", category: "Girls", tags: "Baby Hazel, Girls, Kids" },
+  { id: "7159t7yly2mi03sz0gfm1cujzf9k05u0", title: "Sort New Year!", url: "https://html5.gamemonetize.co/7159t7yly2mi03sz0gfm1cujzf9k05u0/", thumb: "https://img.gamemonetize.com/7159t7yly2mi03sz0gfm1cujzf9k05u0/512x384.jpg", category: "Arcade", tags: "Arcade, Girls, New Year, Sorting" },
+  { id: "6073k80ya5svssdthbz603z9pdub2mdw", title: "New Year Party Challenge Dress", url: "https://html5.gamemonetize.co/6073k80ya5svssdthbz603z9pdub2mdw/", thumb: "https://img.gamemonetize.com/6073k80ya5svssdthbz603z9pdub2mdw/512x384.jpg", category: "Girls", tags: "Dress Up, Fashion, Girls, New Year" },
+  { id: "lmoi8kgjgm19lfty7t02zvpla35mfq7p", title: "Merge the New Year: New Year Balls!", url: "https://html5.gamemonetize.co/lmoi8kgjgm19lfty7t02zvpla35mfq7p/", thumb: "https://img.gamemonetize.com/lmoi8kgjgm19lfty7t02zvpla35mfq7p/512x384.jpg", category: "Arcade", tags: "Arcade, Balls, Hypercasual, Merge, New Year" },
+  { id: "2r5t7acmt23zym33s4ud6j8efbrg37o5", title: "New Year Puddings Match", url: "https://html5.gamemonetize.co/2r5t7acmt23zym33s4ud6j8efbrg37o5/", thumb: "https://img.gamemonetize.com/2r5t7acmt23zym33s4ud6j8efbrg37o5/512x384.jpg", category: "Puzzle", tags: "Girls, Match-3, Matching, New Year, Puzzle" },
+  { id: "jclwacxti8oe3hv56ou48kyfx15ncv01", title: "New Year Santa Claus outside the window", url: "https://html5.gamemonetize.co/jclwacxti8oe3hv56ou48kyfx15ncv01/", thumb: "https://img.gamemonetize.com/jclwacxti8oe3hv56ou48kyfx15ncv01/512x384.jpg", category: "Action", tags: "Action, Arcade, Casual, Hypercasual, New Year" },
+  { id: "45ky39ewv28v4kpplfc9zh4qrv7xajee", title: "New Year Celebration Episode2", url: "https://html5.gamemonetize.co/45ky39ewv28v4kpplfc9zh4qrv7xajee/", thumb: "https://img.gamemonetize.com/45ky39ewv28v4kpplfc9zh4qrv7xajee/512x384.jpg", category: "Puzzle", tags: "Clicker, New Year, Point and Click, Puzzle" },
   { id: "39136", title: "Steal an Egg: Pet Run", url: "https://html5.gamemonetize.co/yh3l3edknzrfm1dib2f8e56q8g08xhwb/", thumb: "https://img.gamemonetize.com/yh3l3edknzrfm1dib2f8e56q8g08xhwb/512x384.jpg", category: "Arcade", tags: "egg, eggs, run, running, Simulator" },
   { id: "39134", title: "Formula Velocity: Grand Rush 3D", url: "https://html5.gamemonetize.co/7gle5v2ptjyfabrfgsissm6dvdklaocu/", thumb: "https://img.gamemonetize.com/7gle5v2ptjyfabrfgsissm6dvdklaocu/512x384.jpg", category: "Racing", tags: "3D, 3D Games, Car, Race, Racing, Simulator, Traffic, unity" },
   { id: "39137", title: "Steal a Dino Egg: Survival", url: "https://html5.gamemonetize.co/4r47sl6aykxjpno4lj0j8acz8d3waa7v/", thumb: "https://img.gamemonetize.com/4r47sl6aykxjpno4lj0j8acz8d3waa7v/512x384.jpg", category: "Adventure", tags: "dino, Dinosaur, egg, run, Simulator" },
@@ -246,9 +276,11 @@ export const getGameMonetizeGames = cache(async function getGameMonetizeGames():
     // Jogos curados entram primeiro (cards/fichas novas) e o feed completa o
     // catálogo. Deduplicação por ID evita duplicar se o feed da conta passar
     // a incluir algum deles no futuro.
+    const curatedGames = curatedGameMonetizeGames()
+    const curatedLaunchUrls = new Set(curatedGames.map((game) => game.launchUrl))
     const merged = [
-      ...curatedGameMonetizeGames(),
-      ...feedGames.filter((game) => !CURATED_GAME_IDS.has(game.providerId)),
+      ...curatedGames,
+      ...feedGames.filter((game) => !CURATED_GAME_IDS.has(game.providerId) && !curatedLaunchUrls.has(game.launchUrl)),
     ]
     return merged
       .slice(0, GAMEMONETIZE_CATALOG_LIMIT)

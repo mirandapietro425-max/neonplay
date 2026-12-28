@@ -1,5 +1,14 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  images: {
+    remotePatterns: [
+      { protocol: 'https', hostname: 'games.assets.gamepix.com' },
+      { protocol: 'https', hostname: 'img.gamemonetize.com' },
+      { protocol: 'https', hostname: 'img.gamepix.com' },
+      { protocol: 'https', hostname: 'games.gamepix.com' },
+      { protocol: 'https', hostname: 'archive.org' },
+    ],
+  },
   async redirects() {
     return [
       { source: '/index.html', destination: '/', permanent: true },
