@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { GuideRecommendationGrid } from '@/components/guide-recommendations'
-import { catalogGameBySlug, categoryLabels } from '@/lib/game-catalog'
+import { catalogGameBySlug, catalogGames, categoryLabels } from '@/lib/game-catalog'
 import { getGameMonetizeGames } from '@/lib/gamemonetize-catalog'
 import { getGamePixGames } from '@/lib/gamepix-catalog'
 import { growthHubBySlug, growthHubs, resolveHubGames } from '@/lib/growth-hubs'
@@ -54,13 +54,14 @@ export default async function GrowthHubPage({ params }: Props) {
   if (!hub) notFound()
 
   const [gameMonetizeGames, gamePixGames] = await Promise.all([getGameMonetizeGames(), getGamePixGames()])
-  const resolved = resolveHubGames(hub.games, [gameMonetizeGames, gamePixGames])
+  const hostedFeed = catalogGames.map((game) => ({ title: game.title, slug: game.slug, imageUrl: game.imagePath, source: game.source }))
+  const resolved = resolveHubGames(hub.games, [hostedFeed, gameMonetizeGames, gamePixGames])
   const recommendations = resolved.map(({ title, reason, game }) => ({
     title: game.title || title,
     href: `/jogos/${game.slug}`,
     reason,
     imageUrl: game.imageUrl,
-    label: game.source === 'gamemonetize' ? 'ESCOLHA DA LISTA · GAMEMONETIZE' : 'ESCOLHA DA LISTA · GAMEPIX',
+    label: game.source === 'browser-games' ? 'ESCOLHA DA LISTA · ZAP GAME' : game.source === 'gamemonetize' ? 'ESCOLHA DA LISTA · GAMEMONETIZE' : 'ESCOLHA DA LISTA · GAMEPIX',
   }))
   const hostedGames = hostedGameSlugs.flatMap((hostedSlug) => {
     const game = catalogGameBySlug.get(hostedSlug)
