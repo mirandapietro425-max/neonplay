@@ -1,4 +1,5 @@
 import { cache } from 'react'
+import { gameMonetizePtBrDescriptions } from '@/lib/gamemonetize-translations'
 
 const GAMEMONETIZE_CATALOG_LIMIT = 300
 
@@ -132,7 +133,8 @@ function normalizeRecord(record: RawRecord, index: number): GameMonetizeCatalogG
     sourceUrl: launchUrl,
     imageUrl,
     slug,
-    summary: text(firstText(record, ['description', 'summary', 'short_description', 'shortdescription'])).slice(0, 1000),
+    summary: gameMonetizePtBrDescriptions[providerId] ?? text(firstText(record, ['description', 'summary', 'short_description', 'shortdescription'])).slice(0, 1000),
+    summaryLocale: gameMonetizePtBrDescriptions[providerId] ? 'pt-BR' : 'en',
     source: 'gamemonetize',
     status: 'online',
     providerRank: index + 1,

@@ -440,7 +440,7 @@ export default async function GamePage({ params }: Props) {
         : game.summaryOrigin === 'zapgame'
           ? 'Descrição editorial do Zap Game, baseada em informações públicas do jogo'
           : 'Descrição do registro do Internet Archive'
-    : game.source === 'gamepix' ? 'Descrição fornecida pelo GamePix' : game.source === 'gamemonetize' ? 'Descrição fornecida pelo GameMonetize.com' : game.source === 'gamezop' ? 'Descrição fornecida pelo Gamezop' : 'Descrição editorial do Zap Game'
+    : game.source === 'gamepix' ? 'Descrição fornecida pelo GamePix' : game.source === 'gamemonetize' ? (game.summaryLocale === 'pt-BR' ? 'Descrição do parceiro traduzida para PT-BR pelo Zap Game' : 'Descrição do parceiro no idioma original; tradução PT-BR pendente') : game.source === 'gamezop' ? 'Descrição fornecida pelo Gamezop' : 'Descrição editorial do Zap Game'
   const relatedGames = [...catalogGames.filter((item) => item.category === game.category && item.slug !== game.slug), ...gamePixGames.filter((item) => item.category === game.category && item.slug !== game.slug), ...gameMonetizeGames.filter((item) => item.category === game.category && item.slug !== game.slug), ...gamezopGames.filter((item) => item.category === game.category && item.slug !== game.slug)]
     .sort((a, b) => {
       const aEditorial = 'editorial' in a && a.editorial ? 1 : 0
