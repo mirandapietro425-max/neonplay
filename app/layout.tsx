@@ -2,6 +2,8 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { DM_Mono, Outfit } from 'next/font/google'
 import { GoogleAnalytics } from '@/components/google-analytics'
+import { AdSenseLoader } from '@/components/adsense-loader'
+import { CookieConsent } from '@/components/cookie-consent'
 import { WebVitals } from '@/components/web-vitals'
 import { ADSENSE_CLIENT } from '@/lib/adsense'
 import { SEO_SITE_ORIGIN } from '@/lib/seo'
@@ -90,22 +92,17 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <link rel="preload" as="image" href="/brand/zapgame-hero-redesign.webp" type="image/webp" fetchPriority="high" />
         <link rel="preconnect" href="https://games.assets.gamepix.com" />
-        {adsenseEnabled && (
-          <script
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`}
-            crossOrigin="anonymous"
-          />
-        )}
       </head>
       <body className={`${outfit.variable} ${dmMono.variable} antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
+        {adsenseEnabled && <AdSenseLoader client={ADSENSE_CLIENT} />}
         <GoogleAnalytics />
         <WebVitals />
         {children}
+        <CookieConsent />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>

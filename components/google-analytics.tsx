@@ -3,12 +3,22 @@
 import Script from 'next/script'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import { CONSENT_EVENT, readConsent } from '@/lib/consent'
 
 const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
 
 export function GoogleAnalytics() {
   const pathname = usePathname()
   const [analyticsReady, setAnalyticsReady] = useState(false)
+  const [consented, setConsented] = useState(false)
+
+  useEffect(() => {
+    const sync = () => setConsented(readConsent() === 'all')
+    sync()
+    const onChange = (event: Event) => setConsented((event as CustomEvent<string>).detail === 'all')
+    window.addEventListener(CONSENT_EVENT, onChange)
+    return () => window.removeEventListener(CONSENT_EVENT, onChange)
+  }, [])
 
   useEffect(() => {
     if (!measurementId || !analyticsReady || !pathname) return
@@ -21,7 +31,7 @@ export function GoogleAnalytics() {
     }
   }, [pathname, analyticsReady])
 
-  if (!measurementId) return null
+  if (!measurementId || !consented) return null
 
   return (
     <>
