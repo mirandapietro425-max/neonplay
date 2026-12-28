@@ -285,15 +285,15 @@ function metaDescription(game: DetailGame, label = game.title) {
   const repeatedTitle = game.title.trim()
   const startsWithRepeatedTitle = summary.slice(0, repeatedTitle.length).toLocaleLowerCase('pt-BR') === repeatedTitle.toLocaleLowerCase('pt-BR')
     && /^[\s:—–-]/.test(summary.slice(repeatedTitle.length, repeatedTitle.length + 1))
-  const summaryWithoutRepeatedTitle = startsWithRepeatedTitle
-    ? summary.slice(repeatedTitle.length).replace(/^[\s:—–-]+/, '')
+  const summaryBody = startsWithRepeatedTitle
+    ? summary.slice(repeatedTitle.length).replace(/^[\s:—–-]+/, '').replace(/^é\s+/i, '')
     : summary
-  const prefix = `${label}: `
+  const complete = startsWithRepeatedTitle && label === game.title
+    ? summary
+    : `${label}: ${summaryBody}`
   const context = ' Consulte a ficha para conferir a proposta, a origem e as informações de acesso do jogo.'
-  const complete = prefix.length + summaryWithoutRepeatedTitle.length < 50
-    ? `${prefix}${summaryWithoutRepeatedTitle}${context}`
-    : `${prefix}${summaryWithoutRepeatedTitle}`
-  return complete.length > 158 ? `${complete.slice(0, 155).trimEnd()}…` : complete
+  const withContext = complete.length < 50 ? `${complete}${context}` : complete
+  return withContext.length > 158 ? `${withContext.slice(0, 155).trimEnd()}…` : withContext
 }
 
 function normalizeGameTitle(value: string) {
