@@ -24,6 +24,8 @@ const hostedGameSlugs = [
   'torre-infinita',
   'corrida-retro',
   'encaixe-classico',
+  'pong-classico',
+  'pula-bola',
 ] as const
 
 export const dynamicParams = false

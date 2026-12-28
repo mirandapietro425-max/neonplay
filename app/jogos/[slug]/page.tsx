@@ -303,6 +303,33 @@ const browserGameGuides: Partial<Record<string, BrowserGameGuide>> = {
       { question: 'O jogo fica mais rápido?', answer: 'Sim. Conforme você completa linhas, a queda das peças acelera e a partida fica mais difícil.' },
     ],
   },
+
+  'pong-classico': {
+    intro: 'Pong Clássico é um duelo de arcade em que cada lado controla uma raquete e tenta devolver a bola além do adversário. Esta adaptação oferece partida solo contra a máquina e modo local para duas pessoas.',
+    steps: ['Escolha uma partida contra a máquina ou para duas pessoas.', 'Use sua raquete para rebater a bola e enviá-la para o lado oposto.', 'Antecipe o ângulo da bola e evite deixá-la passar pela sua raquete.', 'Marque pontos e tente vencer a partida.'],
+    mode: 'Arcade com modo individual contra a máquina e modo local para duas pessoas no mesmo aparelho.',
+    desktopControls: 'No modo individual, use as setas para cima e para baixo. No modo de dois jogadores, o primeiro usa Q/A e o segundo P/L. Use as teclas 1, 2 ou 0 para selecionar os modos conforme indicado na tela.',
+    touchControls: 'Toque nos botões direcionais na tela para mover as raquetes. No modo para duas pessoas, cada lado tem controles próprios.',
+    compatibility: 'Jogo em canvas 2D, com controles por teclado e botões na tela. Requer JavaScript; o layout se adapta a telas menores.',
+    faqs: [
+      { question: 'Pong Clássico tem modo para duas pessoas?', answer: 'Sim. O modo local permite que duas pessoas joguem no mesmo aparelho, usando lados diferentes do teclado ou os controles na tela.' },
+      { question: 'Como movo a raquete no computador?', answer: 'No modo individual, use as setas para cima e para baixo. No modo local, o lado esquerdo usa Q/A e o direito P/L.' },
+      { question: 'Dá para jogar no celular?', answer: 'Sim. Use os botões direcionais que aparecem na interface do jogo.' },
+    ],
+  },
+  'pula-bola': {
+    intro: 'Pula-Bola é uma adaptação de Breakout: mantenha a bola em movimento com a raquete e acerte os blocos para removê-los. O desafio é acompanhar a trajetória e evitar que a bola escape pela parte inferior.',
+    steps: ['Inicie a partida e observe a bola e os blocos.', 'Mova a raquete para interceptar a bola quando ela voltar.', 'Acerte os blocos para abrir espaço e avançar.', 'Continue mantendo a bola dentro da área de jogo.'],
+    mode: 'Arcade individual de reflexo, sem multiplayer nesta versão.',
+    desktopControls: 'Use as setas esquerda e direita para mover a raquete.',
+    touchControls: 'Use os botões esquerdo/direito ou arraste na área do jogo para acompanhar a bola.',
+    compatibility: 'Jogo de navegador em canvas, com teclado e entrada por toque/arraste. Requer JavaScript e adapta a área de jogo a telas móveis.',
+    faqs: [
+      { question: 'Qual é o objetivo do Pula-Bola?', answer: 'Rebata a bola com a raquete para acertar e destruir os blocos.' },
+      { question: 'Como controlo a raquete?', answer: 'No computador, use as setas esquerda e direita. No celular, use os botões direcionais ou arraste na área de jogo.' },
+      { question: 'Pula-Bola tem modo para duas pessoas?', answer: 'Não. Esta versão é uma partida individual.' },
+    ],
+  },
 }
 
 const detailGuideLinks: Partial<Record<string, { href: string; title: string }>> = {

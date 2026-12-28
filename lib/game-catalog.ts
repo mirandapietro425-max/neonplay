@@ -62,6 +62,8 @@ const browserArtwork: Record<string, string> = {
   'torre-infinita': '/brand/games/torre-infinita.webp',
   'corrida-retro': '/brand/games/corrida-retro.webp',
   'encaixe-classico': '/brand/games/encaixe-classico.webp',
+  'pong-classico': '/brand/games/pong-classico.webp',
+  'pula-bola': '/brand/games/pula-bola.webp',
 }
 
 const browserDescriptions: Record<string, string> = {
@@ -87,6 +89,8 @@ const browserDescriptions: Record<string, string> = {
   'torre-infinita': 'Espere o bloco balançar no gancho e toque para soltá-lo sobre a torre. Cada andar alinhado vale pontos: quanto mais alto, maior o desafio e o recorde.',
   'corrida-retro': 'Pilote um carro esportivo por uma estrada retrô com curvas e trânsito. Acelere, freie e complete voltas no menor tempo possível. Setas ou botões de toque controlam o carro.',
   'encaixe-classico': 'O Tetris original em JavaScript: gire e encaixe as peças, complete linhas e suba de nível. Setas no teclado ou botões de toque no celular, com pontos e níveis na tela.',
+  'pong-classico': 'Pong clássico de dois lados: rebata a bola para o campo adversário, jogue contra a máquina ou desafie outra pessoa no mesmo teclado. Controles de toque disponíveis em celulares.',
+  'pula-bola': 'Um jogo de plataforma inspirado em Breakout: mova a raquete para manter a bola em jogo e destruir os blocos. Use as setas ou controles por toque.',
 }
 
 const editorialArchiveSummaries: Record<string, string> = {
@@ -159,6 +163,8 @@ const browserCandidates: BrowserCandidate[] = [
   { id: 'torre-infinita', title: 'Torre Infinita', category: 'casual', launchUrl: '/open-games/torre-infinita/index.html' },
   { id: 'corrida-retro', title: 'Corrida Retrô', category: 'corrida', launchUrl: '/open-games/corrida-retro/index.html' },
   { id: 'encaixe-classico', title: 'Encaixe Clássico (Tetris)', category: 'puzzle', launchUrl: '/open-games/encaixe-classico/index.html' },
+  { id: 'pong-classico', title: 'Pong Clássico', category: 'arcade', launchUrl: '/open-games/pong-classico/index.html' },
+  { id: 'pula-bola', title: 'Pula-Bola', category: 'arcade', launchUrl: '/open-games/pula-bola/index.html' },
 ]
 
 // Apenas jogos com código e assets auditados e licenciados são hospedados
@@ -179,6 +185,8 @@ const browserRecords: BrowserCandidate[] = [
   { ...browserCandidates[browserCandidates.findIndex((g) => g.id === 'torre-infinita')], launchUrl: '/open-games/torre-infinita/index.html' },
   { ...browserCandidates[browserCandidates.findIndex((g) => g.id === 'corrida-retro')], launchUrl: '/open-games/corrida-retro/index.html' },
   { ...browserCandidates[browserCandidates.findIndex((g) => g.id === 'encaixe-classico')], launchUrl: '/open-games/encaixe-classico/index.html' },
+  { ...browserCandidates[browserCandidates.findIndex((g) => g.id === 'pong-classico')], launchUrl: '/open-games/pong-classico/index.html' },
+  { ...browserCandidates[browserCandidates.findIndex((g) => g.id === 'pula-bola')], launchUrl: '/open-games/pula-bola/index.html' },
 ]
 
 const browserSourceUrls: Record<string, string> = {
@@ -196,6 +204,8 @@ const browserSourceUrls: Record<string, string> = {
   'torre-infinita': 'https://github.com/mirandapietro425-max/neonplay/tree/main/public/open-games/torre-infinita',
   'corrida-retro': 'https://github.com/mirandapietro425-max/neonplay/tree/main/public/open-games/corrida-retro',
   'encaixe-classico': 'https://github.com/mirandapietro425-max/neonplay/tree/main/public/open-games/encaixe-classico',
+  'pong-classico': 'https://github.com/jakesgordon/javascript-pong',
+  'pula-bola': 'https://github.com/TomMalbran/games/tree/master/bounce',
 }
 
 function slugify(value: string) {
@@ -267,6 +277,8 @@ const stableSlugOverrides: Record<string, string> = {
   'torre-infinita': 'torre-infinita',
   'corrida-retro': 'corrida-retro',
   'encaixe-classico': 'encaixe-classico',
+  'pong-classico': 'pong-classico',
+  'pula-bola': 'pula-bola',
 }
 
 export const catalogGames: CatalogGame[] = rawCatalog.map((game) => {

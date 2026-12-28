@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Pong Clássico — Zap Game</title>
+  <meta name="description" content="Pong no navegador: jogue sozinho contra a máquina ou com um amigo no mesmo teclado." />
+  <link rel="icon" href="/brand/zapgame-mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="pong.css" />
+  <style>
+    html, body { margin: 0; padding: 0; background: #000; overflow-x: hidden; }
+    #wrap { display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+    #game { display: block; width: min(100vw, 640px); aspect-ratio: 4 / 3; height: auto; background: #000; }
+    #modes { display: flex; gap: 8px; margin: 10px 12px 8px; flex-wrap: wrap; justify-content: center; font-family: Arial, sans-serif; }
+    #modes button { border: 0; border-radius: 999px; padding: 10px 16px; font-size: 15px; font-weight: 700; cursor: pointer; background: #222; color: #fff; }
+    #modes button[aria-pressed="true"] { background: #0d6efd; }
+    #hint { color: #aaa; font: 13px/1.5 Arial, sans-serif; margin: 0 12px 140px; text-align: center; }
+    @media (min-width: 900px) { #hint { margin-bottom: 16px; } }
+  </style>
+</head>
+<body>
+  <div id="wrap">
+    <canvas id="game">
+      <div id="unsupported">Este jogo precisa de um navegador com suporte a canvas.</div>
+    </canvas>
+    <div id="modes" role="group" aria-label="Modo de jogo">
+      <button type="button" data-mode="1" aria-pressed="true">1 jogador</button>
+      <button type="button" data-mode="2" aria-pressed="false">2 jogadores</button>
+      <button type="button" data-mode="0" aria-pressed="false">Ver a máquina jogar</button>
+    </div>
+    <p id="hint">1 jogador: setas ou Q/A. 2 jogadores: jogador 1 usa Q/A, jogador 2 usa P/L. Esc abandona a partida. No celular, use os botões na tela.</p>
+  </div>
+
+  <script src="game.js"></script>
+  <script src="pong.js"></script>
+  <script>
+    (function () {
+      var pong = Game.start('game', Pong, { sound: true, stats: false, footprints: false, predictions: false });
+      var buttons = document.querySelectorAll('#modes button');
+      function setMode(mode) {
+        if (mode === '2') pong.startDoublePlayer();
+        else if (mode === '0') pong.startDemo();
+        else pong.startSinglePlayer();
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.mode === mode)); });
+      }
+      buttons.forEach(function (b) {
+        b.addEventListener('click', function () { setMode(b.dataset.mode); });
+      });
+      // Arrow keys act like Q/A for player 1.
+      document.addEventListener('keydown', function (e) {
+        if (e.keyCode === 38) pong.onkeydown(Game.KEY.Q);
+        else if (e.keyCode === 40) pong.onkeydown(Game.KEY.A);
+      });
+      document.addEventListener('keyup', function (e) {
+        if (e.keyCode === 38) pong.onkeyup(Game.KEY.Q);
+        else if (e.keyCode === 40) pong.onkeyup(Game.KEY.A);
+      });
+      // Start a single-player game right away (also works from touch devices).
+      Game.ready(function () { window.setTimeout(function () { setMode('1'); }, 300); });
+    })();
+  </script>
+  <script src="/open-games/_shared/touch-keys.js" data-keys="up,down" data-codes="up:81,down:65" defer></script>
+</body>
+</html>

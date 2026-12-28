@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="/brand/zapgame-mark.svg" type="image/svg+xml" />
+    <title>Pula-Bola — Zap Game</title>
+    <link rel="stylesheet" href="design/style.css" />
+    <style>html{font-size:15px}@media (max-height:740px){html{font-size:13px}}@media (max-height:620px){html{font-size:11px}}</style>
+    <script type="module" src="source/Main.js"></script>
+</head>
+
+<body>
+    <div id="container" class="mainScreen">
+        <div class="count">0</div>
+        <div class="bricks"></div>
+        <div class="board">
+            <div class="ball"></div>
+            <div class="ship"></div>
+            <div class="tail"></div>
+        </div>
+
+        <div class="messages">
+            <div class="bg"></div>
+            <div class="text">
+                <h2>Pula-Bola</h2>
+                <p>Escolha um modo</p>
+            </div>
+
+            <div class="main">
+                <ul>
+                    <li><a href="#" data-action="play" data-mode="speed">Veloci<u>d</u>ade</a></li>
+                    <li><a href="#" data-action="play" data-mode="random">Aleat<u>ó</u>rio</a></li>
+                    <li><a href="#" data-action="play" data-mode="bricks">Blocos</a></li>
+                    <li><a href="#" data-action="highScores">Reco<u>r</u>des</a></li>
+                    <li><a href="#" data-action="help">A<u>j</u>uda</a></li>
+                </ul>
+                <div class="audio" data-action="sound">
+                    <div class="waves">
+                        <div></div><div></div>
+                        <div></div><div></div>
+                    </div>
+                    <div class="triangle"></div>
+                    <div class="box"></div>
+                </div>
+            </div>
+
+            <ul class="pause">
+                <li><a href="#" data-action="endPause"><u>C</u>ontinuar</a></li>
+                <li><a href="#" data-action="finishGame">Novo jogo</a></li>
+            </ul>
+
+            <div class="input">
+                <input type="text" placeholder="Seu nome" /> &nbsp;
+                <a href="#" data-action="save"><u>O</u>k</a>
+                <a class="restart" href="#" data-action="mainScreen">Novo jogo</a>
+            </div>
+
+            <div class="high">
+                <div class="scores"></div>
+                <div class="none">Nenhum recorde ainda</div>
+                <div class="links">
+                    <ul>
+                        <li><a href="#" data-action="showScores" data-mode="speed">Veloci<u>d</u>ade</a></li>
+                        <li><a href="#" data-action="showScores" data-mode="random"><u>R</u>andom</a></li>
+                        <li><a href="#" data-action="showScores" data-mode="bricks">Blocos</a></li>
+                        <li><a href="#" data-action="mainScreen"><u>B</u>ack</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="controls">
+                <ol>
+                    <li>Mova o mouse (ou arraste o dedo na tela) ou use as setas para a esquerda e para a direita para mover a nave.</li>
+                    <li>Clique, toque na tela, ou aperte Enter ou Espaço para a bola começar a se mover.</li>
+                    <li>Clique ou aperte P para pausar o jogo.</li>
+                    <li>M liga e desliga o som.</li>
+                    <li>Use os links ou as teclas indicadas (letra sublinhada) para navegar pelas telas.</li>
+                </ol>
+                <a href="#" data-action="mainScreen"><u>V</u>oltar</a>
+            </div>
+        </div>
+    </div>
+  <script src="/open-games/_shared/touch-keys.js" data-keys="left,right,start" defer></script>
+</body>
+</html>

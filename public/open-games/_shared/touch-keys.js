@@ -5,6 +5,8 @@
  * original game code keeps working unchanged.
  *
  * Usage: <script src="/open-games/_shared/touch-keys.js" data-start="1" defer></script>
+ * Options: data-keys="left,right" limits the pad to some directions;
+ *          data-codes="up:81,down:65" maps a direction to another keyCode (letters use A-Z).
  */
 (function () {
   if (window.__zgTouchKeys) return
@@ -15,6 +17,16 @@
 
   var current = document.currentScript
   var withStart = current && current.getAttribute('data-start') === '1'
+  var wanted = ((current && current.getAttribute('data-keys')) || 'left,up,right,down').split(',').map(function (k) { return k.trim() }).filter(Boolean)
+  var overrides = {}
+  ;(((current && current.getAttribute('data-codes')) || '').split(',')).forEach(function (pair) {
+    var parts = pair.split(':')
+    if (parts.length === 2) overrides[parts[0].trim()] = parseInt(parts[1], 10)
+  })
+  function keyNameFor(code) {
+    if (code >= 65 && code <= 90) return String.fromCharCode(code + 32)
+    return null
+  }
 
   var CODES = {
     left: { code: 37, key: 'ArrowLeft', label: '\u2190', area: 'left' },
@@ -32,6 +44,8 @@
     '#zg-touch button:active,#zg-touch button.pressed{background:rgba(0,229,255,.75);color:#04061a}',
     '#zg-touch .left{grid-area:2/1}#zg-touch .up{grid-area:1/2}#zg-touch .right{grid-area:2/3}#zg-touch .down{grid-area:2/2}',
     '#zg-touch .start{position:fixed;right:12px;bottom:calc(24px + env(safe-area-inset-bottom));width:96px;height:64px;border-radius:32px;font-size:16px}',
+    '#zg-touch.vertical .pad{left:auto;right:12px;grid-template-columns:56px;grid-template-rows:repeat(2,56px)}',
+    '#zg-touch.vertical .up{grid-area:1/1}#zg-touch.vertical .down{grid-area:2/1}',
     '@media (min-width:900px){#zg-touch{display:none}}'
   ].join('')
   document.head.appendChild(style)
@@ -39,7 +53,7 @@
   function fire(type, spec) {
     var event
     try {
-      event = new KeyboardEvent(type, { bubbles: true, cancelable: true, key: spec.key, code: spec.key === ' ' ? 'Space' : spec.key })
+      event = new KeyboardEvent(type, { bubbles: true, cancelable: true, key: spec.key, code: spec.codeName || (spec.key === ' ' ? 'Space' : spec.key) })
       Object.defineProperty(event, 'keyCode', { get: function () { return spec.code } })
       Object.defineProperty(event, 'which', { get: function () { return spec.code } })
     } catch (error) {
@@ -76,8 +90,14 @@
     root.setAttribute('aria-hidden', 'true')
     var pad = document.createElement('div')
     pad.className = 'pad'
-    ;['left', 'up', 'right', 'down'].forEach(function (name) {
-      var spec = CODES[name]
+    if (wanted.length === 2 && wanted.indexOf('left') < 0 && wanted.indexOf('right') < 0) root.className = 'vertical'
+    wanted.forEach(function (name) {
+      var spec = Object.assign({}, CODES[name])
+      if (overrides[name]) {
+        spec.code = overrides[name]
+        spec.key = keyNameFor(spec.code) || 'Unidentified'
+        spec.codeName = 'Key' + spec.key.toUpperCase()
+      }
       var button = document.createElement('button')
       button.type = 'button'
       button.className = name
