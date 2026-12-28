@@ -142,13 +142,91 @@ function normalizeRecord(record: RawRecord, index: number): GameMonetizeCatalogG
   }
 }
 
+// Jogos novos anunciados nas newsletters da GameMonetize (dez/2026) e ainda
+// fora do feed da conta publisher. Os dados abaixo vêm do feed público
+// oficial da GameMonetize (rssfeed.php, popularity=newest) — mesmo formato
+// do feed da conta: id, título, URL html5, miniatura, categoria e tags.
+// As descrições PT-BR ficam em lib/gamemonetize-translations.ts.
+const CURATED_GAME_IDS = new Set([
+  "39136",
+  "39134",
+  "39137",
+  "39135",
+  "39133",
+  "38827",
+  "39118",
+  "38769",
+  "38775",
+  "38704",
+  "38771",
+  "38701",
+  "38699",
+  "38838",
+  "38694",
+  "38729",
+  "38707",
+  "38728",
+  "38691",
+  "38666",
+  "38684",
+  "38768",
+  "38653",
+  "38650",
+  "38574",
+  "38571",
+  "38485",
+  "38482",
+  "38497",
+  "38491",
+])
+
+const curatedGameMonetizeRecords: RawRecord[] = [
+  { id: "39136", title: "Steal an Egg: Pet Run", url: "https://html5.gamemonetize.co/yh3l3edknzrfm1dib2f8e56q8g08xhwb/", thumb: "https://img.gamemonetize.com/yh3l3edknzrfm1dib2f8e56q8g08xhwb/512x384.jpg", category: "Arcade", tags: "egg, eggs, run, running, Simulator" },
+  { id: "39134", title: "Formula Velocity: Grand Rush 3D", url: "https://html5.gamemonetize.co/7gle5v2ptjyfabrfgsissm6dvdklaocu/", thumb: "https://img.gamemonetize.com/7gle5v2ptjyfabrfgsissm6dvdklaocu/512x384.jpg", category: "Racing", tags: "3D, 3D Games, Car, Race, Racing, Simulator, Traffic, unity" },
+  { id: "39137", title: "Steal a Dino Egg: Survival", url: "https://html5.gamemonetize.co/4r47sl6aykxjpno4lj0j8acz8d3waa7v/", thumb: "https://img.gamemonetize.com/4r47sl6aykxjpno4lj0j8acz8d3waa7v/512x384.jpg", category: "Adventure", tags: "dino, Dinosaur, egg, run, Simulator" },
+  { id: "39135", title: "SiteForge: Heavy Construction", url: "https://html5.gamemonetize.co/111upfeof72yuj1l46afmesrh58wiv2c/", thumb: "https://img.gamemonetize.com/111upfeof72yuj1l46afmesrh58wiv2c/512x384.jpg", category: "3D", tags: "3D Games, construction, unity games, WebGL" },
+  { id: "39133", title: "Pixel Spies", url: "https://html5.gamemonetize.co/htwi581wi7iu5gnpzf2mh9cromdutr7k/", thumb: "https://img.gamemonetize.com/htwi581wi7iu5gnpzf2mh9cromdutr7k/512x384.jpg", category: "Shooting", tags: "1 Player, 2D, Action, Arena, Battle, Gun, Pixel, Shooter, Shooting, Top Down" },
+  { id: "38827", title: "Table Tennis Rivals", url: "https://html5.gamemonetize.co/l9dcpax6kjhn1qirnucqrbsarau40zru/", thumb: "https://img.gamemonetize.com/l9dcpax6kjhn1qirnucqrbsarau40zru/512x384.jpg", category: "Sports", tags: "3D, Ball, Mouse, Skill, Sports" },
+  { id: "39118", title: "City Taxi Rush", url: "https://html5.gamemonetize.co/4mce31oso56bx8ubr0icczlk24wy57c7/", thumb: "https://img.gamemonetize.com/4mce31oso56bx8ubr0icczlk24wy57c7/512x384.jpg", category: "3D", tags: "3D Games, Taxi, unity games" },
+  { id: "38769", title: "Trail Clash", url: "https://html5.gamemonetize.co/wdj6epax3nrax6e1fyznysqe9hzpt4i0/", thumb: "https://img.gamemonetize.com/wdj6epax3nrax6e1fyznysqe9hzpt4i0/512x384.jpg", category: "Racing", tags: ".io, .io Games, 3D, 3D Games, Action, Arcade, Arena, Battle, Bike, Boys, Casual, Driving, HTML5, Mobile, Motorcycle, Racing, Skill, Snake" },
+  { id: "38775", title: "Escape from Zombies Game", url: "https://html5.gamemonetize.co/tfutx4uws4sq5z9k6x2w5uoomda2mhia/", thumb: "https://img.gamemonetize.com/tfutx4uws4sq5z9k6x2w5uoomda2mhia/512x384.jpg", category: "Shooting", tags: "3D, Defense, Helicopter, Shooting, survival, Zombie" },
+  { id: "38704", title: "Blocky Hoops", url: "https://html5.gamemonetize.co/grr0z08q5tljndw6zhl633oh71lz78c9/", thumb: "https://img.gamemonetize.com/grr0z08q5tljndw6zhl633oh71lz78c9/512x384.jpg", category: "Sports", tags: "2 Player, 2026 games, 3D, Action, Sport, Sports" },
+  { id: "38771", title: "Army Road Assault", url: "https://html5.gamemonetize.co/c83osuovccp8pz2g7xjk0hr436euxd0i/", thumb: "https://img.gamemonetize.com/c83osuovccp8pz2g7xjk0hr436euxd0i/512x384.jpg", category: "Racing", tags: "Adventure, Best, Best Games, Driving, Fun, Race, Racing" },
+  { id: "38701", title: "Drone Simulator: FPV Racing", url: "https://html5.gamemonetize.co/sx06abbrorgpu2z895okdbipj3ycng3l/", thumb: "https://img.gamemonetize.com/sx06abbrorgpu2z895okdbipj3ycng3l/512x384.jpg", category: "Racing", tags: "3D, Driving, Flight, fly, Physics, Race, Racing, Simulation, Simulator, Skill, sky, WebGL" },
+  { id: "38699", title: "Moto Rush Highway Rider", url: "https://html5.gamemonetize.co/d5v567i3xufnqrv640acsew6cn94jfd3/", thumb: "https://img.gamemonetize.com/d5v567i3xufnqrv640acsew6cn94jfd3/512x384.jpg", category: "Sports", tags: "3D, Bike, endless, HTML, Mobile, Moto, Motorcycle, Race, Racing, Traffic, unity games, WebGL" },
+  { id: "38838", title: "Clear Snow Town Simulator", url: "https://html5.gamemonetize.co/sg890lkxnhvim6flxcsslw8wlgx8f01p/", thumb: "https://img.gamemonetize.com/sg890lkxnhvim6flxcsslw8wlgx8f01p/512x384.jpg", category: "Arcade", tags: "1 Player, 3D, Casual, Christmas, Cleaning, Collecting, Relaxation, Simulation, Simulator, Snow, Winter" },
+  { id: "38694", title: "Penguin Slugger", url: "https://html5.gamemonetize.co/855v1trk3goof2kxa7r9o8s8utz67656/", thumb: "https://img.gamemonetize.com/855v1trk3goof2kxa7r9o8s8utz67656/512x384.jpg", category: "Hypercasual", tags: "Casual, Cute, Launch, Penguin, Physics, Snow" },
+  { id: "38729", title: "Vice Coast Overdrive", url: "https://html5.gamemonetize.co/cyfps6kgotlko1u9pi9nw8ts4a2q0lu9/", thumb: "https://img.gamemonetize.com/cyfps6kgotlko1u9pi9nw8ts4a2q0lu9/512x384.jpg", category: "Racing", tags: "3D, Driving, Racing" },
+  { id: "38707", title: "Throttle Kings: Dirt Bike", url: "https://html5.gamemonetize.co/yzaomh6alm1t2d53al2gywf8wv1ar9z3/", thumb: "https://img.gamemonetize.com/yzaomh6alm1t2d53al2gywf8wv1ar9z3/512x384.jpg", category: "Racing", tags: "3D, Bike, Boys, Moto, Motocross, Motorcycle, offroad, Race, Racing, Stunts" },
+  { id: "38728", title: "Drift Avenue", url: "https://html5.gamemonetize.co/rb29hurbiv0j9piozr3jt2ixzwvqdid3/", thumb: "https://img.gamemonetize.com/rb29hurbiv0j9piozr3jt2ixzwvqdid3/512x384.jpg", category: "Racing", tags: "3D, Arcade, Car, Cars, city, drift, drifting, Driving, Race, Racing" },
+  { id: "38691", title: "Jelly Fruit", url: "https://html5.gamemonetize.co/jbf32ft76d8gl85pk2rehocu2etqmqk0/", thumb: "https://img.gamemonetize.com/jbf32ft76d8gl85pk2rehocu2etqmqk0/512x384.jpg", category: "Puzzles", tags: "Family, Fruit, Girls, Halloween, html5 games, Jelly, mapi games, Physics, Puzzle, Slicing" },
+  { id: "38666", title: "Last Shift: Bot Battle", url: "https://html5.gamemonetize.co/ckppbwh5105f2n7cwzo0vlx86kh7xq4f/", thumb: "https://img.gamemonetize.com/ckppbwh5105f2n7cwzo0vlx86kh7xq4f/512x384.jpg", category: "Shooting", tags: "1 Player, 3D Games, Action, First Person Shooter, Gun, HTML5, military, survival, weapons, WebGL" },
+  { id: "38684", title: "Car GT Apex Touring", url: "https://html5.gamemonetize.co/16q8gke3ae76etnft5icr6sdi2yx5myy/", thumb: "https://img.gamemonetize.com/16q8gke3ae76etnft5icr6sdi2yx5myy/512x384.jpg", category: "Racing", tags: "Car, car tuning, Driving" },
+  { id: "38768", title: "Sky Pedal", url: "https://html5.gamemonetize.co/anmvkw7019rwbvxvpznjdg3e9wx0j8f7/", thumb: "https://img.gamemonetize.com/anmvkw7019rwbvxvpznjdg3e9wx0j8f7/512x384.jpg", category: "Adventure", tags: "1 Player, 3D, Action, Adventure, Bike" },
+  { id: "38653", title: "Splash Guard", url: "https://html5.gamemonetize.co/0qmxfwbvv8nh5vqic9h2yhghut69ulv6/", thumb: "https://img.gamemonetize.com/0qmxfwbvv8nh5vqic9h2yhghut69ulv6/512x384.jpg", category: "Puzzles", tags: "3D, Brain, Level, Puzzle, water" },
+  { id: "38650", title: "Hop Hero: A Lollipop Adventure", url: "https://html5.gamemonetize.co/9icyur8ear15tzxctxe95icx6h9tovlf/", thumb: "https://img.gamemonetize.com/9icyur8ear15tzxctxe95icx6h9tovlf/512x384.jpg", category: "Arcade", tags: "2D, Candy, Cartoon, Casual, Collecting, Cute, jump, Jumping, Kids, Levels, Platform, run, Side Scrolling" },
+  { id: "38574", title: "Animals Go Kart 2", url: "https://html5.gamemonetize.co/5lvm7dgodoay2myw73rbj3bb882qn9pr/", thumb: "https://img.gamemonetize.com/5lvm7dgodoay2myw73rbj3bb882qn9pr/512x384.jpg", category: "Racing", tags: "Animal, Arcade, Cartoon, Kart, mapi games, Mario, Race, Racing" },
+  { id: "38571", title: "Fire Rescue", url: "https://html5.gamemonetize.co/w4s6nlmo1xiz7467pat4bm7qfw8b1s7a/", thumb: "https://img.gamemonetize.com/w4s6nlmo1xiz7467pat4bm7qfw8b1s7a/512x384.jpg", category: "Boys", tags: "3D, 3D Games, Action, Driving, Fire, Rescue, Simulation, Simulator" },
+  { id: "38485", title: "Survive Zombie Arena", url: "https://html5.gamemonetize.co/ofusrk8bwra359c2k6ny7nm3po7db31f/", thumb: "https://img.gamemonetize.com/ofusrk8bwra359c2k6ny7nm3po7db31f/512x384.jpg", category: "Shooting", tags: "Action, Defense, Strategy, survival" },
+  { id: "38482", title: "Sky Fling", url: "https://html5.gamemonetize.co/w7t3lwlxq46987rzrmmgdmt6mzgsgwl8/", thumb: "https://img.gamemonetize.com/w7t3lwlxq46987rzrmmgdmt6mzgsgwl8/512x384.jpg", category: "Adventure", tags: "airplane, Flight, fly" },
+  { id: "38497", title: "Obby Sail for Egg", url: "https://html5.gamemonetize.co/qpe5ipzu617h0zb7cr6mytacz2ar0dvj/", thumb: "https://img.gamemonetize.com/qpe5ipzu617h0zb7cr6mytacz2ar0dvj/512x384.jpg", category: "Multiplayer", tags: "3D, Adventure, Boat, egg, Multiplayer, water" },
+  { id: "38491", title: "Freestyle ASMR Makeup Artist", url: "https://html5.gamemonetize.co/x8klw6glkewdzjljql01wdnfhw2bh48k/", thumb: "https://img.gamemonetize.com/x8klw6glkewdzjljql01wdnfhw2bh48k/512x384.jpg", category: "Girls", tags: "3D, beauty, Fashion, Makeover, Mobile, Relaxation, Simulation" },
+]
+
+function curatedGameMonetizeGames(): GameMonetizeCatalogGame[] {
+  return curatedGameMonetizeRecords
+    .map((record, index) => normalizeRecord(record, index))
+    .filter((game): game is GameMonetizeCatalogGame => Boolean(game))
+    .map((game, index) => ({ ...game, providerRank: index + 1 }))
+}
+
 export const getGameMonetizeGames = cache(async function getGameMonetizeGames(): Promise<GameMonetizeCatalogGame[]> {
   const feedUrl = process.env.GAMEMONETIZE_FEED_URL?.trim()
-  if (!feedUrl || !validHttpUrl(feedUrl)) return []
+  if (!feedUrl || !validHttpUrl(feedUrl)) return curatedGameMonetizeGames()
 
   try {
     const response = await fetch(feedUrl, { next: { revalidate: 3600 } })
-    if (!response.ok) return []
+    if (!response.ok) return curatedGameMonetizeGames()
     const body = await response.text()
     const contentType = response.headers.get('content-type')?.toLocaleLowerCase() ?? ''
     const records = contentType.includes('json') || body.trim().startsWith('{') || body.trim().startsWith('[')
@@ -156,7 +234,7 @@ export const getGameMonetizeGames = cache(async function getGameMonetizeGames():
       : parseXml(body)
     const seenProviderIds = new Set<string>()
     const seenSlugs = new Set<string>()
-    return records
+    const feedGames = records
       .map(normalizeRecord)
       .filter((game): game is GameMonetizeCatalogGame => Boolean(game))
       .filter((game) => {
@@ -165,10 +243,18 @@ export const getGameMonetizeGames = cache(async function getGameMonetizeGames():
         seenSlugs.add(game.slug)
         return true
       })
+    // Jogos curados entram primeiro (cards/fichas novas) e o feed completa o
+    // catálogo. Deduplicação por ID evita duplicar se o feed da conta passar
+    // a incluir algum deles no futuro.
+    const merged = [
+      ...curatedGameMonetizeGames(),
+      ...feedGames.filter((game) => !CURATED_GAME_IDS.has(game.providerId)),
+    ]
+    return merged
       .slice(0, GAMEMONETIZE_CATALOG_LIMIT)
       .map((game, index) => ({ ...game, providerRank: index + 1 }))
   } catch {
-    return []
+    return curatedGameMonetizeGames()
   }
 })
 
