@@ -27,6 +27,51 @@ const siteOrigin = SEO_SITE_ORIGIN
 type Props = { params: Promise<{ slug: string }> }
 type DetailGame = CatalogGame | GamePixCatalogGame | GameMonetizeCatalogGame | GamezopCatalogGame
 
+type BrowserGameFaq = { question: string; answer: string }
+type BrowserGameGuide = {
+  intro: string
+  steps: string[]
+  mode: string
+  desktopControls: string
+  touchControls: string
+  compatibility: string
+  faqs: BrowserGameFaq[]
+}
+
+const browserGameGuides: Partial<Record<string, BrowserGameGuide>> = {
+  '2048': {
+    intro: '2048 é um quebra-cabeça individual em um tabuleiro de 4 por 4. Todas as peças se deslocam na direção escolhida; quando duas peças com o mesmo valor se encontram, elas se fundem e formam uma peça com o dobro do número. Depois de cada movimento válido, uma nova peça aparece em uma casa vazia.',
+    steps: [
+      'Comece com as duas peças iniciais e observe os espaços livres no tabuleiro.',
+      'Escolha uma direção para deslocar todas as peças: cima, direita, baixo ou esquerda.',
+      'Junte peças de mesmo valor para dobrar o número. Cada movimento válido faz surgir uma nova peça, normalmente 2 ou 4.',
+      'Planeje a posição das peças para alcançar 2048. Ao atingir esse valor, escolha “Keep going” para continuar jogando e aumentar a pontuação.',
+    ],
+    mode: 'Individual (single-player). Esta versão não apresenta partidas online ou disputa entre jogadores.',
+    desktopControls: 'Use as setas do teclado. A cópia também reconhece W/A/S/D e H/J/K/L para mover as peças; pressione R para reiniciar.',
+    touchControls: 'No celular ou tablet, deslize um dedo sobre o tabuleiro para cima, baixo, esquerda ou direita. Gestos com mais de um dedo são ignorados pelo controle de movimento.',
+    compatibility: 'A cópia inclui layout para telas menores e eventos de toque. No computador, use o teclado; em celular ou tablet com tela sensível ao toque, use gestos de deslizar. O navegador precisa executar JavaScript.',
+    faqs: [
+      {
+        question: 'Qual é o objetivo do 2048?',
+        answer: 'Combine peças com o mesmo número até formar uma peça de valor 2048. A partida termina quando não há mais movimentos possíveis; depois de alcançar 2048, você pode escolher continuar.',
+      },
+      {
+        question: 'Duas peças iguais sempre se juntam?',
+        answer: 'Elas se fundem quando ficam lado a lado após um movimento na mesma direção. O valor da nova peça é o dobro: por exemplo, duas peças 16 formam uma peça 32.',
+      },
+      {
+        question: 'Como controlar o jogo no computador e no celular?',
+        answer: 'No computador, use as setas, W/A/S/D ou H/J/K/L. No celular e tablet, deslize um dedo sobre o tabuleiro na direção desejada.',
+      },
+      {
+        question: 'O melhor placar fica salvo?',
+        answer: 'Sim. A versão salva o melhor placar no armazenamento local do navegador. Ela também grava o estado da partida para permitir retomá-la quando o armazenamento local estiver disponível.',
+      },
+    ],
+  },
+}
+
 const detailGuideLinks: Partial<Record<string, { href: string; title: string }>> = {
   acao: { href: '/guias/jogos-para-partidas-curtas', title: 'Jogos de navegador para partidas curtas' },
   arcade: { href: '/guias/jogos-para-partidas-curtas', title: 'Jogos de navegador para partidas curtas' },
@@ -230,6 +275,7 @@ export default async function GamePage({ params }: Props) {
     })
     .slice(0, 6)
   const editorial = 'editorial' in game ? game.editorial : undefined
+  const browserGuide = game.source === 'browser-games' ? browserGameGuides[game.id] : undefined
   const objective = confirmedEditorialText(editorial?.objective)
   const controls = confirmedEditorialText(editorial?.controls)
   const session = confirmedEditorialText(editorial?.session)
@@ -276,6 +322,7 @@ export default async function GamePage({ params }: Props) {
     inLanguage: 'pt-BR',
     mainEntityOfPage: { '@id': webPageId },
     ...(playerModeLabel && editorial?.playerMode?.modes.length ? { playMode: editorial.playerMode.modes.map((mode) => `https://schema.org/${mode}`) } : {}),
+    ...(browserGuide ? { playMode: ['https://schema.org/SinglePlayer'] } : {}),
     ...(editorial?.audience.trim() ? { audience: { '@type': 'Audience', audienceType: editorial.audience.trim() } } : {}),
     ...(keywords.length ? { keywords } : {}),
     ...(hasDistinctSource ? { sameAs: game.sourceUrl } : {}),
@@ -290,6 +337,16 @@ export default async function GamePage({ params }: Props) {
     about: { '@id': gameId },
     author: { '@id': `${siteOrigin}#organization` },
     ...(keywords.length ? { keywords } : {}),
+  } : null
+  const browserFaqSchema = browserGuide ? {
+    '@type': 'FAQPage',
+    '@id': `${canonical}#faq`,
+    inLanguage: 'pt-BR',
+    mainEntity: browserGuide.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
   } : null
   const organizationSchema = {
     '@type': 'Organization',
@@ -310,7 +367,7 @@ export default async function GamePage({ params }: Props) {
   }
   const structuredData = {
     '@context': 'https://schema.org',
-    '@graph': [webPageSchema, gameSchema, ...(editorialSchema ? [editorialSchema, organizationSchema] : []), breadcrumbSchema],
+    '@graph': [webPageSchema, gameSchema, ...(editorialSchema ? [editorialSchema, organizationSchema] : []), ...(browserFaqSchema ? [browserFaqSchema] : []), breadcrumbSchema],
   }
   const safeJsonLd = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c')
 
@@ -372,6 +429,35 @@ export default async function GamePage({ params }: Props) {
         <RecentGames slug={game.slug} title={game.title} category={category} image={image} />
 
         <AdsenseSlot placement="game-detail" />
+
+        {browserGuide && <section className="zg-game-howto" aria-labelledby="browser-game-howto-title">
+          <div className="zg-game-howto-heading">
+            <p className="zg-kicker">Instruções da cópia hospedada</p>
+            <h2 id="browser-game-howto-title">Como jogar {game.title}</h2>
+            <p>{browserGuide.intro}</p>
+          </div>
+          <div className="zg-game-howto-grid">
+            <div className="zg-game-howto-card">
+              <h3>Passo a passo</h3>
+              <ol className="zg-game-howto-steps">{browserGuide.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>
+            </div>
+            <dl className="zg-game-facts">
+              <div><dt>Modo</dt><dd>{browserGuide.mode}</dd></div>
+              <div><dt>Controles no PC</dt><dd>{browserGuide.desktopControls}</dd></div>
+              <div><dt>Controles por toque</dt><dd>{browserGuide.touchControls}</dd></div>
+              <div><dt>Compatibilidade</dt><dd>{browserGuide.compatibility}</dd></div>
+            </dl>
+          </div>
+          <div className="zg-game-howto-faqs">
+            <h3>Perguntas frequentes sobre {game.title}</h3>
+            <div className="zg-game-faq-grid">{browserGuide.faqs.map((faq) => (
+              <article className="zg-game-faq" key={faq.question}>
+                <h4>{faq.question}</h4>
+                <p>{faq.answer}</p>
+              </article>
+            ))}</div>
+          </div>
+        </section>}
 
         {'editorial' in game && game.editorial && <section className="zg-detail-information">
           <div>

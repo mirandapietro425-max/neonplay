@@ -362,6 +362,24 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .zg-game-facts dt { color: #8f97af; font: 9px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 .zg-game-facts dd { margin: 0; color: #d9dce7; font-size: 12px; overflow-wrap: anywhere; }
 .zg-game-facts dd a { color: var(--green); text-decoration: none; }
+
+.zg-game-howto { margin: 34px 0 42px; padding: clamp(20px, 3vw, 32px); border: 1px solid rgba(176,190,255,.13); border-radius: 22px; background: linear-gradient(135deg, rgba(22,27,46,.96), rgba(17,20,36,.92)); }
+.zg-game-howto-heading { max-width: 900px; }
+.zg-game-howto-heading h2 { margin: 0 0 12px; font-size: clamp(25px, 3vw, 34px); letter-spacing: -.05em; }
+.zg-game-howto-heading p:not(.zg-kicker) { color: #b1b8cd; font-size: 14px; line-height: 1.75; }
+.zg-game-howto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.zg-game-howto-card { min-width: 0; padding: 20px; border: 1px solid rgba(176,190,255,.13); border-radius: 16px; background: rgba(20,24,42,.65); }
+.zg-game-howto-card h3, .zg-game-howto-faqs h3 { margin: 0 0 14px; color: var(--fg); font-size: 16px; letter-spacing: -.02em; }
+.zg-game-howto-steps { display: grid; gap: 12px; margin: 0; padding-left: 22px; color: #bfc5d7; font-size: 13px; line-height: 1.7; }
+.zg-game-howto-grid .zg-game-facts { align-self: stretch; }
+.zg-game-howto-faqs { margin-top: 27px; }
+.zg-game-faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.zg-game-faq { padding: 17px; border: 1px solid rgba(176,190,255,.13); border-radius: 15px; background: rgba(20,24,42,.65); }
+.zg-game-faq h4 { margin: 0 0 8px; color: #e8ebf4; font-size: 14px; line-height: 1.45; }
+.zg-game-faq p { margin: 0; color: #b1b8cd; font-size: 12px; line-height: 1.7; }
+@media (max-width: 800px) {
+  .zg-game-howto-grid, .zg-game-faq-grid { grid-template-columns: 1fr; }
+}
 .zg-related-section { padding: 43px 0 29px; }
 .zg-related-section .zg-section-head { align-items: end; margin-bottom: 18px; }
 .zg-related-all { color: var(--green); font-size: 12px; font-weight: 700; text-decoration: none; }
