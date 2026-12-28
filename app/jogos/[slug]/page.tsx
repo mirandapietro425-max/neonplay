@@ -249,6 +249,60 @@ const browserGameGuides: Partial<Record<string, BrowserGameGuide>> = {
       { question: 'Esta arena é multiplayer online?', answer: 'Não. Os rivais são controlados pelo próprio jogo; esta cópia não conecta jogadores pela internet.' },
     ],
   },
+  'torre-infinita': {
+    intro: 'Torre Infinita é um jogo casual de precisão em que blocos de andares balançam pendurados em um gancho. O desafio é soltar cada bloco no momento certo para empilhá-los, encaixando os andares sobre o prédio e somando pontos a cada acerto.',
+    steps: [
+      'Toque em Iniciar para começar a partida.',
+      'Observe o bloco de andar balançando de um lado para o outro no gancho.',
+      'Toque na tela quando o bloco estiver alinhado com a base da torre.',
+      'Os andares encaixados aumentam a altura e a pontuação; o encaixe precisa cada vez mais ser preciso.',
+    ],
+    mode: 'Partida individual com recorde pessoal; não há multiplayer nesta cópia.',
+    desktopControls: 'Clique com o mouse em qualquer ponto da tela para soltar o bloco.',
+    touchControls: 'Toque na tela para soltar o bloco. Funciona em celulares e tablets sem instalar nada.',
+    compatibility: 'Roda em navegadores modernos com canvas. O layout vertical se adapta a telas de celular e computador.',
+    faqs: [
+      { question: 'Como se joga Torre Infinita?', answer: 'Toque na tela quando o bloco que balança no gancho estiver alinhado sobre a torre. Cada andar bem posicionado vale pontos.' },
+      { question: 'O jogo tem fim?', answer: 'Não. A torre é infinita: você continua empilhando enquanto encaixa os andares e acumula a pontuação.' },
+      { question: 'Torre Infinita funciona no celular?', answer: 'Sim. Basta tocar na tela para soltar o bloco.' },
+    ],
+  },
+  'corrida-retro': {
+    intro: 'Corrida Retrô é um jogo de corrida em pseudo-3D visto de trás do carro, com uma estrada que sobe e desce e cruza com o trânsito. Você pilota um carro esportivo, administra a velocidade nas curvas e tenta completar voltas com o melhor tempo.',
+    steps: [
+      'Segure a seta para cima (ou o botão acelerar) para ganhar velocidade.',
+      'Use as setas esquerda e direita para desviar dos carros e manter o carro na pista.',
+      'Freie com a seta para baixo antes das curvas mais fortes.',
+      'Complete a volta no menor tempo possível para melhorar seu tempo da volta rápida.',
+    ],
+    mode: 'Corrida individual contra o relógio e o trânsito; não há multiplayer nesta cópia.',
+    desktopControls: 'Setas do teclado: cima acelera, baixo freia, esquerda e direita mudam de faixa. Também funcionam as teclas W, A, S e D.',
+    touchControls: 'Botões de toque aparecem na parte de baixo da tela no celular: acelerar, frear, esquerda e direita.',
+    compatibility: 'Usa canvas 2D e foi pensado para rodar bem até em aparelhos simples. O layout se adapta à largura da tela.',
+    faqs: [
+      { question: 'Como acelero o carro?', answer: 'Segure a seta para cima no teclado ou o botão de acelerar no celular.' },
+      { question: 'O que conta na pontuação?', answer: 'O tempo da volta. O jogo mostra seu tempo atual, o tempo da última volta e a volta mais rápida.' },
+      { question: 'Dá para jogar no celular?', answer: 'Sim. Os botões de toque aparecem automaticamente na parte inferior da tela.' },
+    ],
+  },
+  'encaixe-classico': {
+    intro: 'Encaixe Clássico é o Tetris em JavaScript, feito pelo desenvolvedor Jake Gordon. Peças de quatro blocos descem pela tela; você gira e encaixa cada uma para completar linhas horizontais. Cada linha completa some, vale pontos e acelera a queda das próximas peças.',
+    steps: [
+      'Pressione Espaço para iniciar a partida.',
+      'Mova a peça com as setas esquerda e direita e gire com a seta para cima.',
+      'Use a seta para baixo para descer a peça mais rápido.',
+      'Complete linhas inteiras para somar pontos; quanto mais linhas, mais rápido as peças caem.',
+    ],
+    mode: 'Partida individual com pontos e recorde de linhas; não há multiplayer nesta cópia.',
+    desktopControls: 'Setas esquerda e direita movem, seta para cima gira, seta para baixo desce. Espaço inicia; Esc encerra a partida.',
+    touchControls: 'No celular aparecem botões de toque: esquerda, direita, girar, descer e iniciar.',
+    compatibility: 'Leve e rápido: usa canvas 2D e roda em praticamente qualquer navegador, inclusive no celular.',
+    faqs: [
+      { question: 'Como giro as peças?', answer: 'Use a seta para cima no teclado ou o botão de girar no celular.' },
+      { question: 'Para que servem as linhas?', answer: 'Completar uma linha horizontal faz ela desaparecer e render pontos. A velocidade aumenta conforme você completa linhas.' },
+      { question: 'O jogo fica mais rápido?', answer: 'Sim. Conforme você completa linhas, a queda das peças acelera e a partida fica mais difícil.' },
+    ],
+  },
 }
 
 const detailGuideLinks: Partial<Record<string, { href: string; title: string }>> = {

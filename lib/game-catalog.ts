@@ -59,6 +59,9 @@ const browserArtwork: Record<string, string> = {
   'salto-caixa': '/brand/games/salto-caixa.webp',
   'bolhas-fusao': '/brand/games/bolhas-fusao.webp',
   'peixe-faminto': '/brand/games/peixe-faminto.webp',
+  'torre-infinita': '/brand/games/torre-infinita.webp',
+  'corrida-retro': '/brand/games/corrida-retro.webp',
+  'encaixe-classico': '/brand/games/encaixe-classico.webp',
 }
 
 const browserDescriptions: Record<string, string> = {
@@ -81,6 +84,9 @@ const browserDescriptions: Record<string, string> = {
   'salto-caixa': 'Corra com um explorador de caixa por uma paisagem de picos e moedas. Toque para pular ou use o segundo salto no ar para prolongar a aventura.',
   'bolhas-fusao': 'Solte bolhas coloridas no aquário e una as iguais para formar versões maiores. Mire nos espaços vazios e evite que a pilha alcance a linha de perigo.',
   'peixe-faminto': 'Guie seu peixe por um oceano vivo, coma pontos luminosos e cresça mais que seus rivais. Cuidado com os corpos dos peixes maiores enquanto caça os menores.',
+  'torre-infinita': 'Espere o bloco balançar no gancho e toque para soltá-lo sobre a torre. Cada andar alinhado vale pontos: quanto mais alto, maior o desafio e o recorde.',
+  'corrida-retro': 'Pilote um carro esportivo por uma estrada retrô com curvas e trânsito. Acelere, freie e complete voltas no menor tempo possível. Setas ou botões de toque controlam o carro.',
+  'encaixe-classico': 'O Tetris original em JavaScript: gire e encaixe as peças, complete linhas e suba de nível. Setas no teclado ou botões de toque no celular, com pontos e níveis na tela.',
 }
 
 const editorialArchiveSummaries: Record<string, string> = {
@@ -150,6 +156,9 @@ const browserCandidates: BrowserCandidate[] = [
   { id: 'salto-caixa', title: 'Salto Caixa', category: 'arcade', launchUrl: '/open-games/salto-caixa/index.html' },
   { id: 'bolhas-fusao', title: 'Bolhas em Fusão', category: 'casual', launchUrl: '/open-games/bolhas-fusao/index.html' },
   { id: 'peixe-faminto', title: 'Peixe Faminto', category: 'ação', launchUrl: '/open-games/peixe-faminto/index.html' },
+  { id: 'torre-infinita', title: 'Torre Infinita', category: 'casual', launchUrl: '/open-games/torre-infinita/index.html' },
+  { id: 'corrida-retro', title: 'Corrida Retrô', category: 'corrida', launchUrl: '/open-games/corrida-retro/index.html' },
+  { id: 'encaixe-classico', title: 'Encaixe Clássico (Tetris)', category: 'puzzle', launchUrl: '/open-games/encaixe-classico/index.html' },
 ]
 
 // Apenas jogos com código e assets auditados e licenciados são hospedados
@@ -167,6 +176,9 @@ const browserRecords: BrowserCandidate[] = [
   { ...browserCandidates[browserCandidates.findIndex((g) => g.id === 'salto-caixa')], launchUrl: '/open-games/salto-caixa/index.html' },
   { ...browserCandidates[browserCandidates.findIndex((g) => g.id === 'bolhas-fusao')], launchUrl: '/open-games/bolhas-fusao/index.html' },
   { ...browserCandidates[browserCandidates.findIndex((g) => g.id === 'peixe-faminto')], launchUrl: '/open-games/peixe-faminto/index.html' },
+  { ...browserCandidates[browserCandidates.findIndex((g) => g.id === 'torre-infinita')], launchUrl: '/open-games/torre-infinita/index.html' },
+  { ...browserCandidates[browserCandidates.findIndex((g) => g.id === 'corrida-retro')], launchUrl: '/open-games/corrida-retro/index.html' },
+  { ...browserCandidates[browserCandidates.findIndex((g) => g.id === 'encaixe-classico')], launchUrl: '/open-games/encaixe-classico/index.html' },
 ]
 
 const browserSourceUrls: Record<string, string> = {
@@ -181,6 +193,9 @@ const browserSourceUrls: Record<string, string> = {
   'salto-caixa': 'https://github.com/mirandapietro425-max/neonplay/tree/main/public/open-games/salto-caixa',
   'bolhas-fusao': 'https://github.com/mirandapietro425-max/neonplay/tree/main/public/open-games/bolhas-fusao',
   'peixe-faminto': 'https://github.com/mirandapietro425-max/neonplay/tree/main/public/open-games/peixe-faminto',
+  'torre-infinita': 'https://github.com/mirandapietro425-max/neonplay/tree/main/public/open-games/torre-infinita',
+  'corrida-retro': 'https://github.com/mirandapietro425-max/neonplay/tree/main/public/open-games/corrida-retro',
+  'encaixe-classico': 'https://github.com/mirandapietro425-max/neonplay/tree/main/public/open-games/encaixe-classico',
 }
 
 function slugify(value: string) {
@@ -249,6 +264,9 @@ const stableSlugOverrides: Record<string, string> = {
   'salto-caixa': 'salto-caixa',
   'bolhas-fusao': 'bolhas-fusao',
   'peixe-faminto': 'peixe-faminto',
+  'torre-infinita': 'torre-infinita',
+  'corrida-retro': 'corrida-retro',
+  'encaixe-classico': 'encaixe-classico',
 }
 
 export const catalogGames: CatalogGame[] = rawCatalog.map((game) => {
