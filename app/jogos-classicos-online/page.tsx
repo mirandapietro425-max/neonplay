@@ -12,10 +12,13 @@ export const metadata: Metadata = createPageMetadata({
   imageAlt: 'Jogos clássicos e jogos antigos de navegador no Zap Game',
 })
 
-const featuredGames = catalogGames
+const archiveFeaturedGames = catalogGames
   .filter((game) => game.source === 'internet-archive' && game.summaryOrigin === 'zapgame' && hasDistinctiveGameSummary(game.summary))
   .sort(compareCatalogPopularity)
-  .slice(0, 9)
+
+const classicBrowserIds = new Set(['snake', 'pong', '2048', 'tetris', 'breakout', 'minesweeper', 'flappy-bird', 'wordle', 'dino-dash'])
+const browserClassicGames = catalogGames.filter((game) => game.source === 'browser-games' && classicBrowserIds.has(game.id))
+const featuredGames = [...archiveFeaturedGames, ...browserClassicGames].slice(0, 9)
 
 const categories = [
   { href: '/jogos/categoria/arcade', title: 'Jogos de arcade', text: 'Clássicos de reflexo, pontuação e partidas diretas.' },
