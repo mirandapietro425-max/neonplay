@@ -101,7 +101,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, #15182b 0%, rgba(21,24,43,.9) 27%, rgba(21,24,43,.15) 60%, rgba(21,24,43,.06) 100%), url('/brand/campanha-arcade-neon-hero.webp') center / cover no-repeat;
+  background: linear-gradient(90deg, #15182b 0%, rgba(21,24,43,.9) 27%, rgba(21,24,43,.15) 60%, rgba(21,24,43,.06) 100%), url('/brand/zapgame-hero-redesign.webp') center / cover no-repeat;
   opacity: .94;
 }
 .zg-hero-copy { padding: 58px 0 66px 64px; max-width: 555px; }
