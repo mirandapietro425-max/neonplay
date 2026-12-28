@@ -70,7 +70,6 @@ const browserGameGuides: Partial<Record<string, BrowserGameGuide>> = {
       },
     ],
   },
-}
   'hexgl': {
     intro: 'HexGL é uma corrida futurista em 3D na pista Cityscape. A cópia usa o modo Time Attack por padrão: você percorre três voltas, passa pelos checkpoints e tenta concluir o circuito no menor tempo possível. Os controles podem ser escolhidos no menu antes da largada.',
     steps: [
@@ -102,6 +101,7 @@ const browserGameGuides: Partial<Record<string, BrowserGameGuide>> = {
       },
     ],
   },
+}
 
 const detailGuideLinks: Partial<Record<string, { href: string; title: string }>> = {
   acao: { href: '/guias/jogos-para-partidas-curtas', title: 'Jogos de navegador para partidas curtas' },
