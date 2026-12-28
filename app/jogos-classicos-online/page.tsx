@@ -16,9 +16,11 @@ const archiveFeaturedGames = catalogGames
   .filter((game) => game.source === 'internet-archive' && game.summaryOrigin === 'zapgame' && hasDistinctiveGameSummary(game.summary))
   .sort(compareCatalogPopularity)
 
-const classicBrowserIds = new Set(['snake', 'pong', '2048', 'tetris', 'breakout', 'minesweeper', 'flappy-bird', 'wordle', 'dino-dash'])
-const browserClassicGames = catalogGames.filter((game) => game.source === 'browser-games' && classicBrowserIds.has(game.id))
-const featuredGames = [...archiveFeaturedGames, ...browserClassicGames].slice(0, 9)
+// The archive may have no editorially indexable records in a given feed snapshot.
+// Keep the collection useful with locally hosted browser games; exclude the
+// older 2048 alias because 2048-classico already points to the same game.
+const browserFeaturedGames = catalogGames.filter((game) => game.source === 'browser-games' && game.id !== '2048')
+const featuredGames = [...archiveFeaturedGames, ...browserFeaturedGames].slice(0, 15)
 
 const categories = [
   { href: '/jogos/categoria/arcade', title: 'Jogos de arcade', text: 'Clássicos de reflexo, pontuação e partidas diretas.' },
@@ -53,8 +55,8 @@ export default function ClassicGamesPage() {
     {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: 'Jogos clássicos online e antigos | Zap Game',
-      description: 'Seleção editorial de jogos clássicos e jogos antigos de navegador, com fichas e links para versões preservadas.',
+      name: 'Jogos clássicos e experiências de navegador | Zap Game',
+      description: 'Seleção editorial de jogos clássicos, versões preservadas e experiências leves de navegador disponíveis no Zap Game.',
       url: canonical,
       inLanguage: 'pt-BR',
       mainEntity: {
@@ -112,7 +114,8 @@ export default function ClassicGamesPage() {
             Muitos jogadores procuram por jogos em Flash, clássicos de arcade e títulos que marcaram os primeiros anos dos jogos na web. Esta página reúne caminhos para encontrar esses jogos antigos sem confundir uma ficha histórica com uma garantia de compatibilidade: cada versão depende da plataforma que a preserva.
           </p>
 
-          <h2>Jogos clássicos em destaque</h2>
+          <h2>Jogos clássicos e experiências de navegador em destaque</h2>
+          <p>Além dos títulos preservados em acervos, o catálogo reúne jogos leves que abrem diretamente no navegador. Consulte cada ficha para ver a origem, os controles e a compatibilidade da versão disponível.</p>
           {featuredGames.length > 0 ? (
             <div className="zg-category-discovery-grid">
               {featuredGames.map((game) => (
@@ -125,7 +128,7 @@ export default function ClassicGamesPage() {
               ))}
             </div>
           ) : (
-            <p>Consulte o catálogo completo para ver os jogos preservados disponíveis.</p>
+            <p>A seleção de jogos arquivados pode variar. Explore também os jogos de navegador em destaque e confira as informações de cada ficha.</p>
           )}
 
           <h2>Explore jogos antigos por categoria</h2>
