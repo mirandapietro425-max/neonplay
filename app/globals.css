@@ -101,7 +101,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, #15182b 0%, rgba(21,24,43,.9) 27%, rgba(21,24,43,.15) 60%, rgba(21,24,43,.06) 100%), url('/brand/zapgame-hero-redesign.webp') center / cover no-repeat;
+  background: linear-gradient(90deg, #15182b 0%, rgba(21,24,43,.9) 27%, rgba(21,24,43,.15) 60%, rgba(21,24,43,.06) 100%), url('/brand/campanha-arcade-neon-hero.webp') center / cover no-repeat;
   opacity: .94;
 }
 .zg-hero-copy { padding: 58px 0 66px 64px; max-width: 555px; }
@@ -224,7 +224,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .zg-promo > div:first-child { padding: 38px 46px; position: relative; z-index: 1; }
 .zg-promo h2 { font-size: clamp(29px, 3.5vw, 44px); line-height: .98; letter-spacing: -.055em; margin: 10px 0 12px; }
 .zg-promo p:not(.zg-kicker) { color: #b9bfd2; font-size: 14px; max-width: 370px; line-height: 1.6; margin: 0 0 20px; }
-.zg-promo-visual { min-height: 270px; background: url('/brand/zapgame-feature-art.webp') center / cover no-repeat; mix-blend-mode: screen; mask-image: linear-gradient(90deg, transparent, black 20%); }
+.zg-promo-visual { min-height: 270px; background: url('/brand/campanha-arcade-neon-explainer.webp') center / cover no-repeat; mix-blend-mode: screen; mask-image: linear-gradient(90deg, transparent, black 20%); }
 .zg-footer { border-top: 1px solid rgba(255,255,255,.1); padding: 24px 0 36px; display: flex; justify-content: space-between; align-items: center; gap: 18px; color: #858ca2; font-size: 11px; }
 .zg-footer img { width: 116px; opacity: .9; }
 .zg-footer span { font-family: var(--mono); }
