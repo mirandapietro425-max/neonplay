@@ -58,7 +58,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }))
 
   return [
-    { url: siteOrigin, lastModified: new Date('2026-12-18T00:43:54.000Z'), changeFrequency: 'weekly', priority: 1 },
+    // Keep lastmod aligned with the latest homepage change on main (2026-12-28).
+    { url: siteOrigin, lastModified: new Date('2026-12-28T02:30:04.000Z'), changeFrequency: 'weekly', priority: 1 },
     { url: `${siteOrigin}/sobre`, changeFrequency: 'yearly', priority: 0.5 },
     { url: `${siteOrigin}/privacidade`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${siteOrigin}/contato`, changeFrequency: 'yearly', priority: 0.4 },
