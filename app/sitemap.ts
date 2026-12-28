@@ -5,6 +5,7 @@ import { getGameMonetizeGames } from '@/lib/gamemonetize-catalog'
 import { getGamezopGames } from '@/lib/gamezop-catalog'
 import { hasDistinctiveGameSummary, isIndexableGame } from '@/lib/game-seo'
 import { intentGuides } from '@/lib/intent-guides'
+import { growthHubs } from '@/lib/growth-hubs'
 import { SEO_SITE_ORIGIN } from '@/lib/seo'
 
 const siteOrigin = SEO_SITE_ORIGIN
@@ -76,6 +77,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...(guide.slug === 'jogos-multiplayer-para-amigos' ? { lastModified: new Date('2026-12-17T21:42:17.000Z') } : {}),
       changeFrequency: 'monthly' as const,
       priority: 0.6,
+    })),
+    { url: `${siteOrigin}/listas`, changeFrequency: 'weekly', priority: 0.8 },
+    ...growthHubs.map((hub) => ({
+      url: `${siteOrigin}/listas/${hub.slug}`,
+      changeFrequency: 'weekly' as const,
+      priority: 0.75,
     })),
     { url: `${siteOrigin}/termos`, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${siteOrigin}/direitos-autorais`, changeFrequency: 'yearly', priority: 0.3 },

@@ -12,6 +12,7 @@ import { getGamePixGames, getGamePixGameBySlug, type GamePixCatalogGame } from '
 import { getGameMonetizeGames, getGameMonetizeGameBySlug, type GameMonetizeCatalogGame } from '@/lib/gamemonetize-catalog'
 import { getGamezopGames, getGamezopGameBySlug, type GamezopCatalogGame } from '@/lib/gamezop-catalog'
 import { isIndexableGame } from '@/lib/game-seo'
+import { hubLinkForGame } from '@/lib/growth-hubs'
 import { TrackedPlayLink } from '@/components/tracked-play-link'
 import { TrackedRelatedGameLink } from '@/components/tracked-related-game-link'
 import { GameDiscoveryProgress } from '@/components/game-discovery-progress'
@@ -429,6 +430,7 @@ export default async function GamePage({ params }: Props) {
   const category = gameCategory(game)
   const categoryHref = categoryLabels[game.category] ? `/jogos/categoria/${game.category}` : null
   const contextualGuide = detailGuideLinks[game.category]
+  const relatedList = hubLinkForGame(game.title, game.category)
   const image = gameImage(game)
   const description = gameSummary(game)
   const canonical = `${siteOrigin}/jogos/${game.slug}`
@@ -673,7 +675,7 @@ export default async function GamePage({ params }: Props) {
         </section>}
 
         <section className="zg-detail-information">
-          <div><p className="zg-kicker">Continue a descoberta</p><h2>Escolha o próximo jogo</h2>{contextualGuide && <p>Para continuar por este estilo, leia também <Link href={contextualGuide.href}>{contextualGuide.title}</Link>.</p>}<p>Use o <Link href="/guias/qual-jogo-escolher">quiz de recomendação</Link> ou consulte o <Link href="/guias/comparativo-jogos-de-navegador">comparativo editorial</Link> para encontrar outra experiência.</p></div>
+          <div><p className="zg-kicker">Continue a descoberta</p><h2>Escolha o próximo jogo</h2>{contextualGuide && <p>Para continuar por este estilo, leia também <Link href={contextualGuide.href}>{contextualGuide.title}</Link>.</p>}{relatedList && <p>Veja mais opções em <Link href={relatedList.href}>{relatedList.title}</Link>.</p>}<p>Use o <Link href="/guias/qual-jogo-escolher">quiz de recomendação</Link> ou consulte o <Link href="/guias/comparativo-jogos-de-navegador">comparativo editorial</Link> para encontrar outra experiência.</p></div>
           <dl className="zg-game-facts"><div><dt>Mais guias</dt><dd><Link href="/guias">Ver a central de guias</Link></dd></div><div><dt>Correções</dt><dd><Link href="/contato">Falar com o Zap Game</Link></dd></div></dl>
         </section>
 
