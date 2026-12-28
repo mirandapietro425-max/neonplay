@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#080c20"><meta name="description" content="Um pequeno pássaro precisa atravessar uma paisagem cheia de obstáculos. Toque na hora certa e encontre o ritmo para ir cada vez mais longe."><title>Asas do Passarinho | zapgame</title><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080c20;color:#fff;font-family:system-ui,Segoe UI,sans-serif;-webkit-user-select:none;user-select:none}.app{width:100%;height:100dvh;max-width:720px;margin:auto;padding:12px;display:flex;flex-direction:column;gap:10px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 4px}h1{font-size:clamp(18px,3.6vw,30px);letter-spacing:-.8px;margin:0;font-weight:900}header small{display:block;color:#9eabc9;font-size:10px;font-weight:600;letter-spacing:2px;margin-bottom:3px}.scorebox{display:flex;gap:8px;flex-shrink:0}.stat{background:var(--card,#151c39);border:1px solid #ffffff12;padding:7px 12px;border-radius:12px;text-align:center;min-width:70px}.stat span{display:block;color:#9eabc9;font-size:9px;letter-spacing:1.2px}.stat b{font-size:19px;font-variant-numeric:tabular-nums}.stage{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:24px;box-shadow:0 18px 70px #0005;border:1px solid #ffffff12;background:var(--bg,#0b1231)}canvas{width:100%;height:100%;display:block;touch-action:none}.overlay{position:absolute;inset:0;background:linear-gradient(#080b20bb,#080b20e8);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:28px;text-align:center;z-index:3;backdrop-filter:blur(5px)}.overlay.hidden{display:none}.badge{font-size:11px;letter-spacing:2.5px;font-weight:800;border:1px solid #ffffff2b;padding:6px 12px;border-radius:30px;margin-bottom:18px;color:var(--accent,#6ff7cf)}.overlay h2{font-size:clamp(28px,5vw,44px);margin:0 0 12px;line-height:1.08;font-weight:900;letter-spacing:-1.5px}.overlay p{max-width:320px;font-size:14px;line-height:1.55;color:#b8c2db;margin:0 0 22px}.controls{font-size:12px;color:#d7deef;line-height:1.6;margin-bottom:22px!important}.controls b{color:var(--accent,#6ff7cf)}.button{border:0;border-radius:14px;padding:14px 32px;background:var(--accent,#6ff7cf);color:#07121a;font:800 16px system-ui,sans-serif;cursor:pointer;box-shadow:0 7px 25px #0005}.button:active{transform:translateY(2px)}.final{font-size:13px;margin-top:18px!important;margin-bottom:0!important;color:#fff!important}footer{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;color:#9eabc9;padding:0 4px}footer a{color:#c8d2eb;text-decoration:none}@media(max-height:650px){.app{padding:8px;gap:6px}header h1{font-size:20px}.stat{padding:5px 8px}.stat b{font-size:16px}.overlay{padding:18px}.badge{margin-bottom:12px}.overlay h2{font-size:28px}.overlay p{margin-bottom:14px}.button{padding:11px 26px}}@media(min-width:900px){body{padding:12px 0}.app{height:calc(100dvh - 24px)}}
+</style></head>
+<body><main class="app"><header><div><small>VOE. DESVIE. REPITA.</small><h1>Asas do Passarinho</h1></div><div class="scorebox"><div class="stat"><span>PONTOS</span><b id="score">0</b></div><div class="stat"><span>RECORDE</span><b id="best">0</b></div></div></header><section class="stage"><canvas id="game" aria-label="Área jogável de Asas do Passarinho"></canvas><div class="overlay" id="overlay"><div class="badge">JOGO GRÁTIS · ZAPGAME</div><h2 id="overlay-title">Pronto para jogar?</h2><p>Um pequeno pássaro precisa atravessar uma paisagem cheia de obstáculos. Toque na hora certa e encontre o ritmo para ir cada vez mais longe.</p><p class="controls"><b>Controles:</b> toque e teclado<br>Arraste na área do jogo; sem downloads.</p><button class="button" id="start-button">Começar a jogar</button><p class="final" id="final"></p></div></section><footer><span>100% no navegador</span><a href="LICENSE" target="_blank">Código aberto · MIT</a></footer></main><script>'use strict';
+const K = (() => {
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  const keys = new Set();
+  const input = { x: 200, y: 600, down: false, dx: 0, dy: 0 };
+  let game, state = 'ready', score = 0, raf = 0, last = 0, dpr = 1, sx = 1, sy = 1, ox = 0, oy = 0;
+  const W = 400, H = 700;
+  const overlay = document.getElementById('overlay');
+  const final = document.getElementById('final');
+  const bestScores = new Map();
+  function readBest(slug) { try { return Number(localStorage.getItem('zap-best-' + slug) || 0); } catch (_) { return Number(bestScores.get(slug) || 0); } }
+  function writeBest(slug, value) { bestScores.set(slug, value); try { localStorage.setItem('zap-best-' + slug, value); } catch (_) { /* Memória de sessão se armazenamento estiver bloqueado. */ } }
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.round(rect.width * dpr));
+    canvas.height = Math.max(1, Math.round(rect.height * dpr));
+    sx = sy = Math.min(rect.width / W, rect.height / H) * dpr;
+    ox = (canvas.width - W * sx) / 2;
+    oy = (canvas.height - H * sy) / 2;
+  }
+  function point(e) {
+    const r = canvas.getBoundingClientRect();
+    const x = (e.clientX - r.left) * dpr, y = (e.clientY - r.top) * dpr;
+    return { x: Math.max(0, Math.min(W, (x - ox) / sx)), y: Math.max(0, Math.min(H, (y - oy) / sy)) };
+  }
+  function down(e) {
+    e.preventDefault();
+    const p = point(e);
+    input.x = p.x; input.y = p.y; input.down = true; input.dx = input.dy = 0;
+    if (state === 'play' && game.action) game.action(p);
+    canvas.setPointerCapture(e.pointerId);
+  }
+  function move(e) {
+    if (!input.down) return;
+    const p = point(e), dx = p.x - input.x, dy = p.y - input.y;
+    input.x = p.x; input.y = p.y; input.dx = dx; input.dy = dy;
+    if (state === 'play' && game.move) game.move(p, dx, dy);
+  }
+  function up(e) {
+    const p = point(e); input.x = p.x; input.y = p.y;
+    if (state === 'play' && game.release) game.release(p);
+    input.down = false; input.dx = input.dy = 0;
+  }
+  function key(e, pressed) {
+    if (['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code)) e.preventDefault();
+    if (pressed) { keys.add(e.code); if (!e.repeat && state === 'play' && game.action) game.action(input); }
+    else keys.delete(e.code);
+  }
+  function start() {
+    if (state !== 'ready' && state !== 'over') return;
+    state = 'play'; score = 0; overlay.classList.add('hidden');
+    game.reset(); game.draw();
+  }
+  function setScore(n) { score = Math.max(0, Math.floor(n)); document.getElementById('score').textContent = score.toLocaleString('pt-BR'); }
+  function gameOver() {
+    if (state !== 'play') return;
+    state = 'over';
+    let best = Math.max(score, readBest(game.slug));
+    writeBest(game.slug, best);
+    document.getElementById('best').textContent = best.toLocaleString('pt-BR');
+    final.textContent = 'Pontuação: ' + score.toLocaleString('pt-BR') + ' · Recorde: ' + best.toLocaleString('pt-BR');
+    document.getElementById('overlay-title').textContent = 'Fim da partida!';
+    document.getElementById('start-button').textContent = 'Jogar novamente';
+    overlay.classList.remove('hidden');
+  }
+  function loop(t) {
+    const dt = Math.min((t - last) / 1000 || 0, 0.034); last = t;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, canvas.width / dpr, canvas.height / dpr);
+    ctx.save(); ctx.translate(ox / dpr, oy / dpr); ctx.scale(sx / dpr, sy / dpr);
+    if (state === 'play') { game.update(dt); game.draw(); }
+    else { ctx.save(); ctx.globalAlpha = state === 'ready' ? .75 : .35; game.draw(); ctx.restore(); }
+    ctx.restore();
+    raf = requestAnimationFrame(loop);
+  }
+  window.addEventListener('resize', resize);
+  window.addEventListener('keydown', e => key(e, true));
+  window.addEventListener('keyup', e => key(e, false));
+  window.addEventListener('blur', () => { keys.clear(); input.down = false; });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { keys.clear(); input.down = false; } last = performance.now(); });
+  canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move);
+  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+  document.getElementById('start-button').addEventListener('click', start);
+  function launch(def) {
+    game = def; resize();
+    document.getElementById('score').textContent = '0';
+    document.getElementById('best').textContent = readBest(def.slug).toLocaleString('pt-BR');
+    overlay.classList.remove('hidden'); final.textContent = '';
+    game.reset(); game.draw(); last = performance.now(); raf = requestAnimationFrame(loop);
+  }
+  return { canvas, ctx, input, keys, launch, start, over: gameOver, score: setScore,
+    get state() { return state; }, get width() { return W; }, get height() { return H; },
+    get random() { return Math.random(); }, clamp: (v,a,b) => Math.max(a, Math.min(b,v)),
+    distance: (a,b,c,d) => Math.hypot(a-c,b-d),
+    rounded(x,y,w,h,r) { ctx.beginPath(); ctx.roundRect(x,y,w,h,r); },
+    text(t,x,y,size=24,color='#fff',align='center') { ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline='middle'; ctx.font = '800 ' + size + 'px system-ui, sans-serif'; ctx.fillText(t,x,y); },
+    panel(x,y,w,h,color='rgba(8,15,34,.85)') { ctx.fillStyle=color; this.rounded(x,y,w,h,18); ctx.fill(); },
+    circle(x,y,r,color) { ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fillStyle=color; ctx.fill(); }
+  };
+})();
+</script><script>'use strict';
+const game={
+ slug:'asas-passaro',title:'Asas do Passarinho',
+ reset(){this.p={x:112,y:310,vy:0};this.pipes=[];this.timer=.8;this.time=0;this.particles=[];K.score(0);},
+ action(){if(K.keys.size&&!K.keys.has('Space'))return;if(K.state==='play')this.p.vy=-495;},
+ update(dt){const p=this.p;this.time+=dt;this.timer-=dt;p.vy+=1450*dt;p.y+=p.vy*dt;if(this.timer<=0){this.timer=1.65;const gap=175-Math.min(30,this.time*1.5);this.pipes.push({x:450,gap,gapY:140+K.random*(420-gap-100),scored:false});}for(const z of this.pipes){z.x-=172*dt;if(!z.scored&&z.x+62<p.x-10){z.scored=true;K.score(Number(document.getElementById('score').textContent.replace(/\./g,''))+1);}const x=p.x+12>z.x&&p.x-12<z.x+62;if(x&&(p.y-10<z.gapY||p.y+10>z.gapY+z.gap))K.over();}if(p.y<18||p.y>678)K.over();this.pipes=this.pipes.filter(z=>z.x>-100);for(const a of this.particles){a.x+=a.vx*dt;a.y+=a.vy*dt;a.life-=dt;}this.particles=this.particles.filter(a=>a.life>0);},
+ draw(){const c=K.ctx;const bg=c.createLinearGradient(0,0,0,700);bg.addColorStop(0,'#5cc9f5');bg.addColorStop(1,'#b4f7e4');c.fillStyle=bg;c.fillRect(0,0,400,700);c.fillStyle='#fff6b233';c.beginPath();c.arc(310,110,75,0,Math.PI*2);c.fill();K.circle(310,110,44,'#fff0a3');for(let i=0;i<6;i++){const x=(i*110-this.time*18+500)%560-80, y=100+(i%3)*90;c.fillStyle='#ffffffc9';K.rounded(x,y,95,22,15);c.fill();K.circle(x+20,y+4,20,'#ffffffc9');K.circle(x+54,y-7,26,'#ffffffc9');}c.fillStyle='#70b892';c.beginPath();c.moveTo(0,535);for(let x=0;x<=400;x+=20)c.lineTo(x,490+Math.sin(x*.02)*25);c.lineTo(400,700);c.lineTo(0,700);c.fill();for(const z of this.pipes){const bottom=z.gapY+z.gap;for(const [y,h,lipY] of [[0,z.gapY,z.gapY-28],[bottom,700-bottom,bottom]]){c.fillStyle='#428e79';c.fillRect(z.x,y,62,h);c.fillStyle='#62bb8d';c.fillRect(z.x+6,y,12,h);c.fillStyle='#287256';c.fillRect(z.x+53,y,9,h);c.fillStyle='#61be91';c.fillRect(z.x-6,lipY,74,28);c.fillStyle='#2c755b';c.fillRect(z.x+57,lipY,11,28);}}const p=this.p;c.save();c.translate(p.x,p.y);c.rotate(K.clamp(p.vy/600,-.55,1));c.fillStyle='#ffd261';c.beginPath();c.moveTo(-8,0);c.lineTo(-24,6);c.lineTo(-18,-10);c.fill();K.circle(0,0,19,'#ffd261');c.fillStyle='#ffe699';c.beginPath();c.ellipse(-3,5,10,8,0,0,Math.PI*2);c.fill();K.circle(-6,-7,10,'#fff');K.circle(-4,-7,5,'#153044');K.circle(11,2,9,'#f79959');c.fillStyle='#162e3f';c.fillRect(6,1,11,3);c.restore();K.panel(12,18,376,58,'rgba(7,47,73,.15)');K.text(this.time<4?'Voe pelo espaço livre':'Ritmo encontrado',200,47,17,'#fff');}
+};
+K.launch(game);
+</script></body></html>

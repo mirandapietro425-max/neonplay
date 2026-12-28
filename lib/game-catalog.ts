@@ -50,6 +50,15 @@ const browserArtwork: Record<string, string> = {
   tetris: '/brand/games/tetris.webp',
   wordle: '/brand/games/wordle.webp',
   'dino-dash': '/brand/games/dino-dash.webp',
+  'salto-nuvem': '/brand/games/salto-nuvem.webp',
+  '2048-classico': '/brand/games/2048-classico.webp',
+  'torre-precisa': '/brand/games/torre-precisa.webp',
+  'asas-passaro': '/brand/games/asas-passaro.webp',
+  'neon-corrida': '/brand/games/neon-corrida.webp',
+  'gotas-neon': '/brand/games/gotas-neon.webp',
+  'salto-caixa': '/brand/games/salto-caixa.webp',
+  'bolhas-fusao': '/brand/games/bolhas-fusao.webp',
+  'peixe-faminto': '/brand/games/peixe-faminto.webp',
 }
 
 const browserDescriptions: Record<string, string> = {
@@ -63,6 +72,15 @@ const browserDescriptions: Record<string, string> = {
   wordle: 'Adivinhe a palavra oculta em tentativas limitadas, usando as pistas de cada palpite para eliminar possibilidades.',
   'flappy-bird': 'Controle o voo do pássaro entre obstáculos e tente avançar o máximo possível sem tocar nos canos.',
   'dino-dash': 'Uma corrida arcade de dinossauro em versão de navegador, com uma capa original criada para representar o clima retrô e veloz do jogo.',
+  '2048-classico': 'Junte números iguais deslizando as peças e alcance a peça 2048. Um quebra-cabeça clássico com toque ou setas e recorde no próprio aparelho.',
+  'salto-nuvem': 'Suba pelas plataformas flutuantes e bata seu recorde de altura. Arraste para desviar e pule automaticamente, sem perder o ritmo.',
+  'torre-precisa': 'Encaixe blocos que passam de um lado para o outro e monte uma torre cada vez mais alta. O timing certo aumenta seu combo.',
+  'asas-passaro': 'Um pequeno pássaro precisa atravessar uma paisagem cheia de obstáculos. Toque na hora certa e encontre o ritmo para ir cada vez mais longe.',
+  'neon-corrida': 'Acelere por uma estrada retrô em três pistas, desviando do trânsito e coletando cristais. Um toque troca de faixa e mantém a corrida viva.',
+  'gotas-neon': 'Alinhe três ou mais gotas para criar cascatas e combos luminosos. Troque peças vizinhas com toque ou gesto e jogue sem limite de movimentos.',
+  'salto-caixa': 'Corra com um explorador de caixa por uma paisagem de picos e moedas. Toque para pular ou use o segundo salto no ar para prolongar a aventura.',
+  'bolhas-fusao': 'Solte bolhas coloridas no aquário e una as iguais para formar versões maiores. Mire nos espaços vazios e evite que a pilha alcance a linha de perigo.',
+  'peixe-faminto': 'Guie seu peixe por um oceano vivo, coma pontos luminosos e cresça mais que seus rivais. Cuidado com os corpos dos peixes maiores enquanto caça os menores.',
 }
 
 const editorialArchiveSummaries: Record<string, string> = {
@@ -123,6 +141,15 @@ const browserCandidates: BrowserCandidate[] = [
   { id: 'flappy-bird', title: 'Flappy Bird', category: 'arcade', launchUrl: 'https://emjay045.github.io/browser-games/flappy-bird/' },
   { id: 'dino-dash', title: 'Dino Dash', category: 'arcade', launchUrl: 'https://emjay045.github.io/browser-games/dino-dash/' },
   { id: 'hexgl', title: 'HexGL', category: 'corrida', launchUrl: 'https://hexgl.bkcore.com/' },
+  { id: '2048-classico', title: '2048 Clássico', category: 'puzzle', launchUrl: '/open-games/2048/index.html' },
+  { id: 'salto-nuvem', title: 'Salto na Nuvem', category: 'arcade', launchUrl: '/open-games/salto-nuvem/index.html' },
+  { id: 'torre-precisa', title: 'Torre Precisa', category: 'puzzle', launchUrl: '/open-games/torre-precisa/index.html' },
+  { id: 'asas-passaro', title: 'Asas do Passarinho', category: 'arcade', launchUrl: '/open-games/asas-passaro/index.html' },
+  { id: 'neon-corrida', title: 'Neon Corrida', category: 'corrida', launchUrl: '/open-games/neon-corrida/index.html' },
+  { id: 'gotas-neon', title: 'Gotas Neon', category: 'puzzle', launchUrl: '/open-games/gotas-neon/index.html' },
+  { id: 'salto-caixa', title: 'Salto Caixa', category: 'arcade', launchUrl: '/open-games/salto-caixa/index.html' },
+  { id: 'bolhas-fusao', title: 'Bolhas em Fusão', category: 'casual', launchUrl: '/open-games/bolhas-fusao/index.html' },
+  { id: 'peixe-faminto', title: 'Peixe Faminto', category: 'ação', launchUrl: '/open-games/peixe-faminto/index.html' },
 ]
 
 // Apenas jogos com código e assets auditados e licenciados são hospedados
@@ -131,11 +158,29 @@ const browserCandidates: BrowserCandidate[] = [
 const browserRecords: BrowserCandidate[] = [
   { ...browserCandidates[2], launchUrl: '/open-games/2048/index.html' },
   { ...browserCandidates[9], launchUrl: '/open-games/hexgl/index.html' },
+  { ...browserCandidates[browserCandidates.findIndex((g) => g.id === '2048-classico')], launchUrl: '/open-games/2048/index.html' },
+  { ...browserCandidates[browserCandidates.findIndex((g) => g.id === 'salto-nuvem')], launchUrl: '/open-games/salto-nuvem/index.html' },
+  { ...browserCandidates[browserCandidates.findIndex((g) => g.id === 'torre-precisa')], launchUrl: '/open-games/torre-precisa/index.html' },
+  { ...browserCandidates[browserCandidates.findIndex((g) => g.id === 'asas-passaro')], launchUrl: '/open-games/asas-passaro/index.html' },
+  { ...browserCandidates[browserCandidates.findIndex((g) => g.id === 'neon-corrida')], launchUrl: '/open-games/neon-corrida/index.html' },
+  { ...browserCandidates[browserCandidates.findIndex((g) => g.id === 'gotas-neon')], launchUrl: '/open-games/gotas-neon/index.html' },
+  { ...browserCandidates[browserCandidates.findIndex((g) => g.id === 'salto-caixa')], launchUrl: '/open-games/salto-caixa/index.html' },
+  { ...browserCandidates[browserCandidates.findIndex((g) => g.id === 'bolhas-fusao')], launchUrl: '/open-games/bolhas-fusao/index.html' },
+  { ...browserCandidates[browserCandidates.findIndex((g) => g.id === 'peixe-faminto')], launchUrl: '/open-games/peixe-faminto/index.html' },
 ]
 
 const browserSourceUrls: Record<string, string> = {
   '2048': 'https://github.com/gabrielecirulli/2048',
   hexgl: 'https://github.com/BKcore/HexGL',
+  'salto-nuvem': 'https://github.com/mirandapietro425-max/neonplay/tree/main/public/open-games/salto-nuvem',
+  '2048-classico': 'https://github.com/gabrielecirulli/2048',
+  'torre-precisa': 'https://github.com/mirandapietro425-max/neonplay/tree/main/public/open-games/torre-precisa',
+  'asas-passaro': 'https://github.com/mirandapietro425-max/neonplay/tree/main/public/open-games/asas-passaro',
+  'neon-corrida': 'https://github.com/mirandapietro425-max/neonplay/tree/main/public/open-games/neon-corrida',
+  'gotas-neon': 'https://github.com/mirandapietro425-max/neonplay/tree/main/public/open-games/gotas-neon',
+  'salto-caixa': 'https://github.com/mirandapietro425-max/neonplay/tree/main/public/open-games/salto-caixa',
+  'bolhas-fusao': 'https://github.com/mirandapietro425-max/neonplay/tree/main/public/open-games/bolhas-fusao',
+  'peixe-faminto': 'https://github.com/mirandapietro425-max/neonplay/tree/main/public/open-games/peixe-faminto',
 }
 
 function slugify(value: string) {
@@ -195,6 +240,15 @@ const usedSlugs = new Set<string>()
 // Keep established public URLs stable when an archive title is clarified editorially.
 const stableSlugOverrides: Record<string, string> = {
   bubble_shooter: 'bubble-shooter-2',
+  'salto-nuvem': 'salto-nuvem',
+  '2048-classico': '2048-classico',
+  'torre-precisa': 'torre-precisa',
+  'asas-passaro': 'asas-passaro',
+  'neon-corrida': 'neon-corrida',
+  'gotas-neon': 'gotas-neon',
+  'salto-caixa': 'salto-caixa',
+  'bolhas-fusao': 'bolhas-fusao',
+  'peixe-faminto': 'peixe-faminto',
 }
 
 export const catalogGames: CatalogGame[] = rawCatalog.map((game) => {
