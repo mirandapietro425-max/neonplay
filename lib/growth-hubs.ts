@@ -419,12 +419,332 @@ export const growthHubs: GrowthHub[] = [
       { href: '/guias/tema/jogos-de-navegador-no-celular', label: 'Jogos de navegador no celular' },
     ],
   },
+  {
+    slug: 'jogos-de-terror-e-backrooms',
+    kicker: 'TERROR E BACKROOMS',
+    title: 'Jogos de terror, Backrooms e zumbis grátis no navegador',
+    seoTitle: 'Jogos de terror e Backrooms grátis no navegador | Zap Game',
+    description: 'Backrooms, impostor estilo Among Us, sobrevivência contra zumbis e desafios inspirados em Squid Game: jogos de terror e susto grátis para jogar online, sem instalar.',
+    image: '/brand/category-acao.webp',
+    intro: [
+      'Labirintos amarelos sem fim, corredores do Backrooms, monstros perseguindo atrás de você, zumbis e desafios de eliminação: esta lista reúne os jogos de terror e susto que mais bombam no navegador, todos grátis e sem instalar nada.',
+      'Tem de tudo: corrida infinita 3D fugindo de monstros nas Backrooms, jogo de impostor com até 10 jogadores, sobrevivência contra ondas de zumbis em 3D, 2048 com personagens de FNAF no lugar dos números e fases inspirados no clima de Squid Game.',
+      'Aviso importante: nenhum título é o Five Nights at Freddy’s, o Granny, o Poppy Playtime ou o Squid Game oficial. São jogos independentes, distribuídos pelo GamePix e pelo GameMonetize. Alguns usam temas inspirados nessas séries, mas cada um tem suas próprias regras. Os sustos são de desenho animado, mas a tensão de perseguição é real.',
+    ],
+    sections: [
+      {
+        heading: 'Backrooms: a febre do labirinto infinito',
+        paragraphs: [
+          'A lenda das Backrooms virou jogo. Em Backrooms: Panic Run, você corre por 12 níveis em 3D, pulando e deslizando para escapar de monstros. Backrooms Skibidi Escape é um jogo de terror em que a missão é fugir do Skibidi Toilet pelos corredores.',
+          'Se você prefere enfrentar do que fugir, Backrooms Skibidi Shooter coloca você atirando para abrir caminho por salas infinitas. E Backrooms: Abandoned Reality mistura exploração e mistério em um labirinto de salas interligadas.',
+        ],
+      },
+      {
+        heading: 'Jogo de impostor no estilo Among Us',
+        paragraphs: [
+          'Among SPIDER AT EASTER é a opção mais completa: o parceiro descreve partidas online ou por WiFi local para 4 a 10 jogadores, com tarefas e um impostor. Dá para jogar com os amigos do mesmo jeito que no Among Us original.',
+          'Among at Easter leva a ideia para uma versão solo: você no papel do impostor. Jogos com “Among” no nome nem sempre são de impostor: muitos são plataformas com robôs. Os da lista aqui são os que realmente seguem a mecânica de dedução ou perseguição.',
+        ],
+      },
+      {
+        heading: 'Zumbis e desafios de eliminação',
+        paragraphs: [
+          'Para quem gosta de tiro, a lista tem Zombie Frontier 3D, Zombie Survival 3D e Zombie Tower Evolution, com agentes, armas e ondas de zumbis em 3D. Para quem gosta de ponto e mira, 2048 FNAF troca os números por personagens de Five Nights at Freddy’s.',
+          '456 Survival Squid Challenge e Squid Game Mission Revenge trazem fases de desafio inspiradas na série Squid Game, com obstáculos e missões para completar.',
+        ],
+      },
+    ],
+    games: [
+      { title: 'Backrooms: Panic Run', reason: 'Corrida infinita 3D nas Backrooms: 12 níveis, pule, deslize e fuja dos monstros.' },
+      { title: 'Backrooms Skibidi Escape', reason: 'Terror nas Backrooms: corra pelo labirinto com o Skibidi Toilet atrás de você.' },
+      { title: 'Backrooms Skibidi Shooter', reason: 'Atire para atravessar salas infinitas cheias de Skibidi Toilets.' },
+      { title: 'Backrooms: Abandoned Reality', reason: 'Exploração e mistério em um labirinto de salas interligadas.' },
+      { title: 'Among SPIDER AT EASTER', reason: 'Jogo de impostor para 4 a 10 jogadores, online ou por WiFi local.' },
+      { title: 'Among at Easter', reason: 'Versão solo: jogue no papel do impostor.' },
+      { title: 'Among Zombie', reason: 'Sobreviva sozinho em uma floresta escura cheia de zumbis.' },
+      { title: '2048 FNAF', reason: 'O 2048 com personagens de Five Nights at Freddy’s no lugar dos números.' },
+      { title: '456 Survival Squid Challenge', reason: 'Desafios de sobrevivência inspirados em Squid Game.' },
+      { title: 'Squid Game Mission Revenge', reason: 'Missão quase impossível, no clima da série de desafios.' },
+      { title: 'Zombie Frontier 3D: Last Survivor', reason: 'Tiro 3D com seis agentes, carros explosivos e zumbis mutantes.' },
+      { title: 'Zombie Survival 3D: Last Stand Shooter', reason: 'Tiro 3D com câmera inclinada, movimentação e mira separadas.' },
+      { title: 'Zombie Tower Evolution', reason: 'Defenda o telhado contra zumbis que sobem por quatro caminhos.' },
+      { title: 'Biozombie Outbreak', reason: 'Tiroteio em ruas urbanas tomadas por zumbis.' },
+      { title: 'Call of Ops 3 Zombies', reason: 'Tiro contra zumbis com física e várias armas.' },
+      { title: 'City of the Dead Zombie Shooter', reason: 'Arcade shooter para quem quer ser caçador de zumbis na cidade.' },
+      { title: 'Boomer Zombie', reason: 'Passe cada fase eliminando zumbis, dá para chamar os amigos.' },
+      { title: '8Bit Venom', reason: 'Um herói assustador de pixel pulando de parede em parede.' },
+    ],
+    faqs: [
+      { question: 'Tem Five Nights at Freddy’s grátis no navegador?', answer: 'O FNAF oficial não é grátis no navegador. O mais próximo é o 2048 FNAF, um quebra-cabeça com personagens da série, ou os jogos de terror da lista.' },
+      { question: 'Qual jogo é parecido com Squid Game?', answer: '456 Survival Squid Challenge e Squid Game Mission Revenge têm desafios inspirados na série. Nenhum é oficial.' },
+      { question: 'Dá para jogar Among Us online com amigos no navegador?', answer: 'Among SPIDER AT EASTER tem partidas online ou por WiFi local para 4 a 10 jogadores, segundo o parceiro. Confirme as opções na tela inicial.' },
+      { question: 'Os jogos de terror funcionam no celular?', answer: 'A maioria dos jogos desta lista tem controle por toque ou teclas simples e funciona no celular. Os de tiro 3D são melhores com mouse.' },
+    ],
+    categories: ['acao', 'aventura', 'arcade'],
+    relatedGuides: [
+      { href: '/listas/parecidos-com-roblox', label: 'Jogos parecidos com Roblox' },
+      { href: '/listas/jogos-online-e-io', label: 'Jogos .io e multiplayer online' },
+      { href: '/guias/jogos-para-partidas-curtas', label: 'Jogos para partidas curtas' },
+    ],
+  },
+  {
+    slug: 'jogos-retro-arcade-anos-80-e-90',
+    kicker: 'RETRÔ · ANOS 80 E 90',
+    title: 'Jogos retrô dos anos 80 e 90 para jogar online',
+    seoTitle: 'Jogos retrô dos anos 80 e 90 grátis online | Zap Game',
+    description: 'Snake, Space Invaders, quebra-blocos, tanques, pinball, Tetris e tiro arena: jogos retrô de fliperama e do computador antigo, grátis e sem instalar, no navegador.',
+    image: '/brand/category-arcade.webp',
+    intro: [
+      'Quem viveu os anos 80 e 90 lembra do fliperama com moedas, do Space Invaders no Atari e do Snake no celular antigo. Esta lista traz esses clássicos de volta, sem precisar de emulador, instalação ou controle especial: é só abrir e jogar.',
+      'Tem Snake em várias versões, defesa contra invasores do espaço, quebra-blocos estilo Arkanoid, tanques de guerra, pinball, Tetris de chocolate e até um tiro em primeira pessoa em arena retrô. Também estão os jogos clássicos originais do Zap Game, como o 2048 e o HexGL, que homenageiam a época.',
+      'Todos são jogos independentes e grátis, distribuídos pelo GamePix, pelo GameMonetize ou hospedados pelo próprio Zap Game.',
+    ],
+    sections: [
+      {
+        heading: 'Por onde começar',
+        paragraphs: [
+          'Se você jogou Snake no Nokia, comece pelo Classic Snake HTML5: a cobra come, cresce e não pode bater na parede nem em si mesma. O Coin Snake é a versão infinita, e o Color Snake DX troca a comida por estrelas.',
+          'No clima do fliperama, o Classic Space Invader é a defesa clássica da nave. Para quebrar tijolos, Brick Breaker Retro e Brick Breaker Classic Arcade Fun seguem a fórmula do Arkanoid: rebater a bola e limpar o campo.',
+        ],
+      },
+      {
+        heading: 'Os clássicos e seus clones',
+        paragraphs: [
+          'Muitos desses jogos usam nomes famosos, mas não são as versões oficiais: o Space Invaders oficial é da Taito, e o Tetris oficial é da The Tetris Company. Os títulos da lista são inspirados nos clássicos, feitos por estúdios independentes.',
+        ],
+      },
+      {
+        heading: 'Para quem tem PC fraco',
+        paragraphs: [
+          'A vantagem do retrô é que quase tudo roda em qualquer computador. Se o seu PC trava em jogos 3D modernos, estes jogos funcionam sem esforço.',
+        ],
+      },
+    ],
+    games: [
+      { title: 'Classic Snake HTML5', reason: 'O Snake retrô em HTML5, para computador e celular.' },
+      { title: 'Coin Snake', reason: 'Cobra infinita coletando o máximo de moedas de ouro.' },
+      { title: 'Color Snake DX', reason: 'Cobra que come estrelas para fazer pontos.' },
+      { title: 'Classic Space Invader', reason: 'Defenda a nave contra a invasão espacial, no estilo fliperama.' },
+      { title: 'Brick Breaker Retro', reason: 'Quebra-blocos retrô: rebata a bola e vença todos os níveis.' },
+      { title: 'Brick Breaker Classic Arcade Fun', reason: 'Arkanoid clássico para todas as idades: destrua os tijolos e avance.' },
+      { title: 'Brick Breaker Endless', reason: 'Quebra-blocos de neon com modo sem fim.' },
+      { title: 'Brick Breaker Unicorn', reason: 'Quebra-blocos clássico com visual de unicórnio.' },
+      { title: 'Classic Tank Wars Extreme HD', reason: 'Tanques de guerra no clima dos fliperamas antigos.' },
+      { title: 'Casual Pinball Game', reason: 'Pinball clássico com visual moderno.' },
+      { title: 'Bricks \'n\' Balls Pinball', reason: 'Pinball misturado com Breakout.' },
+      { title: 'Chocolate Tetris Game', reason: 'Tetris com peças de chocolate para encaixar.' },
+      { title: 'Classic Arena Shooter', reason: 'Tiro em primeira pessoa em arena retrô contra bots.' },
+      { title: '8Bit Venom', reason: 'Plataforma de pixel com herói saltando de parede em parede.' },
+      { title: 'Escape Snake Bashir', reason: 'Quebra-cabeça com cobras enfileiradas: solte cada uma na ordem certa.' },
+      { title: '15 Puzzle Classic', reason: 'O clássico 15 puzzle de blocos numerados.' },
+      { title: 'Classic Master Sudoku', reason: 'Sudoku clássico, o passatempo de jornal.' },
+    ],
+    faqs: [
+      { question: 'Dá para jogar Snake no navegador?', answer: 'Sim. O Classic Snake HTML5 traz o Snake retrô, e o Coin Snake e o Color Snake DX são variações com moedas e estrelas.' },
+      { question: 'Tem Space Invaders grátis online?', answer: 'O Classic Space Invader é um jogo inspirado no clássico, mas não é a versão oficial da Taito. Abre no navegador sem instalar.' },
+      { question: 'Qual o melhor jogo retrô para PC fraco?', answer: 'Snake, quebra-blocos, pinball e puzzle são leves e rodam em qualquer navegador.' },
+      { question: 'Os jogos retrô funcionam no celular?', answer: 'A maioria funciona bem no celular, com toque ou gestos. Os jogos com dois botões na tela, como o Snake, são os mais confortáveis.' },
+    ],
+    categories: ['arcade', 'puzzle', 'acao'],
+    relatedGuides: [
+      { href: '/jogos-classicos-online', label: 'Jogos clássicos online do Zap Game' },
+      { href: '/guias/tema/jogos-leves-para-pc-fraco', label: 'Jogos para PC fraco' },
+      { href: '/listas/jogos-online-e-io', label: 'Jogos .io e multiplayer online' },
+    ],
+  },
+  {
+    slug: 'jogos-de-corrida-e-simulador-de-carro',
+    kicker: 'CORRIDA E SIMULADORES',
+    title: 'Jogos de corrida e simulador de carro grátis online',
+    seoTitle: 'Jogos de corrida e simulador de carro grátis | Zap Game',
+    description: 'Simulador de carro em mundo aberto, caminhão, ônibus, estacionamento e corrida contra o trânsito: jogos de corrida 3D grátis no navegador, no PC ou celular.',
+    image: '/brand/category-corrida.webp',
+    intro: [
+      'De simulador de carro em cidade aberta até caminhão pesado em estrada de montanha, esta lista reúne os jogos de corrida e de direção mais completos do navegador. Você escolhe entre carro, SUV, picape, caminhão ou ônibus, e joga sem baixar nada.',
+      'Para quem gosta de velocidade, há corridas contra o trânsito, de moto com combustível que acaba e de fuga da polícia. Para quem prefere o desafio do simulador, tem Drive Sim 3D com mundo aberto, transportes de carga com reboque e estacionamento milimétrico.',
+      'Os jogos são grátis e distribuídos pelo GamePix e pelo GameMonetize. O Neon Corrida, um jogo original do próprio Zap Game, fecha a lista com uma estrada retrô neon de três pistas.',
+    ],
+    sections: [
+      {
+        heading: 'Simulador de carro em mundo aberto',
+        paragraphs: [
+          'O Drive Sim 3D é o mais próximo de um simulador: você escolhe entre carros, SUVs, picapes, caminhões e ônibus e percorre a cidade. Os simuladores de caminhão da lista pedem para engatar o reboque, carregar com guindaste e entregar a carga sem bater.',
+        ],
+      },
+      {
+        heading: 'Corrida e fuga',
+        paragraphs: [
+          'Para partidas rápidas, City Car Rush e Crazy Traffic Racer colocam você contra o trânsito em rodovias, desertos e estradas nevadas. Para quem gosta de moto, o Biker Street cobra combustível: colete bônus antes de acabar.',
+        ],
+      },
+      {
+        heading: 'Controles',
+        paragraphs: [
+          'No computador, a maioria usa as setas ou WASD para dirigir. No celular, botões na tela ou toque. Os simuladores 3D de caminhão têm mais botões e são mais confortáveis no PC.',
+        ],
+      },
+    ],
+    games: [
+      { title: 'Drive Sim 3D', reason: 'Simulador de direção em mundo aberto com carros, SUVs, picapes, caminhões e ônibus.' },
+      { title: 'Truck Rush: City & Offroad', reason: 'Caminhão 3D pela cidade e por estradas de montanha, engatando o reboque.' },
+      { title: 'Big Haul: Truck Simulator', reason: 'Caminhão pesado: recolha cargas, siga o GPS e entregue sem danos.' },
+      { title: 'Cargo Odyssey: Truck Simulator', reason: 'Mundo aberto: carregue o reboque, planeje a rota e entregue a tempo.' },
+      { title: 'Heavy Truck Driving Games 3D', reason: 'Caminhões pesados em cidades, rodovias e rotas difíceis.' },
+      { title: 'Truck Simulator: Storm Haul', reason: 'Cargas por cinco cidades sob chuva, neblina e tempestade.' },
+      { title: 'City Car Rush Traffic Challenge', reason: 'Rodovias, neve, deserto e cidade: desvie do trânsito e desbloqueie carros.' },
+      { title: 'Cargo Truck Driving Transport', reason: 'Caminhões de carga por estradas desafiadoras com curvas.' },
+      { title: 'Bus Parking City 3D', reason: 'Simulador de ônibus 3D com níveis de estacionamento cada vez mais difíceis.' },
+      { title: 'Classic Limo Car Parking', reason: 'Teste suas habilidades de estacionamento com uma limusine.' },
+      { title: 'Crazy Truck', reason: 'Desafio de subir morro com o caminhão certo, no estilo hill climb.' },
+      { title: 'Car Parking 3D Merge Puzzle', reason: 'Estacionamento lotado: combine os carros iguais para sair.' },
+      { title: 'Biker Street', reason: 'Moto: vá o mais longe possível e colete combustível pelo caminho.' },
+      { title: 'Cargo Truck Survival', reason: 'Entregue a carga com segurança sem deixar o caminhão tombar.' },
+      { title: 'Car Chase Parking', reason: 'Um mini carro super rápido fugindo da polícia.' },
+      { title: 'Crazy Traffic Racer Online', reason: 'Corra contra o trânsito e vença o máximo de corridas.' },
+    ],
+    faqs: [
+      { question: 'Existe simulador de carro grátis no navegador?', answer: 'Sim. O Drive Sim 3D é um simulador em mundo aberto com vários tipos de veículo. Os simuladores de caminhão da lista também são grátis.' },
+      { question: 'Qual jogo de corrida 3D é mais leve?', answer: 'Os jogos em 2D, como Crazy Driver e Car RacerZ, são os mais leves. Entre os 3D, comece pelo Drive Sim 3D com a qualidade gráfica baixa.' },
+      { question: 'Dá para jogar jogos de corrida no celular?', answer: 'Sim, quase todos têm botões na tela. Os simuladores de caminhão com muitos comandos são mais fáceis no teclado.' },
+      { question: 'Tem jogo de estacionamento no navegador?', answer: 'Tem: Bus Parking City 3D, Classic Limo Car Parking, Car Parking 3D Merge Puzzle e Car Chase Parking.' },
+    ],
+    categories: ['corrida', 'esporte', 'casual'],
+    relatedGuides: [
+      { href: '/listas/parecidos-com-gta', label: 'Jogos parecidos com GTA' },
+      { href: '/jogos/categoria/corrida', label: 'Todos os jogos de corrida' },
+      { href: '/guias/tema/jogos-de-navegador-no-celular', label: 'Jogos de navegador no celular' },
+    ],
+  },
+  {
+    slug: 'jogos-online-e-io',
+    kicker: '.IO · ONLINE · MULTIPLAYER',
+    title: 'Jogos .io e multiplayer online grátis no navegador',
+    seoTitle: 'Jogos .io e multiplayer online grátis no navegador | Zap Game',
+    description: 'Jogos .io, battle royale, jogo de impostor com 10 jogadores, cartas online, sinuca e batalha naval multiplayer: jogos online grátis para jogar com amigos, sem instalar.',
+    image: '/brand/guide-multiplayer.webp',
+    intro: [
+      'Quer jogar online com os amigos, sem instalar jogo nem esperar download? Esta lista reúne os títulos de navegador em que o parceiro descreve partidas com outros jogadores: jogos .io, battle royale, impostor com até 10 jogadores, cartas estilo UNO, sinuca, batalha naval, dardos e boliche.',
+      'A regra de ouro é simples: jogo online tem sala, convite, lobby ou entra direto em uma partida com outros jogadores. Quando o jogo só tem “dois jogadores”, geralmente é a mesma tela, sem internet. Cada título abaixo traz o que o parceiro informou.',
+      'Os jogos são grátis, abrem em segundos e funcionam no computador e, na maioria, no celular.',
+    ],
+    sections: [
+      {
+        heading: 'Jogos .io e battle royale',
+        paragraphs: [
+          'Os jogos .io são partidas rápidas contra outros jogadores, muitas vezes sem precisar de cadastro. O Cellular War, por exemplo, é descrito como multiplayer online: você é uma célula que come, cresce e come outras células, no estilo clássico dos .io.',
+          'No estilo battle royale, Blast Out Battle Royale, Brutal Battle Royale e Brutal Battle Royale 2 pedem para buscar armas, usar veículos e eliminar os rivais até vencer.',
+        ],
+      },
+      {
+        heading: 'Jogar com amigos de verdade',
+        paragraphs: [
+          'Para jogar com amigos em outro aparelho, o Among SPIDER AT EASTER permite partidas online ou por WiFi local para 4 a 10 jogadores. O DUO With Friends tem cartas online no estilo UNO, e o 8 Ball Pool Multiplayer e o Battleship War Multiplayer são duelos contra outros jogadores.',
+          'No mesmo aparelho, o Bowling Hero Multiplayer e o Darts Pro Multiplayer permitem jogar com quem está ao seu lado.',
+        ],
+      },
+    ],
+    games: [
+      { title: 'Cellular War - Online Multiplayer', reason: 'Jogo .io: seja uma célula que come, cresce e devora as outras células online.' },
+      { title: 'Cool Cubes IO', reason: 'Jogo .io de cubos: gere triângulos e ataque os outros cubos.' },
+      { title: '2029 Catpocalypse.io', reason: 'Jogo .io de sobrevivência em 2029, o ano do apocalipse felino.' },
+      { title: 'Battle.io', reason: 'Jogo .io de estratégia: controle suas unidades e destrua os inimigos.' },
+      { title: 'Berry Snakes', reason: 'Batalha de cobras online: controle seu avatar de cobra e cresça.' },
+      { title: 'Snake Rush 3D', reason: 'Arena 3D de cobras: coma para crescer, cace rivais menores e fuja dos maiores.' },
+      { title: 'Blast Out Battle Royale', reason: 'Battle royale: procure armas, use veículo e elimine todos os inimigos.' },
+      { title: 'Brutal Battle Royale', reason: 'Battle royale com armas espalhadas pelo mapa.' },
+      { title: 'Brutal Battle Royale 2', reason: 'Mapas gerados aleatoriamente com muitas armas para coletar.' },
+      { title: 'Buggy - Battle Royale', reason: 'Battle royale de buggy: seja o último a não cair do penhasco.' },
+      { title: 'Among SPIDER AT EASTER', reason: 'Impostor para 4 a 10 jogadores, online ou por WiFi local.' },
+      { title: 'DUO With Friends - Multiplayer Card Game', reason: 'Cartas online no estilo UNO, com torneios.' },
+      { title: '8 Ball Pool Multiplayer', reason: 'Sinuca contra outros jogadores, com sistema de níveis.' },
+      { title: 'Battleship War Multiplayer', reason: 'Batalha naval contra outro jogador: afunde a frota inimiga.' },
+      { title: 'Angry Checkers', reason: 'Dama contra um jogador aleatório pela internet.' },
+      { title: 'Bowling Hero Multiplayer', reason: 'Boliche com amigos no mesmo aparelho ou com jogadores do mundo todo.' },
+      { title: 'Darts Pro Multiplayer', reason: 'Dardos contra o computador, contra amigo no mesmo aparelho ou contra jogador de qualquer lugar.' },
+      { title: 'Arsenal Online', reason: 'Shooter 2D com modos solo e cooperativo.' },
+      { title: 'Call to Action Multiplayer', reason: 'Tiro multiplayer com armas modernas e mapas detalhados.' },
+    ],
+    faqs: [
+      { question: 'Quais são os jogos .io grátis no navegador?', answer: 'Cellular War, Cool Cubes IO, 2029 Catpocalypse.io e Battle.io são os jogos .io da lista. Berry Snakes e Snake Rush 3D são batalhas de cobras online no mesmo estilo.' },
+      { question: 'Qual jogo dá para jogar online com amigos?', answer: 'Among SPIDER AT EASTER (4 a 10 jogadores, online ou WiFi local), DUO With Friends (cartas), 8 Ball Pool Multiplayer, Battleship War Multiplayer e Angry Checkers, conforme descrito pelos parceiros.' },
+      { question: 'Dá para jogar battle royale no navegador?', answer: 'Sim. Blast Out, Brutal Battle Royale, Brutal Battle Royale 2 e Buggy são jogos de battle royale que abrem no navegador.' },
+      { question: 'Preciso criar conta para jogar?', answer: 'Não. Os jogos abrem direto pelo Zap Game. Alguns podem pedir um nome ou apelido na tela inicial.' },
+    ],
+    categories: ['arcade', 'acao', 'estrategia'],
+    relatedGuides: [
+      { href: '/guias/tema/jogos-multiplayer-para-amigos', label: 'Multiplayer online: como confirmar' },
+      { href: '/listas/jogos-para-2-jogadores-no-mesmo-teclado', label: 'Jogos para 2 jogadores no mesmo teclado' },
+      { href: '/listas/parecidos-com-roblox', label: 'Jogos parecidos com Roblox' },
+    ],
+  },
+  {
+    slug: 'jogos-famosos-gratis-no-navegador',
+    kicker: 'OS FAVORITOS DO POVO',
+    title: 'Jogos famosos grátis no navegador: tipo Roblox, Minecraft, GTA, Among Us e mais',
+    seoTitle: 'Jogos famosos grátis: tipo Roblox, Minecraft, GTA, Among Us | Zap Game',
+    description: 'Os jogos mais buscados e mais famosos, com versões grátis no navegador: tipo Roblox, Minecraft, GTA, Among Us, FNAF, Squid Game e Snake. Sem instalar.',
+    image: '/brand/guides-hero.webp',
+    intro: [
+      'Quais são os jogos mais famosos e mais procurados hoje? Roblox, Minecraft, GTA, Among Us, Five Nights at Freddy’s, Squid Game, Free Fire, Snake, Tetris… A lista é longa, e a maioria exige download ou celular.',
+      'Esta página funciona como um mapa: para cada jogo famoso, mostramos a melhor opção grátis que abre no navegador agora, com link para a lista completa daquele estilo. Nenhum desses títulos é o jogo oficial; são jogos independentes, distribuídos pelos parceiros GamePix e GameMonetize, que abrem no PC ou no celular.',
+      'Comece pelos favoritos abaixo e use as listas para ir mais fundo em cada estilo.',
+    ],
+    sections: [
+      {
+        heading: 'Os favoritos de cada estilo',
+        paragraphs: [
+          'Gostou de Roblox? Vá para a lista de jogos parecidos com Roblox: obby, parkour e mundos de blocos. Prefere Minecraft? A lista de parecidos com Minecraft tem a série Counter Craft e corridas de mineiro. GTA? A lista de parecidos com GTA traz fuga da polícia, roubo de dinheiro e corridas pela cidade.',
+          'Se o que você quer é o clima de Among Us, Five Nights at Freddy’s ou Squid Game, a lista de terror e Backrooms tem impostor com até 10 jogadores, 2048 FNAF e desafios inspirados em Squid Game.',
+        ],
+      },
+      {
+        heading: 'Para jogar com amigos ou sozinho',
+        paragraphs: [
+          'Para jogar com amigos pela internet, veja a lista de jogos .io e multiplayer online. Para jogar no mesmo teclado, a lista de 2 jogadores. E para quem gosta dos clássicos, a lista retrô tem Snake, Space Invaders e quebra-blocos.',
+        ],
+      },
+      {
+        heading: 'Os jogos originais do Zap Game',
+        paragraphs: [
+          'Além dos jogos dos parceiros, o Zap Game hospeda jogos originais de código aberto: Salto na Nuvem, Neon Corrida, Gotas Neon, Asas do Passarinho, Torre Precisa, Peixe Faminto e 2048 Clássico. Eles abrem na própria página e funcionam no PC e no celular.',
+        ],
+      },
+    ],
+    games: [
+      { title: 'Blockworld Parkour', reason: 'Para quem gosta de Roblox e Minecraft: parkour em mundo de blocos que desaba.' },
+      { title: 'Zippy Obby Stage Sprint', reason: 'Estilo Roblox obby: 64 etapas em oito mundos sobre lava.' },
+      { title: 'Counter Craft 3', reason: 'Estilo Minecraft: tiro em mapas de blocos com armas e skins.' },
+      { title: 'City Cash Race', reason: 'Estilo GTA: pegue o dinheiro, fuja da polícia e faça upgrade no carro.' },
+      { title: 'Ball Thief vs Police', reason: 'Estilo GTA em 2D: junte os sacos de dinheiro e desvie dos policiais.' },
+      { title: 'Among SPIDER AT EASTER', reason: 'Estilo Among Us: impostor para 4 a 10 jogadores.' },
+      { title: '2048 FNAF', reason: 'Para fãs de Five Nights at Freddy’s: o 2048 com os personagens da série.' },
+      { title: 'Backrooms: Panic Run', reason: 'A lenda das Backrooms virou corrida 3D fugindo de monstros.' },
+      { title: '456 Survival Squid Challenge', reason: 'Estilo Squid Game: desafios de sobrevivência.' },
+      { title: 'Classic Snake HTML5', reason: 'O Snake clássico, que todo mundo jogou no celular antigo.' },
+      { title: 'Chocolate Tetris Game', reason: 'Tetris com peças de chocolate, o quebra-cabeça mais conhecido do mundo.' },
+      { title: 'Drive Sim 3D', reason: 'Simulador de carro em mundo aberto, no estilo GTA na parte de direção.' },
+    ],
+    faqs: [
+      { question: 'Quais jogos famosos tem grátis no navegador?', answer: 'Versões inspiradas em Roblox (obbys e parkour), Minecraft (Counter Craft), GTA (fuga e corrida), Among Us (impostor), FNAF (2048 FNAF), Squid Game (desafios), Snake e Tetris.' },
+      { question: 'Esses jogos são os oficiais?', answer: 'Não. São jogos independentes inspirados nas séries famosas. Os oficiais exigem download, compra ou aplicativo.' },
+      { question: 'Qual jogo famoso funciona melhor no celular?', answer: 'Snake, 2048 FNAF, quebra-blocos e os jogos de corrida com botões na tela são os mais confortáveis no celular.' },
+    ],
+    categories: ['arcade', 'acao', 'aventura'],
+    relatedGuides: [
+      { href: '/listas/parecidos-com-roblox', label: 'Jogos parecidos com Roblox' },
+      { href: '/listas/parecidos-com-minecraft', label: 'Jogos parecidos com Minecraft' },
+      { href: '/listas/parecidos-com-gta', label: 'Jogos parecidos com GTA' },
+      { href: '/listas/jogos-de-terror-e-backrooms', label: 'Jogos de terror e Backrooms' },
+      { href: '/listas/jogos-retro-arcade-anos-80-e-90', label: 'Jogos retrô dos anos 80 e 90' },
+    ],
+  },
 ]
 
 export const growthHubBySlug = new Map(growthHubs.map((hub) => [hub.slug, hub]))
 
 export function normalizeGameTitle(value: string) {
   return value
+    .replace(/&amp;/g, ' and ')
     .normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '')
     .toLocaleLowerCase('pt-BR')
