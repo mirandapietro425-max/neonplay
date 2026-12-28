@@ -71,6 +71,37 @@ const browserGameGuides: Partial<Record<string, BrowserGameGuide>> = {
     ],
   },
 }
+  'hexgl': {
+    intro: 'HexGL é uma corrida futurista em 3D na pista Cityscape. A cópia usa o modo Time Attack por padrão: você percorre três voltas, passa pelos checkpoints e tenta concluir o circuito no menor tempo possível. Os controles podem ser escolhidos no menu antes da largada.',
+    steps: [
+      'No menu inicial, escolha o tipo de controle: Keyboard no computador ou Touch em uma tela sensível ao toque. Ajuste a qualidade gráfica; selecione Low se o navegador estiver lento.',
+      'Pressione Start e, na tela seguinte, clique ou toque para continuar e iniciar o carregamento da pista.',
+      'Depois que a pista carregar, acelere, faça curvas e atravesse os checkpoints na ordem. O modo padrão termina depois de três voltas.',
+      'Evite colisões e saídas da pista: elas reduzem a velocidade ou podem encerrar a tentativa. Ao finalizar, confira o tempo e os parciais das voltas.',
+    ],
+    mode: 'Corrida individual no modo Time Attack, padrão desta cópia. A pista carregada é Cityscape e a corrida tem três voltas; o código local não implementa uma sala multiplayer.',
+    desktopControls: 'Seta para cima acelera; seta para baixo freia/reduz a velocidade; setas esquerda e direita viram. Q ou A acionam o freio aéreo/drift para a esquerda; D ou E acionam o freio aéreo/drift para a direita. Esc reinicia a tentativa.',
+    touchControls: 'Escolha Touch no menu. Arraste o joystick virtual no lado esquerdo da tela para virar; mantenha o toque no lado direito para acelerar e solte para parar de acelerar. O controle depende de eventos de toque do navegador.',
+    compatibility: 'A versão exige WebGL no navegador. O código oferece teclado para computador e controles touch para dispositivos com tela sensível ao toque; isso não garante funcionamento em todo celular ou tablet. Se o navegador não disponibilizar WebGL, o próprio menu impede o início. Em desempenho baixo, experimente a qualidade Low.',
+    faqs: [
+      {
+        question: 'O que é preciso para abrir HexGL?',
+        answer: 'O navegador precisa oferecer WebGL. A página verifica esse recurso antes de iniciar; se ele não estiver disponível, mostra o aviso de que WebGL não é suportado e não começa a corrida.',
+      },
+      {
+        question: 'Quais teclas controlam a nave no computador?',
+        answer: 'Use a seta para cima para acelerar, para baixo para frear, esquerda e direita para virar. Q/A acionam o freio aéreo e drift à esquerda; D/E fazem o mesmo à direita. Esc reinicia a tentativa.',
+      },
+      {
+        question: 'Como controlar HexGL em uma tela touch?',
+        answer: 'No menu, selecione Touch. Use o joystick virtual do lado esquerdo para virar e mantenha um dedo no lado direito da tela para acelerar. Solte o toque para interromper a aceleração.',
+      },
+      {
+        question: 'HexGL tem corrida online nesta versão?',
+        answer: 'Não há código de sala ou sincronização multiplayer nesta cópia hospedada. O modo padrão é Time Attack individual, na pista Cityscape, com três voltas cronometradas.',
+      },
+    ],
+  },
 
 const detailGuideLinks: Partial<Record<string, { href: string; title: string }>> = {
   acao: { href: '/guias/jogos-para-partidas-curtas', title: 'Jogos de navegador para partidas curtas' },
