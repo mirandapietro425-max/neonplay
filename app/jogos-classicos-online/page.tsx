@@ -12,28 +12,8 @@ export const metadata: Metadata = createPageMetadata({
   imageAlt: 'Jogos clássicos e jogos antigos de navegador no Zap Game',
 })
 
-const featuredSlugs = [
-  'super-smash-flash',
-  'super-smash-flash-2',
-  'friday-night-funkin-flash-edition',
-  'fleeing-the-complex',
-  'escaping-the-prison',
-  'stealing-the-diamond',
-  'bloons-td',
-  'bloons-td-5',
-  'age-of-war',
-  'age-of-war-2',
-  'jacksmith',
-  'doodle-jump-flash-remake',
-  'bubble-shooter-2',
-  'fireboy-watergirl-alt',
-  'run-3',
-  'ben-10-savage-pursuit',
-  'sonic-speedway',
-]
-
 const featuredGames = catalogGames
-  .filter((game) => featuredSlugs.includes(game.slug) && hasDistinctiveGameSummary(game.summary))
+  .filter((game) => game.source === 'internet-archive' && game.summaryOrigin === 'zapgame' && hasDistinctiveGameSummary(game.summary))
   .sort(compareCatalogPopularity)
   .slice(0, 9)
 
