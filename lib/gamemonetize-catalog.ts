@@ -14,6 +14,7 @@ export type GameMonetizeCatalogGame = {
   imageUrl: string
   slug: string
   summary: string
+  summaryLocale: 'pt-BR' | 'en'
   source: 'gamemonetize'
   status: 'online'
   providerRank: number
