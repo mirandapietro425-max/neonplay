@@ -77,10 +77,19 @@ export const gamePixEditorial: Record<string, GamePixEditorial> = {
     tags: ['bombas', 'sobrevivência', 'power-ups', 'explosões'],
   },
   '40263': {
-    description: '1941 Frozen Front apresenta uma experiência de estratégia militar ambientada em um cenário histórico. O foco está em avançar, defender posições e escolher o momento certo para cada movimento.',
-    whyPlay: 'É uma alternativa para quem prefere planejar a partida em vez de depender apenas de reflexos.',
-    audience: 'Indicado para jogadores interessados em estratégia, campanhas militares e decisões por etapas.',
-    editorialNote: 'O contexto histórico pertence à descrição do título; a ficha não pretende substituir material histórico ou educacional especializado.',
+    description: '1941 Frozen Front é um jogo de estratégia tática em mapa hexagonal, ambientado na Segunda Guerra Mundial. Você comanda infantaria, tanques, aviões, caminhões e torres em missões com objetivos como capturar áreas ou derrotar as forças inimigas. Cada decisão consome pontos de ação, e as unidades também exigem atenção à munição e ao combustível.',
+    whyPlay: 'A proposta combina planejamento de movimentos, escolha de unidades e gestão de recursos. É uma opção para quem prefere decisões táticas por missão a desafios baseados apenas em reflexos.',
+    audience: 'Indicado para quem gosta de estratégia militar, mapas hexagonais e campanhas com objetivos por missão.',
+    editorialNote: 'A GamePix lista a versão de navegador para computador e celular e descreve uma campanha para um jogador. As instruções publicadas usam mouse; a fonte não detalha comandos por toque. O modo competitivo online citado pelo parceiro refere-se à versão de aplicativo, não é anunciado pelo Zap Game para a versão de navegador.',
+    headline: 'Comande unidades em missões táticas no mapa hexagonal',
+    objective: 'Cumprir o objetivo de cada missão, como capturar uma área ou derrotar todas as forças inimigas.',
+    controls: 'Mouse: clique esquerdo para selecionar unidades e estruturas; use os ícones para executar ações, clique no mapa para mover e em unidades inimigas para atacar. Comandos de teclado e toque não foram descritos pelo parceiro.',
+    playerMode: { label: 'Campanha para um jogador na versão de navegador', modes: ['SinglePlayer'], source: 'partner-stated' },
+    compatibility: [
+      { device: 'desktop', source: 'partner-stated' },
+      { device: 'mobile', source: 'partner-stated' },
+    ],
+    tags: ['estratégia', 'mapa hexagonal', 'campanha', 'infantaria', 'tanques', 'gestão de recursos'],
   },
   '45TBR': {
     description: 'Babel Tower é uma experiência de construção e gerenciamento baseada no crescimento de uma torre. A progressão depende de organizar trabalhadores e acompanhar a expansão do projeto ao longo da partida.',
