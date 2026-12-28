@@ -1000,6 +1000,72 @@ export const growthHubs: GrowthHub[] = [
       { href: '/listas/jogos-para-passar-o-tempo', label: 'Jogos para passar o tempo' },
     ],
   },
+  {
+    slug: 'jogos-de-ano-novo',
+    kicker: 'JOGOS DE ANO NOVO',
+    title: 'Jogos de Ano Novo grátis para jogar no navegador',
+    seoTitle: 'Jogos de Ano Novo grátis no navegador | Zap Game',
+    description: 'Quebra-cabeças, fusões de bolas, looks de festa e uma fuga point-and-click em clima de Ano Novo: 15 jogos grátis que abrem no navegador, sem instalar nada.',
+    image: '/brand/category-casual.webp',
+    intro: [
+      'A virada do ano combina com jogo rápido enquanto a festa não começa: montar uma imagem de inverno, combinar doces, criar o look perfeito para a meia-noite ou tentar escapar de uma enrascada de Ano Novo. Esta lista reúne 15 jogos com esse clima, todos grátis e sem instalar nada.',
+      'São títulos independentes distribuídos pelo parceiro GameMonetize, com descrição em português na ficha de cada jogo. Alguns são quebra-cabeças tranquilos para jogar no seu ritmo; outros são partidas de combinar e fundir bolas para somar pontos antes da contagem regressiva.',
+      'Comece pelos quebra-cabeças de imagem e pelos jogos de combinar, que funcionam bem em partidas curtas. Se a ideia é entrar no clima da festa, vá direto para os jogos de looks e para a festa da Baby Hazel.',
+    ],
+    sections: [
+      {
+        heading: 'Combine, fusione e monte: os quebra-cabeças da virada',
+        paragraphs: [
+          'New Year Puzzles é o quebra-cabeça clássico de montar imagens: escolha uma cena de inverno, defina a dificuldade e arraste as peças, girando os fragmentos quando precisar. Sort New Year! segue a linha relaxante de juntar três peças idênticas, e New Year Puddings Match troca blocos para combinar três ou mais doces em linhas e cumprir o que cada fase pede.',
+          'Quem gosta de somar pontos encontra três jogos de bolas: em Dice Puzzles: New Year e em Merge the New Year: New Year Balls!, você arremessa bolas e conecta as de mesma cor até formar a maior esfera possível; em New Years Balls 2048 in 3D, a lógica é a do 2048, com bolas coloridas caindo e se conectando pela cor.',
+        ],
+      },
+      {
+        heading: 'Looks de festa: penteados, roupas e a festa da Baby Hazel',
+        paragraphs: [
+          'Vários títulos desta lista são sobre se preparar para a festa. Em Fashion New Year New Hairstyles, Adella quer trocar o penteado clássico por uma trança charmosa com acessórios. Em My New Years Sparkling Outfits, as amigas planejam uma festa surpresa e testam looks brilhantes, e em K pop New Years Concert 2 o show começa logo depois da meia-noite e a missão é montar o visual para a plateia.',
+          'New Year Party Challenge Dress propõe vestir-se para a virada em estilos de diferentes partes do mundo, enquanto Nutcracker New Years Adventures leva o clima de conto de fadas de inverno — inspirado no balé O Quebra-Nozes — para a criação de looks de duas princesas. Para o público mirim, Baby Hazel New Year Party coloca a personagem para se vestir, arrumar a mesa e ajudar a mamãe nos preparativos, e Baby Hazel New Year Bash embarca rumo ao Castelo de Gelo.',
+        ],
+      },
+      {
+        heading: 'Uma pitada de aventura antes da contagem regressiva',
+        paragraphs: [
+          'Nem só de quebra-cabeça vive a virada. Em New Year Celebration Episode2, um jogo de fuga point-and-click, o Sr. Charles foi celebrar o Ano Novo, ficou preso no caminho e precisa da sua ajuda para encontrar objetos úteis, dicas e quebra-cabeças até escapar.',
+          'Já New Year Santa Claus outside the window é um jogo de clique rápido: a virada está chegando, nada está preparado e você precisa correr para deixar tudo pronto — tomando cuidado com o Papai Noel Malvado, que está de olho em cada movimento.',
+        ],
+      },
+    ],
+    games: [
+      { title: 'New Year Puzzles', reason: 'Quebra-cabeça de montar imagens de inverno e festas: escolha a cena, ajuste a dificuldade e monte peça por peça, girando os fragmentos.' },
+      { title: 'Dice puzzles: New year', reason: 'Jogo de conectar bolas em tabuleiro festivo: una as de mesma cor, forme a maior esfera possível e some pontos.' },
+      { title: 'New Years Balls 2048 in 3D', reason: 'Estilo 2048 com bolas coloridas em clima de Ano Novo: conecte as de mesma cor, forme a maior esfera e suba no ranking.' },
+      { title: 'Fashion New Year New Hairstyles', reason: 'Adella quer trocar o penteado para a festa: crie uma trança bonita e escolha os acessórios do novo visual.' },
+      { title: 'Nutcracker New Years Adventures', reason: 'Conto de fadas de inverno inspirado no balé O Quebra-Nozes: crie looks únicos de Ano Novo para duas princesas.' },
+      { title: 'K pop New Years Concert 2', reason: 'Depois da meia-noite tem show de K-pop: monte os looks das amigas para arrasar na plateia.' },
+      { title: 'My New Years Sparkling Outfits', reason: 'Festa surpresa de Ano Novo: escolha um look brilhante, acessórios combinando e um penteado único para cada amiga.' },
+      { title: 'Baby Hazel New Year Party', reason: 'Ajude Baby Hazel a se vestir, arrumar a mesa do jantar e preparar a festa enquanto a mamãe cozinha, sem deixar ninguém esperando.' },
+      { title: 'Baby Hazel New Year Bash', reason: 'Cruzeiro rumo ao Castelo de Gelo para celebrar o Ano Novo: atenda aos pedidos da Baby Hazel durante a viagem.' },
+      { title: 'Sort New Year!', reason: 'Combinar itens iguais em clima de Ano Novo: junte três peças idênticas e avance por fases quase infinitas.' },
+      { title: 'New Year Party Challenge Dress', reason: 'Vista-se para a festa em estilos de diferentes partes do mundo e monte o look perfeito para a virada.' },
+      { title: 'Merge the New Year: New Year Balls!', reason: 'Fusão de bolas em cinco linhas: conecte as iguais, forme a maior esfera possível e dispute pontos.' },
+      { title: 'New Year Puddings Match', reason: 'Combine três ou mais doces iguais em linhas horizontais ou verticais e colete o que cada fase pede.' },
+      { title: 'New Year Santa Claus outside the window', reason: 'A virada está chegando e nada está pronto: clique rápido para preparar tudo, de olho no Papai Noel Malvado.' },
+      { title: 'New Year Celebration Episode2', reason: 'Fuga point-and-click: o Sr. Charles ficou preso no caminho da festa; encontre objetos e dicas para escapar.' },
+    ],
+    faqs: [
+      { question: 'Quais são os melhores jogos de Ano Novo para jogar no navegador?', answer: 'Para partidas rápidas de combinar e fundir, comece por Sort New Year!, New Year Puddings Match e pelos jogos de bolas da lista. Para um ritmo tranquilo, New Year Puzzles é o quebra-cabeça de montar imagens. Para entrar no clima da festa, os jogos de looks e a festa da Baby Hazel são as opções mais temáticas.' },
+      { question: 'Os jogos de Ano Novo do Zap Game são grátis?', answer: 'Sim. Os jogos distribuídos pelo GameMonetize abrem no navegador sem custo. Anúncios podem aparecer dentro do próprio jogo.' },
+      { question: 'Precisa baixar ou instalar algo para jogar?', answer: 'Não. Todos os jogos da lista abrem direto na página, no computador ou no celular. É só abrir a ficha do jogo e tocar em jogar.' },
+      { question: 'Os jogos de Ano Novo funcionam no celular?', answer: 'Vários títulos foram publicados para computador e celular, com controles de toque. Abra a ficha de cada jogo para ver os controles; em dúvida, feche outras abas antes de testar.' },
+      { question: 'A lista de Ano Novo vale só para a virada do ano?', answer: 'A lista fica no ar depois da virada: os jogos continuam disponíveis no Zap Game e podem ser redescobertos a cada fim de ano. O clima de inverno e de festas funciona em qualquer época para quem gosta de quebra-cabeças e jogos de looks.' },
+    ],
+    categories: ['casual', 'puzzle', 'arcade'],
+    relatedGuides: [
+      { href: '/listas/jogos-para-passar-o-tempo', label: 'Jogos para passar o tempo' },
+      { href: '/listas/jogar-sem-baixar', label: 'Jogar sem baixar nada' },
+      { href: '/listas/jogos-leves-para-pc-fraco', label: 'Jogos leves para PC fraco' },
+    ],
+  },
 ]
 export const growthHubBySlug = new Map(growthHubs.map((hub) => [hub.slug, hub]))
 
@@ -1047,6 +1113,7 @@ const categoryHubFallback: Record<string, string> = {
 }
 
 const titleHubRules: Array<{ pattern: RegExp; slug: string }> = [
+  { pattern: /\b(new year|ano novo)\b/, slug: 'jogos-de-ano-novo' },
   { pattern: /\b(obby|parkour)\b/, slug: 'parecidos-com-roblox' },
   { pattern: /\b(chess|xadrez|checkers|dama|backgammon|gam[aã]o|mahjong|domino|ludo|aeroplane|battleship)\b/, slug: 'jogos-de-xadrez-e-tabuleiro' },
   { pattern: /\b(solitaire|paci[eê]ncia|tripeaks|tripeaks|poker|card|carta)\b/, slug: 'jogos-de-cartas-e-paciencia' },
