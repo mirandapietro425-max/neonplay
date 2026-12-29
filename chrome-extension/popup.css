@@ -1,0 +1,5 @@
+
+/* Estado explícito do catálogo; uma cópia local nunca aparece como se fosse ao vivo. */
+.live-label{white-space:nowrap}.live-label.is-loading{color:#f4c963}.live-label.is-loading i{background:#f4c963}.live-label.is-cached{color:#9ab7ff}.live-label.is-cached i{background:#9ab7ff}.live-label.is-error{color:#ff70ad}.live-label.is-error i{background:#ff70ad}
+/* Capas tipográficas geradas localmente: o popup não carrega imagens de terceiros. */
+.game-thumb[data-category="acao"],.game-thumb[data-category="arcade"]{background:linear-gradient(135deg,#183c37,#263657);color:#63f0b1}.game-thumb[data-category="aventura"],.game-thumb[data-category="plataforma"]{background:linear-gradient(135deg,#33214a,#254053);color:#e5a6ff}.game-thumb[data-category="corrida"],.game-thumb[data-category="esporte"]{background:linear-gradient(135deg,#4a2637,#3b315d);color:#ff9ac2}.game-thumb[data-category="puzzle"],.game-thumb[data-category="estrategia"],.game-thumb[data-category="quiz"]{background:linear-gradient(135deg,#4a3b20,#32443a);color:#ffe18a}.game-thumb[data-category="casual"],.game-thumb[data-category="outros"]{background:linear-gradient(135deg,#1e3150,#243e45);color:#92d5ff}
